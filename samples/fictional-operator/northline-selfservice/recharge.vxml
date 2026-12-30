@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en" application="shared_handlers.vxml">
+  <form id="rechargeStart">
+    <field name="voucher">
+      <grammar mode="dtmf" src="grammars/voucher_digits.grxml"/>
+      <grammar mode="voice" xml:lang="en" src="grammars/voucher_en.grxml"/>
+      <grammar mode="voice" xml:lang="ar" src="grammars/voucher_ar.grxml"/>
+      <prompt>Enter the fourteen digit voucher number.</prompt>
+      <filled>
+        <submit next="https://api.northline.example.invalid/v2/recharge" method="post" namelist="voucher"/>
+        <goto next="#rechargeResult"/>
+      </filled>
+    </field>
+  </form>
+  <form id="rechargeResult">
+    <block>
+      <prompt>Your recharge was successful.</prompt>
+      <disconnect/>
+    </block>
+  </form>
+</vxml>

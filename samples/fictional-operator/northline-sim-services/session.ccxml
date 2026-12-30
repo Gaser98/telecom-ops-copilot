@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ccxml version="1.0">
+  <var name="phase" expr="'new_call'"/>
+  <eventprocessor statevariable="phase">
+    <transition state="new_call" event="connection.alerting">
+      <accept/>
+      <assign name="phase" expr="'dialog'"/>
+    </transition>
+    <transition state="dialog" event="connection.connected">
+      <dialogstart src="sim_root.vxml"/>
+    </transition>
+    <transition state="dialog" event="dialog.exit">
+      <assign name="phase" expr="'swap_desk'"/>
+    </transition>
+    <transition state="swap_desk" event="connection.progressing">
+      <createcall dest="'sip:sim-desk@cc.northline.example.invalid'"/>
+    </transition>
+    <transition state="swap_desk" event="connection.connected">
+      <join id1="event$.connectionid" id2="session.connid"/>
+    </transition>
+    <transition state="swap_desk" event="connection.disconnected">
+      <exit/>
+    </transition>
+    <transition state="*" event="error.ccxml">
+      <exit/>
+    </transition>
+  </eventprocessor>
+</ccxml>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en" application="shared_handlers.vxml">
+  <form id="askPin">
+    <field name="pin" type="digits?length=4">
+      <prompt>Please enter your four digit service PIN.</prompt>
+      <filled>
+        <return namelist="pin"/>
+      </filled>
+    </field>
+  </form>
+</vxml>

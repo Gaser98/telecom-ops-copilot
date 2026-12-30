@@ -1,0 +1,41 @@
+{
+  "call_id": "nl-025-1221",
+  "ivr_service": "northline-care",
+  "timestamp": "2026-12-28T12:42:52Z",
+  "sbc_node": "sbc-nl-1.example.invalid",
+  "trunk_group": "tg-nl-b",
+  "sip_events": [
+    {
+      "ts": "2026-12-28T12:42:52Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-28T12:42:53Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-28T12:43:37Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Media Timeout"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 691,
+    "packets_received": 0,
+    "packet_loss_pct": 100.0,
+    "jitter_ms": 8.0,
+    "inactivity_timeout_ms": 10000,
+    "media_timeout_teardown": true
+  },
+  "raw_log_lines": []
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en" application="shared_handlers.vxml">
+  <form id="balanceCheck">
+    <subdialog name="auth" src="pin_auth.vxml#askPin"/>
+    <block>
+      <data name="bal" src="https://api.northline.example.invalid/v2/balance" method="post" namelist="auth.pin"/>
+      <prompt>Your balance is being read to you now.</prompt>
+      <goto next="selfservice_root.vxml#mainMenu"/>
+    </block>
+    <catch event="error.badfetch">
+      <prompt>The balance service is not available.</prompt>
+      <disconnect/>
+    </catch>
+  </form>
+  <form id="balanceSms">
+    <block>
+      <submit next="https://api.northline.example.invalid/v2/balance/sms" method="post"/>
+      <disconnect/>
+    </block>
+  </form>
+</vxml>

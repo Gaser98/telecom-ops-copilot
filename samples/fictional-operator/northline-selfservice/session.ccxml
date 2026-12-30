@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ccxml version="1.0" xmlns="http://www.w3.org/2002/09/ccxml">
+  <var name="phase" expr="'ringing'"/>
+  <var name="lang" expr="'en'"/>
+  <eventprocessor statevariable="phase">
+    <transition state="ringing" event="connection.alerting">
+      <accept connectionid="event$.connectionid"/>
+      <assign name="phase" expr="'in_ivr'"/>
+    </transition>
+    <transition state="in_ivr" event="connection.connected">
+      <dialogstart srcexpr="'selfservice_root.vxml'" connectionid="event$.connectionid"/>
+    </transition>
+    <transition state="in_ivr" event="dialog.exit">
+      <if cond="event$.values &amp;&amp; event$.values.route == 'agent'">
+        <assign name="phase" expr="'queue_agent'"/>
+        <send targettype="'ccxml'" target="session.id" data="'route.agent'"/>
+      <else/>
+        <exit/>
+      </if>
+    </transition>
+    <transition state="queue_agent" event="route.agent">
+      <createcall dest="'sip:care-queue@cc.northline.example.invalid'" connectionid="session.connid"/>
+    </transition>
+    <transition state="queue_agent" event="connection.connected">
+      <join id1="event$.connectionid" id2="session.connid"/>
+    </transition>
+    <transition state="queue_agent" event="connection.failed">
+      <exit/>
+    </transition>
+    <transition state="*" event="connection.disconnected">
+      <exit/>
+    </transition>
+  </eventprocessor>
+</ccxml>

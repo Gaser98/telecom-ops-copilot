@@ -1,0 +1,50 @@
+{
+  "call_id": "nl-006-3937",
+  "ivr_service": "northline-selfservice",
+  "timestamp": "2026-12-28T15:14:16Z",
+  "sbc_node": "sbc-nl-1.example.invalid",
+  "trunk_group": "tg-nl-b",
+  "sip_events": [
+    {
+      "ts": "2026-12-28T15:14:16Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-28T15:14:16.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 503,
+      "reason": "Service Unavailable"
+    },
+    {
+      "ts": "2026-12-28T15:14:17Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-28T15:15:01Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Normal Clearing"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 576,
+    "packets_received": 807,
+    "packet_loss_pct": 1.16,
+    "jitter_ms": 8.0,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-28T15:14:16.400000Z WARN first route 503, retried on secondary route, call completed"
+  ]
+}

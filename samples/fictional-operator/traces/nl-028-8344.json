@@ -1,0 +1,36 @@
+{
+  "call_id": "nl-028-8344",
+  "ivr_service": "northline-sim-services",
+  "timestamp": "2026-12-28T09:37:04Z",
+  "sbc_node": "sbc-nl-2.example.invalid",
+  "trunk_group": "tg-nl-b",
+  "sip_events": [
+    {
+      "ts": "2026-12-28T09:37:04Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-28T09:37:05Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-28T09:37:49Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Media Timeout"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": [
+    "2026-12-28T09:37:19Z ERR media rtp timeout, no inbound packets for 10s, call=nl-028-8344"
+  ]
+}

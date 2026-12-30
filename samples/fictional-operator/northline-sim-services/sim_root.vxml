@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en">
+  <catch event="noinput nomatch">
+    <reprompt/>
+  </catch>
+  <menu id="simMenu">
+    <prompt>SIM services. Press 1 to retrieve your PUK, 2 for SIM replacement, 3 for roaming.</prompt>
+    <choice dtmf="1" next="puk.vxml#pukLookup"/>
+    <choice dtmf="2" next="sim_swap.vxml#swapStart"/>
+    <choice dtmf="3" next="roaming.vxml#roamingMenu"/>
+  </menu>
+</vxml>

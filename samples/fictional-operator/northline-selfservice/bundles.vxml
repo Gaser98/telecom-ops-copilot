@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" application="shared_handlers.vxml">
+  <var name="lang" expr="'en'"/>
+  <menu id="bundleMenu">
+    <prompt>
+      <audio src="audio/bundles_en.wav"/>
+      Press 1 for the daily data bundle, 2 for the weekly bundle, 9 to go back.
+    </prompt>
+    <choice dtmf="1" next="#confirmBundle"/>
+    <choice dtmf="2" next="#confirmBundle"/>
+    <choice dtmf="9" next="selfservice_root.vxml#mainMenu"/>
+    <choice dtmf="8" expr="'bundles_' + lang + '.vxml#bundleMenu'"/>
+  </menu>
+  <form id="confirmBundle">
+    <field name="ok" type="boolean">
+      <prompt>Press 1 to confirm the purchase.</prompt>
+      <filled>
+        <submit next="https://api.northline.example.invalid/v2/bundles/purchase" method="post" namelist="ok"/>
+        <goto next="#purchaseDone"/>
+      </filled>
+    </field>
+  </form>
+  <form id="purchaseDone">
+    <block>
+      <prompt>Your bundle is active. Thank you.</prompt>
+      <disconnect/>
+    </block>
+  </form>
+</vxml>

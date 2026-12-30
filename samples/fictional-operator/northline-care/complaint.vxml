@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en" application="care_shared.vxml">
+  <form id="fileComplaint">
+    <block>
+      <if cond="session.business_hours">
+        <goto next="#routeToQueue"/>
+      <else/>
+        <goto next="callback.vxml#callbackRequest"/>
+      </if>
+    </block>
+  </form>
+  <form id="routeToQueue">
+    <block>
+      <prompt>Please hold while we connect you to the complaints team.</prompt>
+      <exit/>
+    </block>
+  </form>
+  <form id="complaintStatus">
+    <field name="ticket" type="digits?length=6">
+      <prompt>Enter your six digit complaint reference.</prompt>
+      <filled>
+        <data src="https://api.northline.example.invalid/v2/complaints/status" namelist="ticket"/>
+        <disconnect/>
+      </filled>
+    </field>
+  </form>
+</vxml>

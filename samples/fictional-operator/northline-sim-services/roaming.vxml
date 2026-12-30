@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en">
+  <menu id="roamingMenu">
+    <prompt>Roaming. Press 1 to activate roaming, 2 to hear roaming rates.</prompt>
+    <choice dtmf="1" next="#activateRoaming"/>
+    <choice dtmf="2" next="#roamingRates"/>
+    <noinput><reprompt/></noinput>
+    <nomatch><reprompt/></nomatch>
+  </menu>
+  <form id="activateRoaming">
+    <block>
+      <submit next="https://api.northline.example.invalid/v2/roaming/activate" method="post"/>
+      <prompt>Roaming is now active.</prompt>
+      <disconnect/>
+    </block>
+    <catch event="error.badfetch error.semantic">
+      <prompt>Roaming activation failed.</prompt>
+      <disconnect/>
+    </catch>
+  </form>
+  <form id="roamingRates">
+    <block>
+      <prompt>Roaming rates depend on the zone you are visiting.</prompt>
+    </block>
+  </form>
+</vxml>

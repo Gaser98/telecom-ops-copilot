@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en" application="care_shared.vxml">
+  <menu id="careMenu">
+    <prompt>Complaints and support. Press 1 to file a complaint, 2 to request a callback, 3 to check complaint status.</prompt>
+    <choice dtmf="1" next="complaint.vxml#fileComplaint"/>
+    <choice dtmf="2" next="callback.vxml#callbackRequest"/>
+    <choice dtmf="3" next="complaint.vxml#complaintStatus"/>
+  </menu>
+</vxml>

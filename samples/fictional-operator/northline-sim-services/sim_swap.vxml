@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en">
+  <form id="swapStart">
+    <block>
+      <prompt>SIM replacement requires a specialist. Please hold.</prompt>
+      <exit/>
+    </block>
+  </form>
+  <form id="swapLegacyFax">
+    <block>
+      <prompt>Legacy fax confirmation.</prompt>
+      <disconnect/>
+    </block>
+  </form>
+</vxml>

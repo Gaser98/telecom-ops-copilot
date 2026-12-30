@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en">
+  <form id="verifyId">
+    <field name="idlast4" type="digits?length=4">
+      <prompt>Enter the last four digits of your ID document.</prompt>
+      <noinput><reprompt/></noinput>
+      <nomatch><reprompt/></nomatch>
+      <filled>
+        <subdialog name="otp" src="#otpCheck"/>
+        <return namelist="idlast4"/>
+      </filled>
+    </field>
+  </form>
+  <form id="otpCheck">
+    <field name="otp" type="digits?length=6">
+      <prompt>Enter the six digit code we sent by SMS.</prompt>
+      <noinput><reprompt/></noinput>
+      <nomatch><reprompt/></nomatch>
+      <filled><return namelist="otp"/></filled>
+    </field>
+  </form>
+</vxml>

@@ -1,0 +1,30 @@
+{
+  "call_id": "nl-013-7272",
+  "ivr_service": "northline-selfservice",
+  "timestamp": "2026-12-28T12:31:19Z",
+  "sbc_node": "sbc-nl-2.example.invalid",
+  "trunk_group": "tg-nl-a",
+  "sip_events": [
+    {
+      "ts": "2026-12-28T12:31:19Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-28T12:31:19.500000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "reason": "No circuit/channel available",
+      "headers": {
+        "Reason": "Q.850;cause=34;text=\"no circuit available\""
+      },
+      "status_code": "503"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

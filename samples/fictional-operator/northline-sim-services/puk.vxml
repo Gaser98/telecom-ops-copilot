@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en">
+  <form id="pukLookup">
+    <subdialog name="verify" src="identity.vxml#verifyId"/>
+    <block>
+      <data src="https://api.northline.example.invalid/v2/sim/puk" method="post"/>
+      <prompt>Your PUK code is being read out.</prompt>
+      <disconnect/>
+    </block>
+    <catch event="error.badfetch">
+      <prompt>We cannot retrieve your PUK right now.</prompt>
+      <disconnect/>
+    </catch>
+  </form>
+</vxml>

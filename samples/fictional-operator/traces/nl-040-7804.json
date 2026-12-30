@@ -1,0 +1,64 @@
+{
+  "call_id": "nl-040-7804",
+  "ivr_service": "northline-selfservice",
+  "timestamp": "2026-12-28T17:32:08Z",
+  "sbc_node": "sbc-nl-2.example.invalid",
+  "trunk_group": "tg-nl-b",
+  "sip_events": [
+    {
+      "ts": "2026-12-28T17:32:08Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-28T17:32:09Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-28T17:32:30Z",
+      "leg": "outbound",
+      "method": "INVITE",
+      "status_code": 603,
+      "reason": "Transfer target failed"
+    },
+    {
+      "ts": "2026-12-28T17:32:53Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Transfer Failed"
+    }
+  ],
+  "ccxml_events": [
+    {
+      "ts": "2026-12-28T17:32:28Z",
+      "event": "createcall",
+      "leg": "outbound",
+      "flow_node_id": "session.ccxml#queue_agent",
+      "reason": "sip:care-queue@cc.northline.example.invalid"
+    },
+    {
+      "ts": "2026-12-28T17:32:30Z",
+      "event": "connection.failed",
+      "leg": "outbound",
+      "sip_code": 603,
+      "reason": "transfer failed",
+      "flow_node_id": "session.ccxml#queue_agent"
+    }
+  ],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 787,
+    "packets_received": 321,
+    "packet_loss_pct": 0.03,
+    "jitter_ms": 8.0,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

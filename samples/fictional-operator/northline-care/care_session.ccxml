@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ccxml version="1.0">
+  <var name="phase" expr="'start'"/>
+  <eventprocessor statevariable="phase">
+    <transition state="start" event="connection.alerting">
+      <accept/>
+      <assign name="phase" expr="'care_dialog'"/>
+    </transition>
+    <transition state="care_dialog" event="connection.connected">
+      <dialogstart src="care_root.vxml"/>
+    </transition>
+    <transition state="care_dialog" event="dialog.exit">
+      <if cond="event$.values &amp;&amp; event$.values.route == 'callback'">
+        <assign name="phase" expr="'callback_dial'"/>
+      <else/>
+        <assign name="phase" expr="'complaint_queue'"/>
+      </if>
+    </transition>
+    <transition state="complaint_queue" event="connection.progressing">
+      <createcall dest="'sip:complaints@cc.northline.example.invalid'"/>
+    </transition>
+    <transition state="complaint_queue" event="connection.failed">
+      <exit/>
+    </transition>
+    <transition state="callback_dial" event="connection.progressing">
+      <createcall dest="'sip:callback-scheduler@cc.northline.example.invalid'"/>
+    </transition>
+    <transition state="callback_dial" event="connection.connected">
+      <join id1="event$.connectionid" id2="session.connid"/>
+    </transition>
+    <transition state="callback_dial" event="connection.failed">
+      <exit/>
+    </transition>
+    <transition state="*" event="connection.disconnected">
+      <exit/>
+    </transition>
+  </eventprocessor>
+</ccxml>

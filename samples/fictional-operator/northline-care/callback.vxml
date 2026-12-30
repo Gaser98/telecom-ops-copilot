@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en" application="care_shared.vxml">
+  <form id="callbackRequest">
+    <field name="when" type="digits?length=1">
+      <prompt>Press 1 for a callback in the morning, 2 for the afternoon.</prompt>
+      <filled>
+        <var name="route" expr="'callback'"/>
+        <submit next="https://api.northline.example.invalid/v2/callbacks" namelist="when"/>
+        <exit namelist="route"/>
+      </filled>
+    </field>
+  </form>
+  <form id="callbackConfirmOld">
+    <block>
+      <prompt>Old callback confirmation.</prompt>
+      <goto next="care_root.vxml#careMenu"/>
+    </block>
+  </form>
+</vxml>

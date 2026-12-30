@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en" application="shared_handlers.vxml">
+  <property name="timeout" value="6s"/>
+  <var name="retries" expr="0"/>
+  <menu id="mainMenu" dtmf="true">
+    <prompt>
+      <audio src="audio/welcome_en.wav">Welcome to Northline Mobile self service.</audio>
+      For your balance press 1. To buy a bundle press 2. To recharge press 3. For an agent press 0.
+    </prompt>
+    <choice dtmf="1" next="balance.vxml#balanceCheck"/>
+    <choice dtmf="2" next="bundles.vxml#bundleMenu"/>
+    <choice dtmf="3" next="recharge.vxml#rechargeStart"/>
+    <choice dtmf="0" next="#agentExit"/>
+  </menu>
+  <form id="agentExit">
+    <block>
+      <var name="route" expr="'agent'"/>
+      <exit namelist="route"/>
+    </block>
+  </form>
+</vxml>

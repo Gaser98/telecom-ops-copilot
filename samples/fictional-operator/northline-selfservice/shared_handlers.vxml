@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vxml version="2.1" xml:lang="en">
+  <catch event="noinput" count="1">
+    <prompt>Sorry, I did not hear anything.</prompt>
+    <reprompt/>
+  </catch>
+  <catch event="noinput" count="3">
+    <prompt>We could not detect a selection. Goodbye.</prompt>
+    <disconnect/>
+  </catch>
+  <catch event="nomatch">
+    <prompt>That is not a valid choice.</prompt>
+    <reprompt/>
+  </catch>
+  <catch event="error.connection">
+    <prompt>A connection problem occurred.</prompt>
+    <disconnect/>
+  </catch>
+</vxml>
