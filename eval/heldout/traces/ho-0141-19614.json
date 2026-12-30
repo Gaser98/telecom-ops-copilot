@@ -1,0 +1,74 @@
+{
+  "call_id": "ho-0141-19614",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T12:13:02Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0285",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T12:13:02Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T12:13:02.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T12:13:03Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T12:13:42Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Max Retries"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T12:13:07Z",
+      "event": "noinput timeout",
+      "flow_node_id": "pin_auth.vxml#pinEntry",
+      "detail": "attempt=1"
+    },
+    {
+      "ts": "2026-12-29T12:13:11Z",
+      "event": "noinput timeout",
+      "flow_node_id": "pin_auth.vxml#pinEntry",
+      "detail": "attempt=2"
+    },
+    {
+      "ts": "2026-12-29T12:13:15Z",
+      "event": "noinput timeout",
+      "flow_node_id": "pin_auth.vxml#pinEntry",
+      "detail": "attempt=3"
+    },
+    {
+      "ts": "2026-12-29T12:13:27Z",
+      "event": "exit",
+      "reason": "max_noinput",
+      "flow_node_id": "pin_auth.vxml#pinEntry"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 1228,
+    "packets_received": 965,
+    "packet_loss_pct": 0.44,
+    "jitter_ms": 14.3,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

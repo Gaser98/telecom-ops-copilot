@@ -1,0 +1,392 @@
+{
+  "app_id": "northline-care",
+  "app_summary": "The Northline Care IVR application provides users with options to file complaints, request callbacks, and check complaint status. It guides users through a series of prompts and transfers them to the appropriate service queues.",
+  "documents": [
+    "callback.vxml",
+    "care_root.vxml",
+    "care_session.ccxml",
+    "care_shared.vxml",
+    "complaint.vxml"
+  ],
+  "entry_nodes": [
+    "care_session.ccxml#start"
+  ],
+  "node_count": 10,
+  "edge_count": 7,
+  "issue_count": 14,
+  "nodes": [
+    {
+      "node_id": "callback.vxml#callbackRequest",
+      "doc_name": "callback.vxml",
+      "local_id": "callbackRequest",
+      "node_type": "vxml_form",
+      "label": "Form: callbackRequest",
+      "prompts": [
+        "Press 1 for a callback in the morning, 2 for the afternoon."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [
+        "https://api.northline.example.invalid/v2/callbacks"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Prompts the user to request a callback for either the morning or the afternoon."
+    },
+    {
+      "node_id": "callback.vxml#callbackConfirmOld",
+      "doc_name": "callback.vxml",
+      "local_id": "callbackConfirmOld",
+      "node_type": "vxml_form",
+      "label": "Form: callbackConfirmOld",
+      "prompts": [
+        "Old callback confirmation."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Confirms an old callback request."
+    },
+    {
+      "node_id": "care_root.vxml#careMenu",
+      "doc_name": "care_root.vxml",
+      "local_id": "careMenu",
+      "node_type": "vxml_menu",
+      "label": "Menu: careMenu",
+      "prompts": [
+        "Complaints and support. Press 1 to file a complaint, 2 to request a callback, 3 to check complaint status."
+      ],
+      "dtmf_choices": [
+        {
+          "dtmf": "1",
+          "label": "DTMF 1",
+          "next": "complaint.vxml#fileComplaint"
+        },
+        {
+          "dtmf": "2",
+          "label": "DTMF 2",
+          "next": "callback.vxml#callbackRequest"
+        },
+        {
+          "dtmf": "3",
+          "label": "DTMF 3",
+          "next": "complaint.vxml#complaintStatus"
+        }
+      ],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Provides the main menu for complaints and support, allowing users to file a complaint, request a callback, or check complaint status."
+    },
+    {
+      "node_id": "care_session.ccxml#start",
+      "doc_name": "care_session.ccxml",
+      "local_id": "start",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: start",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.alerting"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": true,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Initializes the care session and handles the alerting event during connection."
+    },
+    {
+      "node_id": "care_session.ccxml#care_dialog",
+      "doc_name": "care_session.ccxml",
+      "local_id": "care_dialog",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: care_dialog",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.connected",
+        "dialog.exit"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Manages the care dialog session and handles connection and exit events."
+    },
+    {
+      "node_id": "care_session.ccxml#complaint_queue",
+      "doc_name": "care_session.ccxml",
+      "local_id": "complaint_queue",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: complaint_queue",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.progressing",
+        "connection.failed"
+      ],
+      "external_fetches": [],
+      "transfers": [
+        "sip:complaints@cc.northline.example.invalid"
+      ],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Transfers the call to the complaints queue and handles progressing and failed connection events."
+    },
+    {
+      "node_id": "care_session.ccxml#callback_dial",
+      "doc_name": "care_session.ccxml",
+      "local_id": "callback_dial",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: callback_dial",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.progressing",
+        "connection.connected",
+        "connection.failed"
+      ],
+      "external_fetches": [],
+      "transfers": [
+        "sip:callback-scheduler@cc.northline.example.invalid"
+      ],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Initiates the callback dial process and handles progressing, connected, and failed connection events."
+    },
+    {
+      "node_id": "complaint.vxml#fileComplaint",
+      "doc_name": "complaint.vxml",
+      "local_id": "fileComplaint",
+      "node_type": "vxml_form",
+      "label": "Form: fileComplaint",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Guides the user through the process of filing a complaint."
+    },
+    {
+      "node_id": "complaint.vxml#routeToQueue",
+      "doc_name": "complaint.vxml",
+      "local_id": "routeToQueue",
+      "node_type": "vxml_form",
+      "label": "Form: routeToQueue",
+      "prompts": [
+        "Please hold while we connect you to the complaints team."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Informs the user to hold while being connected to the complaints team."
+    },
+    {
+      "node_id": "complaint.vxml#complaintStatus",
+      "doc_name": "complaint.vxml",
+      "local_id": "complaintStatus",
+      "node_type": "vxml_form",
+      "label": "Form: complaintStatus",
+      "prompts": [
+        "Enter your six digit complaint reference."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [
+        "https://api.northline.example.invalid/v2/complaints/status"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Prompts the user to enter their complaint reference number to check the status of their complaint."
+    }
+  ],
+  "edges": [
+    {
+      "source": "callback.vxml#callbackConfirmOld",
+      "target": "care_root.vxml#careMenu",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    },
+    {
+      "source": "care_root.vxml#careMenu",
+      "target": "complaint.vxml#fileComplaint",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 1: DTMF 1",
+      "resolved": true
+    },
+    {
+      "source": "care_root.vxml#careMenu",
+      "target": "callback.vxml#callbackRequest",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 2: DTMF 2",
+      "resolved": true
+    },
+    {
+      "source": "care_root.vxml#careMenu",
+      "target": "complaint.vxml#complaintStatus",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 3: DTMF 3",
+      "resolved": true
+    },
+    {
+      "source": "care_session.ccxml#care_dialog",
+      "target": "care_root.vxml#careMenu",
+      "edge_type": "dialogstart",
+      "label": "on connection.connected: dialogstart",
+      "resolved": true
+    },
+    {
+      "source": "complaint.vxml#fileComplaint",
+      "target": "complaint.vxml#routeToQueue",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    },
+    {
+      "source": "complaint.vxml#fileComplaint",
+      "target": "callback.vxml#callbackRequest",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    }
+  ],
+  "issues": [
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "callback.vxml#callbackRequest",
+      "doc_name": "callback.vxml",
+      "message": "Node 'callback.vxml#callbackRequest' (vxml_form) is unreachable from app entry points ['care_session.ccxml#start']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "callback.vxml#callbackConfirmOld",
+      "doc_name": "callback.vxml",
+      "message": "Node 'callback.vxml#callbackConfirmOld' (vxml_form) is unreachable from app entry points ['care_session.ccxml#start']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "care_root.vxml#careMenu",
+      "doc_name": "care_root.vxml",
+      "message": "Node 'care_root.vxml#careMenu' (vxml_menu) is unreachable from app entry points ['care_session.ccxml#start']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "care_session.ccxml#care_dialog",
+      "doc_name": "care_session.ccxml",
+      "message": "Node 'care_session.ccxml#care_dialog' (ccxml_state) is unreachable from app entry points ['care_session.ccxml#start']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "care_session.ccxml#complaint_queue",
+      "doc_name": "care_session.ccxml",
+      "message": "Node 'care_session.ccxml#complaint_queue' (ccxml_state) is unreachable from app entry points ['care_session.ccxml#start']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "care_session.ccxml#callback_dial",
+      "doc_name": "care_session.ccxml",
+      "message": "Node 'care_session.ccxml#callback_dial' (ccxml_state) is unreachable from app entry points ['care_session.ccxml#start']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "complaint.vxml#fileComplaint",
+      "doc_name": "complaint.vxml",
+      "message": "Node 'complaint.vxml#fileComplaint' (vxml_form) is unreachable from app entry points ['care_session.ccxml#start']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "complaint.vxml#routeToQueue",
+      "doc_name": "complaint.vxml",
+      "message": "Node 'complaint.vxml#routeToQueue' (vxml_form) is unreachable from app entry points ['care_session.ccxml#start']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "complaint.vxml#complaintStatus",
+      "doc_name": "complaint.vxml",
+      "message": "Node 'complaint.vxml#complaintStatus' (vxml_form) is unreachable from app entry points ['care_session.ccxml#start']."
+    },
+    {
+      "issue_type": "MISSING_ERROR_HANDLER",
+      "severity": "CRITICAL",
+      "node_id": "callback.vxml#callbackRequest",
+      "doc_name": "callback.vxml",
+      "message": "Node 'callback.vxml#callbackRequest' performs external fetch/transfer without an error or failure handler."
+    },
+    {
+      "issue_type": "MISSING_NOINPUT_HANDLER",
+      "severity": "WARN",
+      "node_id": "care_root.vxml#careMenu",
+      "doc_name": "care_root.vxml",
+      "message": "Interactive node 'care_root.vxml#careMenu' has no <noinput> handler locally or at document scope."
+    },
+    {
+      "issue_type": "MISSING_NOMATCH_HANDLER",
+      "severity": "WARN",
+      "node_id": "care_root.vxml#careMenu",
+      "doc_name": "care_root.vxml",
+      "message": "Interactive node 'care_root.vxml#careMenu' has no <nomatch> handler locally or at document scope."
+    },
+    {
+      "issue_type": "DEAD_END_BRANCH",
+      "severity": "WARN",
+      "node_id": "care_session.ccxml#start",
+      "doc_name": "care_session.ccxml",
+      "message": "Node 'care_session.ccxml#start' has no outgoing transitions and no <disconnect>/<exit>/<transfer>."
+    },
+    {
+      "issue_type": "MISSING_ERROR_HANDLER",
+      "severity": "CRITICAL",
+      "node_id": "complaint.vxml#complaintStatus",
+      "doc_name": "complaint.vxml",
+      "message": "Node 'complaint.vxml#complaintStatus' performs external fetch/transfer without an error or failure handler."
+    }
+  ],
+  "generated_at": "2026-12-30T21:37:21.302967+00:00",
+  "processing_ms": 1880.0,
+  "model_id": "us.amazon.nova-lite-v1:0",
+  "input_tokens": 1122,
+  "output_tokens": 344,
+  "bedrock_latency_ms": 1878.4
+}

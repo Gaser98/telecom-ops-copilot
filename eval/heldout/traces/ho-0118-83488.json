@@ -1,0 +1,52 @@
+{
+  "call_id": "ho-0118-83488",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T16:21:56Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0254",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T16:21:56Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T16:21:56.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T16:21:57Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T16:22:36Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Dialog Error"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 768,
+    "packets_received": 700,
+    "packet_loss_pct": 1.49,
+    "jitter_ms": 4.4,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T16:22:05Z ERROR voicebrowser ho-0118-83488 error.badfetch uri=https://svc.support.example.org/api/diagnostics HTTP 500",
+    "2026-12-29T16:22:08Z WARN voicebrowser ho-0118-83488 dialog aborted (badfetch)"
+  ]
+}

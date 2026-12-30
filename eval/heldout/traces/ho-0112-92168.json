@@ -1,0 +1,70 @@
+{
+  "call_id": "ho-0112-92168",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T10:36:59Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0264",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T10:36:59Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T10:36:59.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T10:37:00Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T10:37:39Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Dialog Error"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T10:37:02Z",
+      "event": "input_matched",
+      "flow_node_id": "account_menu.vxml#acctMenu",
+      "detail": "dtmf=1"
+    },
+    {
+      "ts": "2026-12-29T10:37:08Z",
+      "event": "fetch.error",
+      "http_status": 503,
+      "url": "https://svc.account.example.org/api/balance",
+      "latency_ms": 1885,
+      "flow_node_id": "account_menu.vxml#balanceForm"
+    },
+    {
+      "ts": "2026-12-29T10:37:11Z",
+      "event": "exit",
+      "reason": "error.badfetch",
+      "flow_node_id": "account_menu.vxml#balanceForm"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 604,
+    "packets_received": 1424,
+    "packet_loss_pct": 0.43,
+    "jitter_ms": 11.1,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

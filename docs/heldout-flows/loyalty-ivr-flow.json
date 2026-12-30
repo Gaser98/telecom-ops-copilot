@@ -1,0 +1,284 @@
+{
+  "app_id": "loyalty-ivr",
+  "app_summary": "This IVR application manages loyalty program interactions, allowing users to check their points, redeem rewards, and access tier information. It handles user inputs and connects them to the appropriate service desks when necessary.",
+  "documents": [
+    "loyalty_ctrl.ccxml",
+    "loyalty_top.vxml",
+    "rewards.vxml"
+  ],
+  "entry_nodes": [
+    "loyalty_ctrl.ccxml#boot"
+  ],
+  "node_count": 9,
+  "edge_count": 8,
+  "issue_count": 2,
+  "nodes": [
+    {
+      "node_id": "loyalty_ctrl.ccxml#boot",
+      "doc_name": "loyalty_ctrl.ccxml",
+      "local_id": "boot",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: boot",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.alerting"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": true,
+      "is_terminal": false,
+      "description": "This initial state handles the connection alerting event."
+    },
+    {
+      "node_id": "loyalty_ctrl.ccxml#main",
+      "doc_name": "loyalty_ctrl.ccxml",
+      "local_id": "main",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: main",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.connected",
+        "dialog.exit"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "description": "This state manages the main flow of the IVR, handling connection events and dialog exits."
+    },
+    {
+      "node_id": "loyalty_ctrl.ccxml#bridge_desk",
+      "doc_name": "loyalty_ctrl.ccxml",
+      "local_id": "bridge_desk",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: bridge_desk",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.progressing",
+        "connection.failed"
+      ],
+      "external_fetches": [],
+      "transfers": [
+        "sip:loyalty-desk@contact.example.org"
+      ],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "This state transfers the call to the loyalty desk when the connection is progressing or if it fails."
+    },
+    {
+      "node_id": "loyalty_top.vxml#topChoices",
+      "doc_name": "loyalty_top.vxml",
+      "local_id": "topChoices",
+      "node_type": "vxml_menu",
+      "label": "Menu: topChoices",
+      "prompts": [
+        "Loyalty rewards. To repeat this menu press 9."
+      ],
+      "dtmf_choices": [
+        {
+          "dtmf": "1",
+          "label": "Check points",
+          "next": "rewards.vxml#memberId"
+        },
+        {
+          "dtmf": "2",
+          "label": "Redeem",
+          "next": "#redeemOffer"
+        }
+      ],
+      "grammars": [],
+      "events_handled": [
+        "noinput",
+        "nomatch"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "description": "This menu prompts the user to choose between checking points or redeeming rewards."
+    },
+    {
+      "node_id": "loyalty_top.vxml#redeemOffer",
+      "doc_name": "loyalty_top.vxml",
+      "local_id": "redeemOffer",
+      "node_type": "vxml_form",
+      "label": "Form: redeemOffer",
+      "prompts": [
+        "Redeeming your offer."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "description": "This form handles the process of redeeming an offer."
+    },
+    {
+      "node_id": "loyalty_top.vxml#legacyTierInfo",
+      "doc_name": "loyalty_top.vxml",
+      "local_id": "legacyTierInfo",
+      "node_type": "vxml_form",
+      "label": "Form: legacyTierInfo",
+      "prompts": [
+        "Tier information."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "description": "This form provides information about the user's tier."
+    },
+    {
+      "node_id": "rewards.vxml#memberId",
+      "doc_name": "rewards.vxml",
+      "local_id": "memberId",
+      "node_type": "vxml_form",
+      "label": "Form: memberId",
+      "prompts": [
+        "Enter your membership number.",
+        "Sorry."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "noinput",
+        "nomatch",
+        "error.badfetch error.semantic"
+      ],
+      "external_fetches": [
+        "https://svc.loyalty.example.org/api/points"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "This form prompts the user to enter their membership number and fetches their points balance."
+    },
+    {
+      "node_id": "rewards.vxml#pointsLookup",
+      "doc_name": "rewards.vxml",
+      "local_id": "pointsLookup",
+      "node_type": "vxml_form",
+      "label": "Form: pointsLookup",
+      "prompts": [
+        "Your points balance is being read."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "description": "This form reads the user's points balance."
+    },
+    {
+      "node_id": "rewards.vxml#redeemDone",
+      "doc_name": "rewards.vxml",
+      "local_id": "redeemDone",
+      "node_type": "vxml_form",
+      "label": "Form: redeemDone",
+      "prompts": [
+        "Done."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "This form confirms the completion of the redemption process."
+    }
+  ],
+  "edges": [
+    {
+      "source": "loyalty_ctrl.ccxml#boot",
+      "target": "loyalty_ctrl.ccxml#main",
+      "edge_type": "state_transition",
+      "label": "on connection.alerting",
+      "resolved": true
+    },
+    {
+      "source": "loyalty_ctrl.ccxml#main",
+      "target": "loyalty_top.vxml#topChoices",
+      "edge_type": "dialogstart",
+      "label": "on connection.connected: dialogstart",
+      "resolved": true
+    },
+    {
+      "source": "loyalty_ctrl.ccxml#main",
+      "target": "loyalty_ctrl.ccxml#bridge_desk",
+      "edge_type": "state_transition",
+      "label": "on dialog.exit",
+      "resolved": true
+    },
+    {
+      "source": "loyalty_top.vxml#topChoices",
+      "target": "rewards.vxml#memberId",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 1: Check points",
+      "resolved": true
+    },
+    {
+      "source": "loyalty_top.vxml#topChoices",
+      "target": "loyalty_top.vxml#redeemOffer",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 2: Redeem",
+      "resolved": true
+    },
+    {
+      "source": "loyalty_top.vxml#redeemOffer",
+      "target": "rewards.vxml#redeemDone",
+      "edge_type": "submit",
+      "label": "submit",
+      "resolved": true
+    },
+    {
+      "source": "loyalty_top.vxml#legacyTierInfo",
+      "target": "loyalty_top.vxml#topChoices",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    },
+    {
+      "source": "rewards.vxml#memberId",
+      "target": "rewards.vxml#pointsLookup",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    }
+  ],
+  "issues": [
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "loyalty_top.vxml#legacyTierInfo",
+      "doc_name": "loyalty_top.vxml",
+      "message": "Node 'loyalty_top.vxml#legacyTierInfo' (vxml_form) is unreachable from app entry points ['loyalty_ctrl.ccxml#boot']."
+    },
+    {
+      "issue_type": "DEAD_END_BRANCH",
+      "severity": "WARN",
+      "node_id": "rewards.vxml#pointsLookup",
+      "doc_name": "rewards.vxml",
+      "message": "Node 'rewards.vxml#pointsLookup' has no outgoing transitions and no <disconnect>/<exit>/<transfer>."
+    }
+  ],
+  "generated_at": "2026-12-30T21:30:52.886191+00:00",
+  "processing_ms": 2275.8,
+  "model_id": "us.amazon.nova-lite-v1:0",
+  "input_tokens": 983,
+  "output_tokens": 304,
+  "bedrock_latency_ms": 2200.2
+}

@@ -13,3 +13,5 @@ infra/builds/
 data/
 .env
 *.log
+infra/backend.hcl
+infra/backend_override.tf

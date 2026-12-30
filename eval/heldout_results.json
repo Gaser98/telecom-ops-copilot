@@ -1,0 +1,3194 @@
+{
+  "set": "heldout",
+  "evaluated_at_utc": "2026-12-30T21:36:59.572341+00:00",
+  "traces": 170,
+  "flow_evaluation": {
+    "apps": 3,
+    "nodes": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "edges": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+    },
+    "issues": {
+      "tp": 5,
+      "fp": 9,
+      "fn": 3,
+      "precision": 0.3571,
+      "recall": 0.625,
+      "f1": 0.4545
+    },
+    "per_app": {
+      "account-mgmt-ivr": {
+        "nodes": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "missing": [
+            [
+              "account_menu.vxml#acctMenu",
+              "pin_auth.vxml#pinEntry",
+              "dtmf_choice"
+            ],
+            [
+              "controller.ccxml#idle",
+              "controller.ccxml#serving",
+              "state_transition"
+            ],
+            [
+              "controller.ccxml#serving",
+              "account_menu.vxml#acctMenu",
+              "dialogstart"
+            ],
+            [
+              "controller.ccxml#serving",
+              "controller.ccxml#xfer_agent",
+              "state_transition"
+            ]
+          ],
+          "extra": []
+        },
+        "issues": {
+          "tp": 2,
+          "fp": 8,
+          "fn": 1,
+          "precision": 0.2,
+          "recall": 0.6667,
+          "f1": 0.3077,
+          "missing": [
+            [
+              "MISSING_ERROR_HANDLER",
+              "controller.ccxml#xfer_agent"
+            ]
+          ],
+          "extra": [
+            [
+              "DEAD_END_BRANCH",
+              "controller.ccxml#idle"
+            ],
+            [
+              "MISSING_NOINPUT_HANDLER",
+              "account_menu.vxml#acctMenu"
+            ],
+            [
+              "MISSING_NOMATCH_HANDLER",
+              "account_menu.vxml#acctMenu"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "account_menu.vxml#acctMenu"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "account_menu.vxml#balanceForm"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "controller.ccxml#serving"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "controller.ccxml#xfer_agent"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "pin_auth.vxml#pinEntry"
+            ]
+          ]
+        }
+      },
+      "tech-support-ivr": {
+        "nodes": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "missing": [],
+          "extra": []
+        },
+        "issues": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.3333,
+          "f1": 0.4,
+          "missing": [
+            [
+              "MISSING_NOINPUT_HANDLER",
+              "support_root.vxml#caseEntry"
+            ],
+            [
+              "MISSING_NOMATCH_HANDLER",
+              "support_root.vxml#caseEntry"
+            ]
+          ],
+          "extra": [
+            [
+              "DEAD_END_BRANCH",
+              "support_root.vxml#caseEntry"
+            ]
+          ]
+        }
+      },
+      "loyalty-ivr": {
+        "nodes": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "missing": [],
+          "extra": []
+        },
+        "issues": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "missing": [],
+          "extra": []
+        }
+      }
+    }
+  },
+  "ablations": {
+    "hybrid": {
+      "n": 170,
+      "accuracy": 0.6471,
+      "macro_f1": 0.6937,
+      "per_class": {
+        "CCXML_TRANSFER_FAILURE": {
+          "precision": 0.9167,
+          "recall": 0.55,
+          "f1": 0.6875,
+          "support": 20
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 20
+        },
+        "HEALTHY": {
+          "precision": 0.3151,
+          "recall": 0.7667,
+          "f1": 0.4466,
+          "support": 30
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "precision": 1.0,
+          "recall": 0.55,
+          "f1": 0.7097,
+          "support": 20
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "support": 20
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 20
+        },
+        "SIP_USER_BUSY_486": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 20
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "precision": 1.0,
+          "recall": 0.55,
+          "f1": 0.7097,
+          "support": 20
+        }
+      },
+      "confusion_matrix": {
+        "CCXML_TRANSFER_FAILURE": {
+          "CCXML_TRANSFER_FAILURE": 11,
+          "HEALTHY": 9
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "DTMF_NOINPUT_LOOP": 16,
+          "HEALTHY": 4
+        },
+        "HEALTHY": {
+          "HEALTHY": 23,
+          "SIP_TRUNK_CONGESTION_503": 4,
+          "CCXML_TRANSFER_FAILURE": 1,
+          "SIP_USER_BUSY_486": 2
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "MEDIA_RTP_TIMEOUT": 11,
+          "HEALTHY": 9
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "SIP_REQUEST_TIMEOUT_408": 15,
+          "HEALTHY": 5
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "SIP_TRUNK_CONGESTION_503": 8,
+          "HEALTHY": 9,
+          "SIP_USER_BUSY_486": 3
+        },
+        "SIP_USER_BUSY_486": {
+          "SIP_USER_BUSY_486": 15,
+          "HEALTHY": 5
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "VXML_BACKEND_FETCH_ERROR": 11,
+          "HEALTHY": 9
+        }
+      },
+      "by_group": {
+        "ambiguous": {
+          "correct": 16,
+          "total": 20,
+          "accuracy": 0.8
+        },
+        "baseline": {
+          "correct": 26,
+          "total": 26,
+          "accuracy": 1.0
+        },
+        "compound": {
+          "correct": 7,
+          "total": 10,
+          "accuracy": 0.7
+        },
+        "missing_fields": {
+          "correct": 9,
+          "total": 31,
+          "accuracy": 0.2903
+        },
+        "noisy_healthy": {
+          "correct": 11,
+          "total": 18,
+          "accuracy": 0.6111
+        },
+        "out_of_order": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "retransmission": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "vendor_variation": {
+          "correct": 34,
+          "total": 58,
+          "accuracy": 0.5862
+        }
+      },
+      "e2e_latency_ms": {
+        "p50": 2997.3,
+        "p95": 5940.1
+      },
+      "tokens": {
+        "input": 91705,
+        "output": 16294
+      },
+      "llm_invoked": 97,
+      "llm_invalid_output": 0,
+      "cost_per_1000_calls_usd": 0.0615,
+      "records": 170,
+      "flow_node_mapping": {
+        "failed_calls": 140,
+        "mapped_to_any_node": 140,
+        "mapped_to_expected_node": 127,
+        "expected_node_rate": 0.9071
+      },
+      "predictions": {
+        "ho-0001-97061": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0002-44129": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0003-17556": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0004-51232": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0005-35037": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0006-16286": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0007-46170": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0008-70445": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0009-63690": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0010-36573": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0011-26892": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0012-49061": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0013-43877": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0014-31447": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0015-55163": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_bye_reason_timeout"
+        },
+        "ho-0016-56274": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_bye_reason_timeout"
+        },
+        "ho-0017-77228": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_bye_reason_timeout"
+        },
+        "ho-0018-96485": {
+          "truth": "HEALTHY",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "healthy_transfer_ok_after_486"
+        },
+        "ho-0019-11383": {
+          "truth": "HEALTHY",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "healthy_transfer_ok_after_486"
+        },
+        "ho-0020-76293": {
+          "truth": "HEALTHY",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "healthy_transfer_ok_after_486"
+        },
+        "ho-0021-47842": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_packet_loss_22"
+        },
+        "ho-0022-47380": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_packet_loss_22"
+        },
+        "ho-0023-47797": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_packet_loss_22"
+        },
+        "ho-0024-69174": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_fetch_404_handled"
+        },
+        "ho-0025-57408": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_fetch_404_handled"
+        },
+        "ho-0026-72777": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_fetch_404_handled"
+        },
+        "ho-0027-85399": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0028-73370": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0029-19702": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0030-33886": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0031-20462": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0032-91810": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0033-92432": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0034-47299": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0035-56658": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0036-82257": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0037-26138": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0038-31897": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0039-54394": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0040-76395": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0041-10650": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0042-21794": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0043-46177": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0044-70323": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0045-55217": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0046-93661": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0047-27131": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0048-87331": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "c503_with_earlier_486"
+        },
+        "ho-0049-65848": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "c503_with_earlier_486"
+        },
+        "ho-0050-42559": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "c503_with_earlier_486"
+        },
+        "ho-0051-18873": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0052-92693": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0053-56825": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0054-31529": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0055-31195": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0056-27053": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0057-60976": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0058-41516": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "HEALTHY",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0059-47275": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "HEALTHY",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0060-26332": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "HEALTHY",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0061-43734": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "HEALTHY",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0062-76255": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "HEALTHY",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0063-36541": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0064-77616": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0065-81817": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0066-26244": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0067-35594": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0068-76510": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0069-27207": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0070-99857": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0071-60595": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0072-76094": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0073-86792": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0074-67387": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0075-48595": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0076-81445": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0077-23870": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0078-57184": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0079-59230": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0080-95012": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0081-29957": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0082-22836": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0083-61286": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0084-33449": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0085-89891": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0086-33234": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0087-42724": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0088-26045": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_duplicate_events"
+        },
+        "ho-0089-92931": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_duplicate_events"
+        },
+        "ho-0090-74267": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_duplicate_events"
+        },
+        "ho-0091-19545": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0092-30704": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0093-58329": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0094-98892": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0095-42949": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0096-55231": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0097-84942": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0098-88899": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0099-40538": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0100-60126": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0101-12970": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0102-47629": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0103-80624": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0104-27194": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0105-47793": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0106-44308": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0107-44570": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0108-80155": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0109-50638": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0110-28288": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0111-75974": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0112-92168": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0113-59826": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0114-83876": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0115-81736": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0116-47744": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0117-37550": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0118-83488": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0119-88249": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0120-24568": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0121-61342": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0122-62911": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0123-97741": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0124-24805": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0125-96898": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0126-73799": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_then_dtmf_noise"
+        },
+        "ho-0127-53168": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_then_dtmf_noise"
+        },
+        "ho-0128-86564": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_then_dtmf_noise"
+        },
+        "ho-0129-63578": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_404_fatal"
+        },
+        "ho-0130-12105": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_404_fatal"
+        },
+        "ho-0131-17238": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0132-43808": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0133-86336": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0134-46119": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0135-60133": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0136-50027": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0137-73921": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0138-33025": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0139-27963": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0140-96232": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0141-19614": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0142-58841": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0143-30447": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "HEALTHY",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0144-83238": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "HEALTHY",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0145-90183": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "HEALTHY",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0146-13803": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "HEALTHY",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0147-68697": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0148-32554": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0149-12499": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0150-32184": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0151-28064": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0152-74791": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0153-37598": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0154-38255": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0155-17581": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0156-50683": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0157-99008": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0158-29921": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0159-95862": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0160-67940": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0161-61082": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0162-85177": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0163-82003": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0164-45245": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0165-94277": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0166-76171": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0167-79675": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_486_on_outbound_leg"
+        },
+        "ho-0168-16564": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_486_on_outbound_leg"
+        },
+        "ho-0169-86018": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_486_on_outbound_leg"
+        },
+        "ho-0170-74113": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_486_on_outbound_leg"
+        }
+      }
+    },
+    "rules": {
+      "n": 170,
+      "accuracy": 0.6412,
+      "macro_f1": 0.6976,
+      "per_class": {
+        "CCXML_TRANSFER_FAILURE": {
+          "precision": 0.7857,
+          "recall": 0.55,
+          "f1": 0.6471,
+          "support": 20
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 20
+        },
+        "HEALTHY": {
+          "precision": 0.2987,
+          "recall": 0.7667,
+          "f1": 0.4299,
+          "support": 30
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "precision": 1.0,
+          "recall": 0.55,
+          "f1": 0.7097,
+          "support": 20
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "support": 20
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "precision": 0.7333,
+          "recall": 0.55,
+          "f1": 0.6286,
+          "support": 20
+        },
+        "SIP_USER_BUSY_486": {
+          "precision": 1.0,
+          "recall": 0.55,
+          "f1": 0.7097,
+          "support": 20
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "precision": 1.0,
+          "recall": 0.55,
+          "f1": 0.7097,
+          "support": 20
+        }
+      },
+      "confusion_matrix": {
+        "CCXML_TRANSFER_FAILURE": {
+          "CCXML_TRANSFER_FAILURE": 11,
+          "HEALTHY": 9
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "DTMF_NOINPUT_LOOP": 16,
+          "HEALTHY": 4
+        },
+        "HEALTHY": {
+          "HEALTHY": 23,
+          "SIP_TRUNK_CONGESTION_503": 4,
+          "CCXML_TRANSFER_FAILURE": 3
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "MEDIA_RTP_TIMEOUT": 11,
+          "HEALTHY": 9
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "SIP_REQUEST_TIMEOUT_408": 15,
+          "HEALTHY": 5
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "SIP_TRUNK_CONGESTION_503": 11,
+          "HEALTHY": 9
+        },
+        "SIP_USER_BUSY_486": {
+          "SIP_USER_BUSY_486": 11,
+          "HEALTHY": 9
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "VXML_BACKEND_FETCH_ERROR": 11,
+          "HEALTHY": 9
+        }
+      },
+      "by_group": {
+        "ambiguous": {
+          "correct": 12,
+          "total": 20,
+          "accuracy": 0.6
+        },
+        "baseline": {
+          "correct": 26,
+          "total": 26,
+          "accuracy": 1.0
+        },
+        "compound": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "missing_fields": {
+          "correct": 9,
+          "total": 31,
+          "accuracy": 0.2903
+        },
+        "noisy_healthy": {
+          "correct": 11,
+          "total": 18,
+          "accuracy": 0.6111
+        },
+        "out_of_order": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "retransmission": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "vendor_variation": {
+          "correct": 34,
+          "total": 58,
+          "accuracy": 0.5862
+        }
+      },
+      "e2e_latency_ms": null,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "llm_invoked": 0,
+      "llm_invalid_output": 0,
+      "cost_per_1000_calls_usd": 0.0002,
+      "records": 170,
+      "predictions": {
+        "ho-0001-97061": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0002-44129": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0003-17556": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0004-51232": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0005-35037": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0006-16286": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0007-46170": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0008-70445": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0009-63690": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0010-36573": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0011-26892": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0012-49061": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0013-43877": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0014-31447": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0015-55163": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_bye_reason_timeout"
+        },
+        "ho-0016-56274": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_bye_reason_timeout"
+        },
+        "ho-0017-77228": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_bye_reason_timeout"
+        },
+        "ho-0018-96485": {
+          "truth": "HEALTHY",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "healthy_transfer_ok_after_486"
+        },
+        "ho-0019-11383": {
+          "truth": "HEALTHY",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "healthy_transfer_ok_after_486"
+        },
+        "ho-0020-76293": {
+          "truth": "HEALTHY",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "healthy_transfer_ok_after_486"
+        },
+        "ho-0021-47842": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_packet_loss_22"
+        },
+        "ho-0022-47380": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_packet_loss_22"
+        },
+        "ho-0023-47797": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_packet_loss_22"
+        },
+        "ho-0024-69174": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_fetch_404_handled"
+        },
+        "ho-0025-57408": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_fetch_404_handled"
+        },
+        "ho-0026-72777": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_fetch_404_handled"
+        },
+        "ho-0027-85399": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0028-73370": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0029-19702": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0030-33886": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0031-20462": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0032-91810": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0033-92432": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0034-47299": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0035-56658": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0036-82257": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0037-26138": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0038-31897": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0039-54394": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0040-76395": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0041-10650": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0042-21794": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0043-46177": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0044-70323": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0045-55217": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0046-93661": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0047-27131": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0048-87331": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_with_earlier_486"
+        },
+        "ho-0049-65848": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_with_earlier_486"
+        },
+        "ho-0050-42559": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_with_earlier_486"
+        },
+        "ho-0051-18873": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0052-92693": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0053-56825": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0054-31529": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0055-31195": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0056-27053": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0057-60976": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0058-41516": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "HEALTHY",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0059-47275": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "HEALTHY",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0060-26332": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "HEALTHY",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0061-43734": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "HEALTHY",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0062-76255": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "HEALTHY",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0063-36541": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0064-77616": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0065-81817": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0066-26244": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0067-35594": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0068-76510": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0069-27207": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0070-99857": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0071-60595": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0072-76094": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0073-86792": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0074-67387": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0075-48595": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0076-81445": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0077-23870": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0078-57184": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0079-59230": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0080-95012": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0081-29957": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0082-22836": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0083-61286": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0084-33449": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0085-89891": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0086-33234": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0087-42724": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "HEALTHY",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0088-26045": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_duplicate_events"
+        },
+        "ho-0089-92931": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_duplicate_events"
+        },
+        "ho-0090-74267": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_duplicate_events"
+        },
+        "ho-0091-19545": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0092-30704": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0093-58329": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0094-98892": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0095-42949": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0096-55231": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0097-84942": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0098-88899": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0099-40538": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0100-60126": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0101-12970": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0102-47629": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0103-80624": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0104-27194": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0105-47793": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0106-44308": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0107-44570": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0108-80155": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0109-50638": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0110-28288": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0111-75974": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0112-92168": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0113-59826": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0114-83876": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0115-81736": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0116-47744": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0117-37550": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0118-83488": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0119-88249": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0120-24568": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0121-61342": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0122-62911": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0123-97741": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0124-24805": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0125-96898": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "HEALTHY",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0126-73799": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_then_dtmf_noise"
+        },
+        "ho-0127-53168": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_then_dtmf_noise"
+        },
+        "ho-0128-86564": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_then_dtmf_noise"
+        },
+        "ho-0129-63578": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_404_fatal"
+        },
+        "ho-0130-12105": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_404_fatal"
+        },
+        "ho-0131-17238": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0132-43808": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0133-86336": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0134-46119": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0135-60133": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0136-50027": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0137-73921": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0138-33025": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0139-27963": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0140-96232": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0141-19614": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0142-58841": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0143-30447": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "HEALTHY",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0144-83238": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "HEALTHY",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0145-90183": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "HEALTHY",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0146-13803": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "HEALTHY",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0147-68697": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0148-32554": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0149-12499": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0150-32184": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0151-28064": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0152-74791": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0153-37598": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0154-38255": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0155-17581": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0156-50683": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0157-99008": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0158-29921": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0159-95862": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0160-67940": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0161-61082": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0162-85177": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0163-82003": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0164-45245": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0165-94277": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0166-76171": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "HEALTHY",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0167-79675": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_486_on_outbound_leg"
+        },
+        "ho-0168-16564": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_486_on_outbound_leg"
+        },
+        "ho-0169-86018": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_486_on_outbound_leg"
+        },
+        "ho-0170-74113": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_486_on_outbound_leg"
+        }
+      }
+    },
+    "llm": {
+      "n": 170,
+      "accuracy": 0.8706,
+      "macro_f1": 0.8749,
+      "per_class": {
+        "CCXML_TRANSFER_FAILURE": {
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1": 0.9189,
+          "support": 20
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "precision": 0.9048,
+          "recall": 0.95,
+          "f1": 0.9268,
+          "support": 20
+        },
+        "HEALTHY": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 30
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 20
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 20
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "precision": 0.8095,
+          "recall": 0.85,
+          "f1": 0.8293,
+          "support": 20
+        },
+        "SIP_USER_BUSY_486": {
+          "precision": 0.6897,
+          "recall": 1.0,
+          "f1": 0.8163,
+          "support": 20
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "support": 20
+        }
+      },
+      "confusion_matrix": {
+        "CCXML_TRANSFER_FAILURE": {
+          "CCXML_TRANSFER_FAILURE": 17,
+          "SIP_USER_BUSY_486": 3
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "DTMF_NOINPUT_LOOP": 19,
+          "MEDIA_RTP_TIMEOUT": 1
+        },
+        "HEALTHY": {
+          "HEALTHY": 15,
+          "MEDIA_RTP_TIMEOUT": 4,
+          "SIP_TRUNK_CONGESTION_503": 4,
+          "DTMF_NOINPUT_LOOP": 2,
+          "SIP_USER_BUSY_486": 3,
+          "VXML_BACKEND_FETCH_ERROR": 2
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "MEDIA_RTP_TIMEOUT": 20
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "SIP_REQUEST_TIMEOUT_408": 20
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "SIP_TRUNK_CONGESTION_503": 17,
+          "SIP_USER_BUSY_486": 3
+        },
+        "SIP_USER_BUSY_486": {
+          "SIP_USER_BUSY_486": 20
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "VXML_BACKEND_FETCH_ERROR": 20
+        }
+      },
+      "by_group": {
+        "ambiguous": {
+          "correct": 18,
+          "total": 20,
+          "accuracy": 0.9
+        },
+        "baseline": {
+          "correct": 22,
+          "total": 26,
+          "accuracy": 0.8462
+        },
+        "compound": {
+          "correct": 4,
+          "total": 10,
+          "accuracy": 0.4
+        },
+        "missing_fields": {
+          "correct": 31,
+          "total": 31,
+          "accuracy": 1.0
+        },
+        "noisy_healthy": {
+          "correct": 8,
+          "total": 18,
+          "accuracy": 0.4444
+        },
+        "out_of_order": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "retransmission": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "vendor_variation": {
+          "correct": 58,
+          "total": 58,
+          "accuracy": 1.0
+        }
+      },
+      "e2e_latency_ms": null,
+      "tokens": {
+        "input": 183457,
+        "output": 12505
+      },
+      "llm_invoked": 170,
+      "llm_invalid_output": 0,
+      "cost_per_1000_calls_usd": 0.0884,
+      "records": 170,
+      "predictions": {
+        "ho-0001-97061": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0002-44129": {
+          "truth": "HEALTHY",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "healthy_clean"
+        },
+        "ho-0003-17556": {
+          "truth": "HEALTHY",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "healthy_clean"
+        },
+        "ho-0004-51232": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0005-35037": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_clean"
+        },
+        "ho-0006-16286": {
+          "truth": "HEALTHY",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "healthy_clean"
+        },
+        "ho-0007-46170": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0008-70445": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0009-63690": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0010-36573": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "healthy_recovered_503"
+        },
+        "ho-0011-26892": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0012-49061": {
+          "truth": "HEALTHY",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0013-43877": {
+          "truth": "HEALTHY",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0014-31447": {
+          "truth": "HEALTHY",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "healthy_two_noinput"
+        },
+        "ho-0015-55163": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_bye_reason_timeout"
+        },
+        "ho-0016-56274": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_bye_reason_timeout"
+        },
+        "ho-0017-77228": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_bye_reason_timeout"
+        },
+        "ho-0018-96485": {
+          "truth": "HEALTHY",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "healthy_transfer_ok_after_486"
+        },
+        "ho-0019-11383": {
+          "truth": "HEALTHY",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "healthy_transfer_ok_after_486"
+        },
+        "ho-0020-76293": {
+          "truth": "HEALTHY",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "healthy_transfer_ok_after_486"
+        },
+        "ho-0021-47842": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_packet_loss_22"
+        },
+        "ho-0022-47380": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_packet_loss_22"
+        },
+        "ho-0023-47797": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_packet_loss_22"
+        },
+        "ho-0024-69174": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_fetch_404_handled"
+        },
+        "ho-0025-57408": {
+          "truth": "HEALTHY",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "healthy_fetch_404_handled"
+        },
+        "ho-0026-72777": {
+          "truth": "HEALTHY",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "healthy_fetch_404_handled"
+        },
+        "ho-0027-85399": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0028-73370": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0029-19702": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0030-33886": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "healthy_alarm_text_in_prompt"
+        },
+        "ho-0031-20462": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0032-91810": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0033-92432": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0034-47299": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0035-56658": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0036-82257": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0037-26138": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0038-31897": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_vendor_phrase"
+        },
+        "ho-0039-54394": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0040-76395": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0041-10650": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0042-21794": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0043-46177": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_string_code_reason_header"
+        },
+        "ho-0044-70323": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0045-55217": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0046-93661": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0047-27131": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_raw_only"
+        },
+        "ho-0048-87331": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "c503_with_earlier_486"
+        },
+        "ho-0049-65848": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "c503_with_earlier_486"
+        },
+        "ho-0050-42559": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "c503_with_earlier_486"
+        },
+        "ho-0051-18873": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0052-92693": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0053-56825": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0054-31529": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0055-31195": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0056-27053": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0057-60976": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_vendor_phrase"
+        },
+        "ho-0058-41516": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0059-47275": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0060-26332": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0061-43734": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0062-76255": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_timer_text_only"
+        },
+        "ho-0063-36541": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0064-77616": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0065-81817": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0066-26244": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_missing_leg"
+        },
+        "ho-0067-35594": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0068-76510": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0069-27207": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0070-99857": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_retransmissions_ooo"
+        },
+        "ho-0071-60595": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0072-76094": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0073-86792": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0074-67387": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0075-48595": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0076-81445": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0077-23870": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0078-57184": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_vendor_phrase"
+        },
+        "ho-0079-59230": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0080-95012": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0081-29957": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0082-22836": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0083-61286": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_q850_cause17"
+        },
+        "ho-0084-33449": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0085-89891": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0086-33234": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0087-42724": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b600_busy_everywhere"
+        },
+        "ho-0088-26045": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_duplicate_events"
+        },
+        "ho-0089-92931": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_duplicate_events"
+        },
+        "ho-0090-74267": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_duplicate_events"
+        },
+        "ho-0091-19545": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0092-30704": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0093-58329": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0094-98892": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0095-42949": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0096-55231": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_explicit_flag"
+        },
+        "ho-0097-84942": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0098-88899": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0099-40538": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0100-60126": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0101-12970": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_one_way_no_flag"
+        },
+        "ho-0102-47629": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0103-80624": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0104-27194": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0105-47793": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0106-44308": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_raw_only"
+        },
+        "ho-0107-44570": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0108-80155": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0109-50638": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0110-28288": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_loss_38_jitter_high"
+        },
+        "ho-0111-75974": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0112-92168": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0113-59826": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0114-83876": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0115-81736": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0116-47744": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_500_variant_event"
+        },
+        "ho-0117-37550": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0118-83488": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0119-88249": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0120-24568": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0121-61342": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_raw_only"
+        },
+        "ho-0122-62911": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0123-97741": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0124-24805": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0125-96898": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_timeout_no_status"
+        },
+        "ho-0126-73799": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_then_dtmf_noise"
+        },
+        "ho-0127-53168": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_then_dtmf_noise"
+        },
+        "ho-0128-86564": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_then_dtmf_noise"
+        },
+        "ho-0129-63578": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_404_fatal"
+        },
+        "ho-0130-12105": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_404_fatal"
+        },
+        "ho-0131-17238": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0132-43808": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0133-86336": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0134-46119": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0135-60133": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0136-50027": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0137-73921": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "dtmf_three_noinput"
+        },
+        "ho-0138-33025": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0139-27963": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0140-96232": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0141-19614": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0142-58841": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_event_name_variants"
+        },
+        "ho-0143-30447": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0144-83238": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0145-90183": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0146-13803": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_raw_only"
+        },
+        "ho-0147-68697": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0148-32554": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0149-12499": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0150-32184": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_two_noinput_then_max_exit"
+        },
+        "ho-0151-28064": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0152-74791": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0153-37598": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0154-38255": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0155-17581": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0156-50683": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0157-99008": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_connection_failed"
+        },
+        "ho-0158-29921": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0159-95862": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0160-67940": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0161-61082": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0162-85177": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_event_name_variants"
+        },
+        "ho-0163-82003": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0164-45245": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0165-94277": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0166-76171": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_raw_only"
+        },
+        "ho-0167-79675": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "xfer_486_on_outbound_leg"
+        },
+        "ho-0168-16564": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "xfer_486_on_outbound_leg"
+        },
+        "ho-0169-86018": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_486_on_outbound_leg"
+        },
+        "ho-0170-74113": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "xfer_486_on_outbound_leg"
+        }
+      }
+    }
+  }
+}

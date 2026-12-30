@@ -1,0 +1,57 @@
+{
+  "call_id": "ho-0108-80155",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T09:36:31Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0227",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T09:36:31Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T09:36:31.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T09:36:32Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T09:37:11Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Media Timeout"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T09:36:34Z",
+      "event": "prompt_playing",
+      "flow_node_id": "support_root.vxml#rootMenu",
+      "detail": "welcome"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 800,
+    "packets_received": 496,
+    "packet_loss_pct": 38.9,
+    "jitter_ms": 84.4,
+    "inactivity_timeout_ms": 0
+  },
+  "raw_log_lines": [
+    "2026-12-29T09:37:01Z ERR media ho-0108-80155 call dropped by caller after severe audio breakup; MOS 1.6"
+  ]
+}

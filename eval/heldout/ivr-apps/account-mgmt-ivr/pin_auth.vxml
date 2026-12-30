@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<vxml version="2.1">
+  <form id="pinEntry">
+    <field name="pin" type="digits?length=4">
+      <prompt>Please enter your four digit PIN.</prompt>
+      <noinput>Please enter your PIN. <reprompt/></noinput>
+      <nomatch>Digits only please. <reprompt/></nomatch>
+      <filled>
+        <if cond="pin.length == 4">
+          <return namelist="pin"/>
+        <else/>
+          <clear namelist="pin"/>
+        </if>
+      </filled>
+    </field>
+  </form>
+  <form id="pinLocked">
+    <block>
+      <prompt>Your PIN is locked. Goodbye.</prompt>
+      <disconnect/>
+    </block>
+  </form>
+</vxml>

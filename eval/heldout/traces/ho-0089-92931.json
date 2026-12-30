@@ -1,0 +1,49 @@
+{
+  "call_id": "ho-0089-92931",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T12:56:55Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0282",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T12:56:55Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T12:56:56Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 180,
+      "reason": "Ringing"
+    },
+    {
+      "ts": "2026-12-29T12:56:58Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 486,
+      "reason": "Busy here - queue full"
+    },
+    {
+      "ts": "2026-12-29T12:56:58Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 486,
+      "reason": "Busy here - queue full"
+    },
+    {
+      "ts": "2026-12-29T12:56:58Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 486,
+      "reason": "Busy here - queue full"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

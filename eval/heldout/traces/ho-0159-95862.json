@@ -1,0 +1,72 @@
+{
+  "call_id": "ho-0159-95862",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T12:23:12Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0278",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T12:23:12Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T12:23:12.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T12:23:13Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T12:23:34Z",
+      "leg": "outbound",
+      "method": "INVITE",
+      "status_code": 487,
+      "reason": "Transfer Target Failed"
+    },
+    {
+      "ts": "2026-12-29T12:23:52Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Transfer Failed"
+    }
+  ],
+  "ccxml_events": [
+    {
+      "ts": "2026-12-29T12:23:32Z",
+      "event": "createcall",
+      "leg": "outbound",
+      "flow_node_id": "loyalty_ctrl.ccxml#bridge_desk",
+      "reason": "sip:loyalty-desk@contact.example.org"
+    },
+    {
+      "ts": "2026-12-29T12:23:34Z",
+      "event": "connection.failed.unknown",
+      "leg": "outbound",
+      "sip_code": 487,
+      "reason": "transfer to sip:loyalty-desk@contact.example.org failed",
+      "flow_node_id": "loyalty_ctrl.ccxml#bridge_desk"
+    }
+  ],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 1274,
+    "packets_received": 532,
+    "packet_loss_pct": 1.4,
+    "jitter_ms": 6.2,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

@@ -145,6 +145,19 @@ data "aws_iam_policy_document" "lambda_policy" {
     ]
   }
 
+  dynamic "statement" {
+    for_each = var.ingest_via_sqs ? [1] : []
+    content {
+      sid = "SqsIngest"
+      actions = [
+        "sqs:ReceiveMessage",
+        "sqs:DeleteMessage",
+        "sqs:GetQueueAttributes",
+      ]
+      resources = [aws_sqs_queue.ingest[0].arn]
+    }
+  }
+
   statement {
     sid = "BedrockConverse"
     actions = [
@@ -191,13 +204,14 @@ resource "aws_lambda_function" "ingest" {
   runtime          = "python3.12"
   filename         = data.archive_file.lambda_bundle.output_path
   source_code_hash = data.archive_file.lambda_bundle.output_base64sha256
-  timeout          = 30
-  memory_size      = 256
+  timeout          = 120
+  memory_size      = 512
 
   environment {
     variables = {
       INCIDENTS_TABLE_NAME = aws_dynamodb_table.incidents.name
       FLOWS_TABLE_NAME     = aws_dynamodb_table.flows.name
+      BATCH_WORKERS        = "10"
       BEDROCK_MODEL_ID     = var.bedrock_model_id
     }
   }
@@ -251,6 +265,7 @@ resource "aws_lambda_function" "query" {
 # S3 Event Notifications -> ingest_lambda & flow_lambda
 # ------------------------------------------------------------------
 resource "aws_lambda_permission" "s3_ingest" {
+  count         = var.ingest_via_sqs ? 0 : 1
   statement_id  = "AllowS3InvokeIngest"
   action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.ingest.function_name
@@ -266,14 +281,76 @@ resource "aws_lambda_permission" "s3_flow" {
   source_arn    = aws_s3_bucket.artifacts.arn
 }
 
+# SQS buffer between S3 and the ingest Lambda. Batches up to 10 trace events per
+# invocation; the handler processes a batch concurrently. Absorbs upload bursts
+# under the account's low Lambda concurrency limit and retries failures.
+resource "aws_sqs_queue" "ingest_dlq" {
+  count                     = var.ingest_via_sqs ? 1 : 0
+  name                      = "${local.name_prefix}-ingest-dlq"
+  message_retention_seconds = 86400
+  sqs_managed_sse_enabled   = true
+}
+
+resource "aws_sqs_queue" "ingest" {
+  count                      = var.ingest_via_sqs ? 1 : 0
+  name                       = "${local.name_prefix}-ingest"
+  visibility_timeout_seconds = 720
+  sqs_managed_sse_enabled    = true
+
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.ingest_dlq[0].arn
+    maxReceiveCount     = 3
+  })
+}
+
+resource "aws_sqs_queue_policy" "ingest" {
+  count     = var.ingest_via_sqs ? 1 : 0
+  queue_url = aws_sqs_queue.ingest[0].id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "AllowS3Send"
+        Effect    = "Allow"
+        Principal = { Service = "s3.amazonaws.com" }
+        Action    = "sqs:SendMessage"
+        Resource  = aws_sqs_queue.ingest[0].arn
+        Condition = { ArnEquals = { "aws:SourceArn" = aws_s3_bucket.artifacts.arn } }
+      }
+    ]
+  })
+}
+
+resource "aws_lambda_event_source_mapping" "ingest_sqs" {
+  count                              = var.ingest_via_sqs ? 1 : 0
+  event_source_arn                   = aws_sqs_queue.ingest[0].arn
+  function_name                      = aws_lambda_function.ingest.arn
+  batch_size                         = 10
+  maximum_batching_window_in_seconds = 1
+  function_response_types            = ["ReportBatchItemFailures"]
+}
+
 resource "aws_s3_bucket_notification" "artifacts" {
   bucket = aws_s3_bucket.artifacts.id
 
-  lambda_function {
-    lambda_function_arn = aws_lambda_function.ingest.arn
-    events              = ["s3:ObjectCreated:*"]
-    filter_prefix       = "traces/"
-    filter_suffix       = ".json"
+  dynamic "lambda_function" {
+    for_each = var.ingest_via_sqs ? [] : [1]
+    content {
+      lambda_function_arn = aws_lambda_function.ingest.arn
+      events              = ["s3:ObjectCreated:*"]
+      filter_prefix       = "traces/"
+      filter_suffix       = ".json"
+    }
+  }
+
+  dynamic "queue" {
+    for_each = var.ingest_via_sqs ? [1] : []
+    content {
+      queue_arn     = aws_sqs_queue.ingest[0].arn
+      events        = ["s3:ObjectCreated:*"]
+      filter_prefix = "traces/"
+      filter_suffix = ".json"
+    }
   }
 
   lambda_function {
@@ -286,6 +363,7 @@ resource "aws_s3_bucket_notification" "artifacts" {
   depends_on = [
     aws_lambda_permission.s3_ingest,
     aws_lambda_permission.s3_flow,
+    aws_sqs_queue_policy.ingest,
   ]
 }
 

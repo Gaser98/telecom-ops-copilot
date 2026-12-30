@@ -27,3 +27,9 @@ variable "log_retention_days" {
   type        = number
   default     = 7
 }
+
+variable "ingest_via_sqs" {
+  description = "Buffer trace ingestion through SQS with batched Lambda processing (false = direct S3 -> Lambda)"
+  type        = bool
+  default     = true
+}

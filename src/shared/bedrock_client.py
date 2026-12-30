@@ -255,3 +255,54 @@ class BedrockCopilotClient:
             "output_tokens": int(usage.get("outputTokens", 0)),
             "bedrock_latency_ms": latency_ms,
         }
+
+
+    def classify_raw_trace(self, trace: dict[str, Any]) -> dict[str, Any]:
+        """LLM-only ablation: classify from the raw trace JSON with no parser output or rule hints."""
+        system_prompt = (
+            "You are a senior Telecom IVR/SIP Operations Engineer analyzing raw call traces "
+            "(SIP signaling, CCXML session control, VoiceXML dialogs, RTP media stats, log lines). "
+            "Classify the primary root cause from the allowed taxonomy. If several faults appear, "
+            "choose the one that caused the call to fail. A call that ultimately completed "
+            "successfully is HEALTHY even if it contains warnings or recovered errors. "
+            "Return ONLY valid JSON."
+        )
+        user_prompt = (
+            "Classify this raw telecom call trace into EXACTLY ONE category from the taxonomy:\n"
+            f"{_taxonomy_prompt_block()}\n\n"
+            "Raw trace JSON:\n"
+            f"{json.dumps(trace, indent=1)}\n\n"
+            "Respond with ONLY a JSON object:\n"
+            "{\n"
+            '  "root_cause_category": "<one of the taxonomy keys>",\n'
+            '  "confidence": 0.0,\n'
+            '  "summary": "<1-2 sentence explanation citing exact codes/events>"\n'
+            "}"
+        )
+        t0 = time.perf_counter()
+        response = self._client.converse(
+            modelId=self.model_id,
+            system=[{"text": system_prompt}],
+            messages=[{"role": "user", "content": [{"text": user_prompt}]}],
+            inferenceConfig={"maxTokens": 300, "temperature": 0.0},
+        )
+        latency_ms = round((time.perf_counter() - t0) * 1000, 1)
+        text = response["output"]["message"]["content"][0]["text"]
+        usage = response.get("usage", {})
+        try:
+            parsed = _extract_json_object(text)
+        except Exception:
+            parsed = {}
+        category = str(parsed.get("root_cause_category", "")).strip().upper()
+        invalid = category not in VALID_CATEGORIES
+        return {
+            "root_cause_category": "UNPARSEABLE" if invalid else category,
+            "confidence": parsed.get("confidence"),
+            "summary": str(parsed.get("summary") or "").strip(),
+            "llm_invoked": True,
+            "llm_fallback_used": invalid,
+            "model_id": self.model_id,
+            "input_tokens": int(usage.get("inputTokens", 0)),
+            "output_tokens": int(usage.get("outputTokens", 0)),
+            "bedrock_latency_ms": latency_ms,
+        }

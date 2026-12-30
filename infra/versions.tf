@@ -1,6 +1,11 @@
 terraform {
   required_version = ">= 1.6.0"
 
+  # Optional remote state. Left empty here so local runs use local state; CI passes
+  # bucket/key/region with: terraform init -backend-config=backend.hcl
+  # (see infra/backend.hcl.example). No account-specific values live in the repo.
+  backend "s3" {}
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"

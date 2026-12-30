@@ -1,0 +1,35 @@
+{
+  "call_id": "ho-0084-33449",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T20:30:42Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0231",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T20:30:42Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T20:30:43Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 180,
+      "reason": "Ringing"
+    },
+    {
+      "ts": "2026-12-29T20:30:45Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 600,
+      "reason": "Busy Everywhere"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

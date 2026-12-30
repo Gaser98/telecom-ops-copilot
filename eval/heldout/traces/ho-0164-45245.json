@@ -1,0 +1,52 @@
+{
+  "call_id": "ho-0164-45245",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T12:48:41Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0274",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T12:48:41Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T12:48:41.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T12:48:42Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T12:49:21Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Transfer Failed"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 1401,
+    "packets_received": 377,
+    "packet_loss_pct": 0.82,
+    "jitter_ms": 2.2,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T12:49:01Z INFO ccxml ho-0164-45245 createcall dest=sip:acct-agents@contact.example.org",
+    "2026-12-29T12:49:03Z ERROR ccxml ho-0164-45245 connection.failed on outbound transfer leg sip=500"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "call_id": "ho-0131-17238",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T11:29:00Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0246",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T11:29:00Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T11:29:00.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T11:29:01Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T11:29:40Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Max Retries"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T11:29:05Z",
+      "event": "noinput",
+      "flow_node_id": "rewards.vxml#memberId",
+      "detail": "attempt=1"
+    },
+    {
+      "ts": "2026-12-29T11:29:09Z",
+      "event": "noinput",
+      "flow_node_id": "rewards.vxml#memberId",
+      "detail": "attempt=2"
+    },
+    {
+      "ts": "2026-12-29T11:29:13Z",
+      "event": "noinput",
+      "flow_node_id": "rewards.vxml#memberId",
+      "detail": "attempt=3"
+    },
+    {
+      "ts": "2026-12-29T11:29:25Z",
+      "event": "exit",
+      "reason": "max_noinput",
+      "flow_node_id": "rewards.vxml#memberId"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 1402,
+    "packets_received": 498,
+    "packet_loss_pct": 0.57,
+    "jitter_ms": 8.5,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

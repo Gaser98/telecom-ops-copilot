@@ -19,6 +19,21 @@ def _clean_text(elem: ET.Element) -> str:
     return " ".join(parts)
 
 
+
+def _is_external_target(target: str) -> bool:
+    """Runtime/server targets: absolute URLs, server paths, or query strings."""
+    t = target.strip().strip("'\"")
+    return t.startswith(("http://", "https://")) or t.startswith("/") or "?" in t
+
+
+def _is_dynamic_target(target: str) -> bool:
+    """ECMAScript expressions cannot be resolved statically."""
+    t = target.strip()
+    if (t.startswith("'") and t.endswith("'")) or (t.startswith('"') and t.endswith('"')):
+        return False
+    return any(ch in t for ch in "()+ ")
+
+
 def _normalize_target(current_doc: str, target: str) -> tuple[str, str]:
     """Resolve a relative VXML/CCXML target like '#menu2' or 'pay.vxml#confirm' -> (doc, node_local_id)."""
     t = target.strip()
@@ -45,6 +60,7 @@ class FlowNode:
     transfers: list[str] = field(default_factory=list)
     is_entry: bool = False
     is_terminal: bool = False
+    dynamic_targets: list[str] = field(default_factory=list)
     description: str = ""  # Enriched by Bedrock (plain-language only; never invents nodes)
 
     def to_dict(self) -> dict[str, Any]:
@@ -110,11 +126,15 @@ def _parse_ccxml_doc(
 ) -> None:
     """Parse a CCXML document into state nodes and transition/dialogstart/createcall edges."""
     initial_state = "init"
+    state_vars = {"currentstate", "state", "initstate"}
+    for ep in root.iter():
+        if _strip_ns(ep.tag) == "eventprocessor" and ep.attrib.get("statevariable"):
+            state_vars.add(ep.attrib["statevariable"].strip().lower())
     for child in root:
         if _strip_ns(child.tag) == "var":
             name = (child.attrib.get("name") or "").lower()
             expr = (child.attrib.get("expr") or "").strip("'\" ")
-            if name in ("currentstate", "state", "initstate") and expr:
+            if name in state_vars and expr:
                 initial_state = expr
 
     transitions = [el for el in root.iter() if _strip_ns(el.tag) == "transition"]
@@ -147,7 +167,7 @@ def _parse_ccxml_doc(
         for action in tr.iter():
             tag = _strip_ns(action.tag)
             if tag == "dialogstart":
-                src = (action.attrib.get("src") or "").strip("'\" ")
+                src = (action.attrib.get("src") or action.attrib.get("srcexpr") or "").strip("'\" ")
                 if src:
                     raw_edges.append((nid, src, "dialogstart", f"on {event}: dialogstart"))
             elif tag == "createcall":
@@ -157,10 +177,41 @@ def _parse_ccxml_doc(
             elif tag == "assign":
                 aname = (action.attrib.get("name") or "").lower()
                 aexpr = (action.attrib.get("expr") or "").strip("'\" ")
-                if aname in ("currentstate", "state") and aexpr and aexpr != state:
+                if aname in state_vars and aexpr and aexpr != state:
                     raw_edges.append((nid, f"#{aexpr}", "state_transition", f"on {event}"))
             elif tag in ("exit", "disconnect"):
                 node.is_terminal = True
+
+    if not seen_states and transitions:
+        # Event-driven CCXML with no state attribute: model the document as one session node.
+        nid = f"{doc_name}#__session__"
+        node = FlowNode(
+            node_id=nid,
+            doc_name=doc_name,
+            local_id="__session__",
+            node_type="ccxml_state",
+            label=f"CCXML Session: {doc_name}",
+            is_entry=True,
+        )
+        for tr in transitions:
+            ev = (tr.attrib.get("event") or "*").strip()
+            if ev not in node.events_handled:
+                node.events_handled.append(ev)
+            for action in tr.iter():
+                tag = _strip_ns(action.tag)
+                if tag == "dialogstart":
+                    src = (action.attrib.get("src") or action.attrib.get("srcexpr") or "").strip("'\" ")
+                    if src:
+                        raw_edges.append((nid, src, "dialogstart", f"on {ev}: dialogstart"))
+                elif tag == "createcall":
+                    dest = (action.attrib.get("dest") or action.attrib.get("destexpr") or "").strip("'\" ")
+                    if dest and dest not in node.transfers:
+                        node.transfers.append(dest)
+                elif tag in ("exit", "disconnect"):
+                    node.is_terminal = True
+        nodes[nid] = node
+        seen_states.append("__session__")
+        initial_state = "__session__"
 
     doc_level_events[doc_name] = doc_events
     entry_nid = f"{doc_name}#{initial_state}"
@@ -180,6 +231,7 @@ def _parse_vxml_doc(
     raw_edges: list[tuple[str, str, str, str]],
     doc_entry_map: dict[str, str],
     doc_level_events: dict[str, set[str]],
+    application_refs: dict[str, str],
 ) -> None:
     """Parse a VoiceXML document into form/menu nodes, DTMF choices, prompts, fetches, and handlers."""
     doc_events: set[str] = set()
@@ -192,6 +244,9 @@ def _parse_vxml_doc(
             if ev:
                 doc_events.add(ev)
     doc_level_events[doc_name] = doc_events
+    app_ref = (root.attrib.get("application") or "").strip()
+    if app_ref:
+        application_refs[doc_name] = app_ref.split("#")[0].lstrip("./")
 
     first_dialog_nid: str | None = None
     for child in root:
@@ -221,6 +276,12 @@ def _parse_vxml_doc(
             elif etag == "choice":
                 dtmf = (elem.attrib.get("dtmf") or "").strip()
                 nxt = (elem.attrib.get("next") or "").strip()
+                if not nxt and elem.attrib.get("expr"):
+                    cand = (elem.attrib.get("expr") or "").strip()
+                    if _is_dynamic_target(cand):
+                        node.dynamic_targets.append(cand)
+                    else:
+                        nxt = cand.strip("'\"")
                 label = _clean_text(elem) or f"DTMF {dtmf}"
                 node.dtmf_choices.append({"dtmf": dtmf, "label": label, "next": nxt})
                 if nxt:
@@ -230,9 +291,15 @@ def _parse_vxml_doc(
                 if gsrc and gsrc not in node.grammars:
                     node.grammars.append(gsrc)
             elif etag == "goto":
-                nxt = (elem.attrib.get("next") or "").strip()
+                nxt = (elem.attrib.get("next") or elem.attrib.get("expr") or "").strip()
                 if nxt:
-                    raw_edges.append((nid, nxt, "goto", "goto"))
+                    if _is_external_target(nxt):
+                        if nxt not in node.external_fetches:
+                            node.external_fetches.append(nxt)
+                    elif _is_dynamic_target(nxt):
+                        node.dynamic_targets.append(nxt)
+                    else:
+                        raw_edges.append((nid, nxt, "goto", "goto"))
             elif etag == "subdialog":
                 src = (elem.attrib.get("src") or "").strip()
                 if src:
@@ -279,6 +346,7 @@ def parse_ivr_app(app_id: str, documents: dict[str, str]) -> AppFlowGraph:
     doc_entry_map: dict[str, str] = {}
     doc_level_events: dict[str, set[str]] = {}
     doc_types: dict[str, str] = {}
+    application_refs: dict[str, str] = {}
 
     sorted_doc_names = sorted(documents.keys())
     for doc_name in sorted_doc_names:
@@ -289,7 +357,9 @@ def parse_ivr_app(app_id: str, documents: dict[str, str]) -> AppFlowGraph:
         if root_tag == "ccxml":
             _parse_ccxml_doc(doc_name, root, nodes, raw_edges, doc_entry_map, doc_level_events)
         elif root_tag == "vxml":
-            _parse_vxml_doc(doc_name, root, nodes, raw_edges, doc_entry_map, doc_level_events)
+            _parse_vxml_doc(
+                doc_name, root, nodes, raw_edges, doc_entry_map, doc_level_events, application_refs
+            )
 
     # Determine app entry points: CCXML entry states if present, otherwise first VXML doc entry
     ccxml_entries = [
@@ -385,7 +455,10 @@ def parse_ivr_app(app_id: str, documents: dict[str, str]) -> AppFlowGraph:
 
     # Check handlers and dead-end branches per node
     for nid, node in nodes.items():
-        doc_ev = doc_level_events.get(node.doc_name, set())
+        doc_ev = set(doc_level_events.get(node.doc_name, set()))
+        app_doc = application_refs.get(node.doc_name)
+        if app_doc:
+            doc_ev |= doc_level_events.get(app_doc, set())
         all_ev = set(node.events_handled) | doc_ev
         is_interactive = node.node_type == "vxml_menu" or bool(node.grammars)
 

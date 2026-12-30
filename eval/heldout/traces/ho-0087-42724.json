@@ -1,0 +1,35 @@
+{
+  "call_id": "ho-0087-42724",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T14:53:42Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0218",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T14:53:42Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T14:53:43Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 180,
+      "reason": "Ringing"
+    },
+    {
+      "ts": "2026-12-29T14:53:45Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 600,
+      "reason": "Busy Everywhere"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

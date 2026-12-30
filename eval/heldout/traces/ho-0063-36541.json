@@ -1,0 +1,27 @@
+{
+  "call_id": "ho-0063-36541",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T09:14:35Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0299",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T09:14:35Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T09:15:07Z",
+      "method": "INVITE",
+      "status_code": 408,
+      "reason": "Recovery on timer expiry"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

@@ -1,0 +1,221 @@
+{
+  "heldout": {
+    "nodes": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "edges": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9583,
+      "f1": 0.9787
+    },
+    "issues": {
+      "tp": 5,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.625,
+      "recall": 0.625,
+      "f1": 0.625
+    },
+    "per_app": {
+      "account-mgmt-ivr": {
+        "generated_at": "2026-12-30T21:40:01.584259+00:00",
+        "nodes": {
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "missing": [
+            [
+              "account_menu.vxml#acctMenu",
+              "pin_auth.vxml#pinEntry",
+              "dtmf_choice"
+            ]
+          ],
+          "extra": []
+        },
+        "issues": {
+          "missing": [
+            [
+              "MISSING_ERROR_HANDLER",
+              "controller.ccxml#xfer_agent"
+            ]
+          ],
+          "extra": [
+            [
+              "MISSING_NOINPUT_HANDLER",
+              "account_menu.vxml#acctMenu"
+            ],
+            [
+              "MISSING_NOMATCH_HANDLER",
+              "account_menu.vxml#acctMenu"
+            ]
+          ]
+        }
+      },
+      "tech-support-ivr": {
+        "generated_at": "2026-12-30T21:40:01.352385+00:00",
+        "nodes": {
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "missing": [],
+          "extra": []
+        },
+        "issues": {
+          "missing": [
+            [
+              "MISSING_NOINPUT_HANDLER",
+              "support_root.vxml#caseEntry"
+            ],
+            [
+              "MISSING_NOMATCH_HANDLER",
+              "support_root.vxml#caseEntry"
+            ]
+          ],
+          "extra": [
+            [
+              "DEAD_END_BRANCH",
+              "support_root.vxml#caseEntry"
+            ]
+          ]
+        }
+      },
+      "loyalty-ivr": {
+        "generated_at": "2026-12-30T21:40:01.917540+00:00",
+        "nodes": {
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "missing": [],
+          "extra": []
+        },
+        "issues": {
+          "missing": [],
+          "extra": []
+        }
+      }
+    }
+  },
+  "fictional": {
+    "nodes": {
+      "tp": 35,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "edges": {
+      "tp": 33,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9706,
+      "recall": 1.0,
+      "f1": 0.9851
+    },
+    "issues": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 4,
+      "precision": 0.5714,
+      "recall": 0.5,
+      "f1": 0.5333
+    },
+    "per_app": {
+      "northline-selfservice": {
+        "generated_at": "2026-12-30T21:40:03.714283+00:00",
+        "nodes": {
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "missing": [],
+          "extra": [
+            [
+              "bundles.vxml#bundleMenu",
+              "bundles_' + lang + '.vxml#bundleMenu",
+              "dtmf_choice"
+            ]
+          ]
+        },
+        "issues": {
+          "missing": [
+            [
+              "MISSING_NOINPUT_HANDLER",
+              "recharge.vxml#rechargeStart"
+            ],
+            [
+              "MISSING_NOMATCH_HANDLER",
+              "recharge.vxml#rechargeStart"
+            ]
+          ],
+          "extra": [
+            [
+              "BROKEN_DOCUMENT_LINK",
+              "bundles.vxml#bundleMenu"
+            ]
+          ]
+        }
+      },
+      "northline-sim-services": {
+        "generated_at": "2026-12-30T21:40:03.959646+00:00",
+        "nodes": {
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "missing": [],
+          "extra": []
+        },
+        "issues": {
+          "missing": [
+            [
+              "MISSING_ERROR_HANDLER",
+              "session.ccxml#swap_desk"
+            ]
+          ],
+          "extra": [
+            [
+              "MISSING_NOINPUT_HANDLER",
+              "sim_root.vxml#simMenu"
+            ],
+            [
+              "MISSING_NOMATCH_HANDLER",
+              "sim_root.vxml#simMenu"
+            ]
+          ]
+        }
+      },
+      "northline-care": {
+        "generated_at": "2026-12-30T21:40:03.976658+00:00",
+        "nodes": {
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "missing": [],
+          "extra": []
+        },
+        "issues": {
+          "missing": [
+            [
+              "MISSING_ERROR_HANDLER",
+              "complaint.vxml#complaintStatus"
+            ]
+          ],
+          "extra": []
+        }
+      }
+    }
+  }
+}

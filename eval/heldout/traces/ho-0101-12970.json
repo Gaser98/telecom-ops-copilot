@@ -1,0 +1,53 @@
+{
+  "call_id": "ho-0101-12970",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T19:00:43Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0219",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T19:00:43Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T19:00:43.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T19:00:44Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T19:01:23Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Media Timeout"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T19:00:46Z",
+      "event": "prompt_playing",
+      "flow_node_id": "account_menu.vxml#acctMenu",
+      "detail": "welcome"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 650,
+    "packets_received": 0,
+    "jitter_ms": 0.0
+  },
+  "raw_log_lines": []
+}

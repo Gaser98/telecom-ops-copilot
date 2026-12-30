@@ -1,0 +1,16 @@
+{
+  "call_id": "ho-0044-70323",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T09:37:49Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0232",
+  "sip_events": [],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": [
+    "2026-12-29T09:37:49Z INFO edge-sbc-b.example.org INVITE ho-0044-70323 trunk=tg-access-3",
+    "2026-12-29T09:37:49.600000Z ERR edge-sbc-b.example.org SIP/2.0 503 Service Unavailable call=ho-0044-70323 Retry-After: 10"
+  ]
+}

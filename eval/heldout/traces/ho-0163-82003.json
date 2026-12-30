@@ -1,0 +1,52 @@
+{
+  "call_id": "ho-0163-82003",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T14:04:46Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0271",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T14:04:46Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T14:04:46.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T14:04:47Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T14:05:26Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Transfer Failed"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 505,
+    "packets_received": 1060,
+    "packet_loss_pct": 1.21,
+    "jitter_ms": 6.1,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T14:05:06Z INFO ccxml ho-0163-82003 createcall dest=sip:loyalty-desk@contact.example.org",
+    "2026-12-29T14:05:08Z ERROR ccxml ho-0163-82003 connection.failed on outbound transfer leg sip=480"
+  ]
+}

@@ -7,6 +7,7 @@ import logging
 import os
 import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
@@ -129,13 +130,46 @@ def _lookup_flow_node(ivr_service: str, trace: dict[str, Any]) -> dict[str, str]
     return {}
 
 
-def process_trace(trace: dict[str, Any], s3_bucket: str = "", s3_key: str = "") -> dict[str, Any]:
-    """Core triage pipeline: parse -> flow-node map -> Bedrock (if anomalous) -> incident record."""
+def process_trace(
+    trace: dict[str, Any], s3_bucket: str = "", s3_key: str = "", mode: str = "hybrid"
+) -> dict[str, Any]:
+    """Core triage pipeline: parse -> flow-node map -> Bedrock (if anomalous) -> incident record.
+
+    mode="hybrid" (default) is the production path. mode="rules" stores the deterministic
+    candidate without calling Bedrock. mode="llm" asks Bedrock to classify the raw trace
+    without any parser output or rule hints. Ablation modes write to separate partitions.
+    """
     t_start = time.perf_counter()
     signals = parse_call_trace(trace)
     flow_match = _lookup_flow_node(signals.ivr_service, trace)
 
-    if signals.is_anomalous or ALWAYS_INVOKE_LLM:
+    if mode == "llm":
+        triage = _get_bedrock().classify_raw_trace(trace)
+        triage.setdefault("severity", "INFO")
+        triage.setdefault("evidence", [])
+        triage.setdefault("recommended_action", "")
+        try:
+            triage["confidence"] = float(triage.get("confidence") or 0.0)
+        except (TypeError, ValueError):
+            triage["confidence"] = 0.0
+    elif mode == "rules":
+        cand = signals.deterministic_candidate
+        meta = ROOT_CAUSE_TAXONOMY[cand]
+        triage = {
+            "root_cause_category": cand,
+            "severity": meta["severity"],
+            "confidence": 1.0,
+            "summary": f"Rules-only classification: {cand}.",
+            "evidence": signals.evidence_lines[:4],
+            "recommended_action": meta["default_action"],
+            "llm_invoked": False,
+            "llm_fallback_used": False,
+            "model_id": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "bedrock_latency_ms": 0.0,
+        }
+    elif signals.is_anomalous or ALWAYS_INVOKE_LLM:
         triage = _get_bedrock().classify_and_summarize(signals)
     else:
         meta = ROOT_CAUSE_TAXONOMY["HEALTHY"]
@@ -158,7 +192,8 @@ def process_trace(trace: dict[str, Any], s3_bucket: str = "", s3_key: str = "") 
     processing_ms = round((time.perf_counter() - t_start) * 1000, 1)
 
     record: dict[str, Any] = {
-        "ivr_service": signals.ivr_service,
+        "ivr_service": signals.ivr_service if mode == "hybrid" else f"{mode}#{signals.ivr_service}",
+        "ablation_mode": mode,
         "call_timestamp_id": f"{signals.timestamp}#{signals.call_id}",
         "call_id": signals.call_id,
         "timestamp": signals.timestamp,
@@ -192,7 +227,11 @@ def process_trace(trace: dict[str, Any], s3_bucket: str = "", s3_key: str = "") 
         _ddb.Table(TABLE_NAME).put_item(Item=_to_ddb(record))
 
     if s3_bucket:
-        out_key = f"processed/{signals.ivr_service}/{signals.call_id}.json"
+        out_key = (
+            f"processed/{signals.ivr_service}/{signals.call_id}.json"
+            if mode == "hybrid"
+            else f"processed-{mode}/{signals.ivr_service}/{signals.call_id}.json"
+        )
         _s3.put_object(
             Bucket=s3_bucket,
             Key=out_key,
@@ -210,13 +249,48 @@ def process_trace(trace: dict[str, Any], s3_bucket: str = "", s3_key: str = "") 
     return record
 
 
-def lambda_handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
-    processed = []
+def _mode_for_key(key: str) -> str:
+    if key.startswith("ablation-rules/"):
+        return "rules"
+    if key.startswith("ablation-llm/"):
+        return "llm"
+    return "hybrid"
+
+
+def _iter_objects(event: dict[str, Any]) -> list[tuple[str, str]]:
+    """Yield (bucket, key) pairs from direct S3 events or S3 events wrapped by SQS."""
+    out: list[tuple[str, str]] = []
     for rec in event.get("Records", []):
-        bucket = rec["s3"]["bucket"]["name"]
-        key = urllib.parse.unquote_plus(rec["s3"]["object"]["key"])
-        obj = _s3.get_object(Bucket=bucket, Key=key)
-        trace = json.loads(obj["Body"].read().decode("utf-8"))
-        result = process_trace(trace, s3_bucket=bucket, s3_key=key)
-        processed.append({"call_id": result["call_id"], "root_cause": result["root_cause_category"]})
+        if rec.get("eventSource") == "aws:sqs":
+            body = json.loads(rec.get("body") or "{}")
+            for s3rec in body.get("Records", []):
+                out.append(
+                    (
+                        s3rec["s3"]["bucket"]["name"],
+                        urllib.parse.unquote_plus(s3rec["s3"]["object"]["key"]),
+                    )
+                )
+        elif "s3" in rec:
+            out.append(
+                (rec["s3"]["bucket"]["name"], urllib.parse.unquote_plus(rec["s3"]["object"]["key"]))
+            )
+    return out
+
+
+def _handle_object(bucket: str, key: str) -> dict[str, Any]:
+    obj = _s3.get_object(Bucket=bucket, Key=key)
+    trace = json.loads(obj["Body"].read().decode("utf-8"))
+    result = process_trace(trace, s3_bucket=bucket, s3_key=key, mode=_mode_for_key(key))
+    return {"call_id": result["call_id"], "root_cause": result["root_cause_category"]}
+
+
+def lambda_handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
+    objects = _iter_objects(event)
+    if len(objects) <= 1:
+        processed = [_handle_object(b, k) for b, k in objects]
+    else:
+        # Batches (SQS) are processed concurrently so Bedrock waits overlap inside one invocation.
+        workers = min(len(objects), int(os.environ.get("BATCH_WORKERS", "10")))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            processed = list(pool.map(lambda bk: _handle_object(*bk), objects))
     return {"statusCode": 200, "processed": len(processed), "items": processed}

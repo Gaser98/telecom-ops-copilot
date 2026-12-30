@@ -1,0 +1,1565 @@
+{
+  "set": "fictional",
+  "evaluated_at_utc": "2026-12-30T21:38:02.196696+00:00",
+  "traces": 43,
+  "flow_evaluation": {
+    "apps": 3,
+    "nodes": {
+      "tp": 35,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "edges": {
+      "tp": 26,
+      "fp": 1,
+      "fn": 7,
+      "precision": 0.963,
+      "recall": 0.7879,
+      "f1": 0.8667
+    },
+    "issues": {
+      "tp": 7,
+      "fp": 45,
+      "fn": 1,
+      "precision": 0.1346,
+      "recall": 0.875,
+      "f1": 0.2333
+    },
+    "per_app": {
+      "northline-selfservice": {
+        "nodes": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "tp": 11,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9167,
+          "recall": 0.8462,
+          "f1": 0.88,
+          "missing": [
+            [
+              "session.ccxml#in_ivr",
+              "session.ccxml#queue_agent",
+              "state_transition"
+            ],
+            [
+              "session.ccxml#ringing",
+              "session.ccxml#in_ivr",
+              "state_transition"
+            ]
+          ],
+          "extra": [
+            [
+              "bundles.vxml#bundleMenu",
+              "bundles_' + lang + '.vxml#bundleMenu",
+              "dtmf_choice"
+            ]
+          ]
+        },
+        "issues": {
+          "tp": 3,
+          "fp": 20,
+          "fn": 0,
+          "precision": 0.1304,
+          "recall": 1.0,
+          "f1": 0.2308,
+          "missing": [],
+          "extra": [
+            [
+              "BROKEN_DOCUMENT_LINK",
+              "bundles.vxml#bundleMenu"
+            ],
+            [
+              "DEAD_END_BRANCH",
+              "session.ccxml#ringing"
+            ],
+            [
+              "MISSING_ERROR_HANDLER",
+              "balance.vxml#balanceSms"
+            ],
+            [
+              "MISSING_ERROR_HANDLER",
+              "bundles.vxml#confirmBundle"
+            ],
+            [
+              "MISSING_ERROR_HANDLER",
+              "recharge.vxml#rechargeStart"
+            ],
+            [
+              "MISSING_NOINPUT_HANDLER",
+              "bundles.vxml#bundleMenu"
+            ],
+            [
+              "MISSING_NOINPUT_HANDLER",
+              "selfservice_root.vxml#mainMenu"
+            ],
+            [
+              "MISSING_NOMATCH_HANDLER",
+              "bundles.vxml#bundleMenu"
+            ],
+            [
+              "MISSING_NOMATCH_HANDLER",
+              "selfservice_root.vxml#mainMenu"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "balance.vxml#balanceCheck"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "bundles.vxml#bundleMenu"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "bundles.vxml#confirmBundle"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "bundles.vxml#purchaseDone"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "pin_auth.vxml#askPin"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "recharge.vxml#rechargeResult"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "recharge.vxml#rechargeStart"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "selfservice_root.vxml#agentExit"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "selfservice_root.vxml#mainMenu"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "session.ccxml#in_ivr"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "session.ccxml#queue_agent"
+            ]
+          ]
+        }
+      },
+      "northline-sim-services": {
+        "nodes": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "missing": [
+            [
+              "session.ccxml#dialog",
+              "session.ccxml#swap_desk",
+              "state_transition"
+            ],
+            [
+              "session.ccxml#new_call",
+              "session.ccxml#dialog",
+              "state_transition"
+            ]
+          ],
+          "extra": []
+        },
+        "issues": {
+          "tp": 2,
+          "fp": 13,
+          "fn": 1,
+          "precision": 0.1333,
+          "recall": 0.6667,
+          "f1": 0.2222,
+          "missing": [
+            [
+              "MISSING_ERROR_HANDLER",
+              "session.ccxml#swap_desk"
+            ]
+          ],
+          "extra": [
+            [
+              "DEAD_END_BRANCH",
+              "session.ccxml#new_call"
+            ],
+            [
+              "MISSING_NOINPUT_HANDLER",
+              "sim_root.vxml#simMenu"
+            ],
+            [
+              "MISSING_NOMATCH_HANDLER",
+              "sim_root.vxml#simMenu"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "identity.vxml#otpCheck"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "identity.vxml#verifyId"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "puk.vxml#pukLookup"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "roaming.vxml#activateRoaming"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "roaming.vxml#roamingMenu"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "roaming.vxml#roamingRates"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "session.ccxml#dialog"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "session.ccxml#swap_desk"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "sim_root.vxml#simMenu"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "sim_swap.vxml#swapStart"
+            ]
+          ]
+        }
+      },
+      "northline-care": {
+        "nodes": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "missing": [],
+          "extra": []
+        },
+        "edges": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235,
+          "missing": [
+            [
+              "care_session.ccxml#care_dialog",
+              "care_session.ccxml#callback_dial",
+              "state_transition"
+            ],
+            [
+              "care_session.ccxml#care_dialog",
+              "care_session.ccxml#complaint_queue",
+              "state_transition"
+            ],
+            [
+              "care_session.ccxml#start",
+              "care_session.ccxml#care_dialog",
+              "state_transition"
+            ]
+          ],
+          "extra": []
+        },
+        "issues": {
+          "tp": 2,
+          "fp": 12,
+          "fn": 0,
+          "precision": 0.1429,
+          "recall": 1.0,
+          "f1": 0.25,
+          "missing": [],
+          "extra": [
+            [
+              "DEAD_END_BRANCH",
+              "care_session.ccxml#start"
+            ],
+            [
+              "MISSING_ERROR_HANDLER",
+              "callback.vxml#callbackRequest"
+            ],
+            [
+              "MISSING_NOINPUT_HANDLER",
+              "care_root.vxml#careMenu"
+            ],
+            [
+              "MISSING_NOMATCH_HANDLER",
+              "care_root.vxml#careMenu"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "callback.vxml#callbackRequest"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "care_root.vxml#careMenu"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "care_session.ccxml#callback_dial"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "care_session.ccxml#care_dialog"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "care_session.ccxml#complaint_queue"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "complaint.vxml#complaintStatus"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "complaint.vxml#fileComplaint"
+            ],
+            [
+              "UNREACHABLE_STATE",
+              "complaint.vxml#routeToQueue"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "ablations": {
+    "hybrid": {
+      "n": 43,
+      "accuracy": 0.8605,
+      "macro_f1": 0.8771,
+      "per_class": {
+        "CCXML_TRANSFER_FAILURE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "HEALTHY": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6667,
+          "support": 8
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 5
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "support": 5
+        },
+        "SIP_USER_BUSY_486": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        }
+      },
+      "confusion_matrix": {
+        "CCXML_TRANSFER_FAILURE": {
+          "CCXML_TRANSFER_FAILURE": 5
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "DTMF_NOINPUT_LOOP": 5
+        },
+        "HEALTHY": {
+          "HEALTHY": 6,
+          "SIP_TRUNK_CONGESTION_503": 2
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "MEDIA_RTP_TIMEOUT": 3,
+          "HEALTHY": 2
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "SIP_REQUEST_TIMEOUT_408": 5
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "SIP_TRUNK_CONGESTION_503": 3,
+          "HEALTHY": 2
+        },
+        "SIP_USER_BUSY_486": {
+          "SIP_USER_BUSY_486": 5
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "VXML_BACKEND_FETCH_ERROR": 5
+        }
+      },
+      "by_group": {
+        "b486": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "b486_dup": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "c503": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "c503_reason_header_only": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "dtmf": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "dtmf_variant": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "fetch": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "fetch_variant": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "ok": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "ok_retry_503_then_200": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "ok_two_noinput": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "rtp": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "rtp_raw": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "t408": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "t408_ooo": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "xfer": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "xfer_outbound_486": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        }
+      },
+      "e2e_latency_ms": {
+        "p50": 5671.3,
+        "p95": 23096.2
+      },
+      "tokens": {
+        "input": 29491,
+        "output": 5566
+      },
+      "llm_invoked": 33,
+      "llm_invalid_output": 0,
+      "cost_per_1000_calls_usd": 0.0806,
+      "records": 43,
+      "flow_node_mapping": {
+        "failed_calls": 35,
+        "mapped_to_any_node": 35,
+        "mapped_to_expected_node": 30,
+        "expected_node_rate": 0.8571
+      },
+      "predictions": {
+        "nl-001-6914": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-002-9681": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-003-2805": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-004-6122": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-005-7811": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "ok_retry_503_then_200"
+        },
+        "nl-006-3937": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "ok_retry_503_then_200"
+        },
+        "nl-007-2290": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok_two_noinput"
+        },
+        "nl-008-8663": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok_two_noinput"
+        },
+        "nl-009-5345": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503"
+        },
+        "nl-010-4497": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503"
+        },
+        "nl-011-6454": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503"
+        },
+        "nl-012-9909": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_reason_header_only"
+        },
+        "nl-013-7272": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_reason_header_only"
+        },
+        "nl-014-9092": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408"
+        },
+        "nl-015-4108": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408"
+        },
+        "nl-016-9967": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408"
+        },
+        "nl-017-5422": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_ooo"
+        },
+        "nl-018-2266": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_ooo"
+        },
+        "nl-019-5386": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486"
+        },
+        "nl-020-4738": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486"
+        },
+        "nl-021-1602": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486"
+        },
+        "nl-022-7665": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_dup"
+        },
+        "nl-023-1846": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_dup"
+        },
+        "nl-024-1861": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp"
+        },
+        "nl-025-1221": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp"
+        },
+        "nl-026-1245": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp"
+        },
+        "nl-027-4095": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw"
+        },
+        "nl-028-8344": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw"
+        },
+        "nl-029-6523": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch"
+        },
+        "nl-030-6901": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch"
+        },
+        "nl-031-8713": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch"
+        },
+        "nl-032-4092": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_variant"
+        },
+        "nl-033-2784": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_variant"
+        },
+        "nl-034-3731": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf"
+        },
+        "nl-035-1803": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf"
+        },
+        "nl-036-3369": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf"
+        },
+        "nl-037-7383": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_variant"
+        },
+        "nl-038-3288": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_variant"
+        },
+        "nl-039-9451": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer"
+        },
+        "nl-040-7804": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer"
+        },
+        "nl-041-6311": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer"
+        },
+        "nl-042-2111": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_outbound_486"
+        },
+        "nl-043-3602": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_outbound_486"
+        }
+      }
+    },
+    "rules": {
+      "n": 43,
+      "accuracy": 0.8605,
+      "macro_f1": 0.8771,
+      "per_class": {
+        "CCXML_TRANSFER_FAILURE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "HEALTHY": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6667,
+          "support": 8
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 5
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "support": 5
+        },
+        "SIP_USER_BUSY_486": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        }
+      },
+      "confusion_matrix": {
+        "CCXML_TRANSFER_FAILURE": {
+          "CCXML_TRANSFER_FAILURE": 5
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "DTMF_NOINPUT_LOOP": 5
+        },
+        "HEALTHY": {
+          "HEALTHY": 6,
+          "SIP_TRUNK_CONGESTION_503": 2
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "MEDIA_RTP_TIMEOUT": 3,
+          "HEALTHY": 2
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "SIP_REQUEST_TIMEOUT_408": 5
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "SIP_TRUNK_CONGESTION_503": 3,
+          "HEALTHY": 2
+        },
+        "SIP_USER_BUSY_486": {
+          "SIP_USER_BUSY_486": 5
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "VXML_BACKEND_FETCH_ERROR": 5
+        }
+      },
+      "by_group": {
+        "b486": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "b486_dup": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "c503": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "c503_reason_header_only": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "dtmf": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "dtmf_variant": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "fetch": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "fetch_variant": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "ok": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "ok_retry_503_then_200": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "ok_two_noinput": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "rtp": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "rtp_raw": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "t408": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "t408_ooo": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "xfer": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "xfer_outbound_486": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        }
+      },
+      "e2e_latency_ms": null,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "llm_invoked": 0,
+      "llm_invalid_output": 0,
+      "cost_per_1000_calls_usd": 0.0002,
+      "records": 43,
+      "predictions": {
+        "nl-001-6914": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-002-9681": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-003-2805": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-004-6122": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-005-7811": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "ok_retry_503_then_200"
+        },
+        "nl-006-3937": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "ok_retry_503_then_200"
+        },
+        "nl-007-2290": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok_two_noinput"
+        },
+        "nl-008-8663": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok_two_noinput"
+        },
+        "nl-009-5345": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503"
+        },
+        "nl-010-4497": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503"
+        },
+        "nl-011-6454": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503"
+        },
+        "nl-012-9909": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_reason_header_only"
+        },
+        "nl-013-7272": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "HEALTHY",
+          "scenario": "c503_reason_header_only"
+        },
+        "nl-014-9092": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408"
+        },
+        "nl-015-4108": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408"
+        },
+        "nl-016-9967": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408"
+        },
+        "nl-017-5422": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_ooo"
+        },
+        "nl-018-2266": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_ooo"
+        },
+        "nl-019-5386": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486"
+        },
+        "nl-020-4738": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486"
+        },
+        "nl-021-1602": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486"
+        },
+        "nl-022-7665": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_dup"
+        },
+        "nl-023-1846": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_dup"
+        },
+        "nl-024-1861": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp"
+        },
+        "nl-025-1221": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp"
+        },
+        "nl-026-1245": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp"
+        },
+        "nl-027-4095": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw"
+        },
+        "nl-028-8344": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "HEALTHY",
+          "scenario": "rtp_raw"
+        },
+        "nl-029-6523": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch"
+        },
+        "nl-030-6901": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch"
+        },
+        "nl-031-8713": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch"
+        },
+        "nl-032-4092": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_variant"
+        },
+        "nl-033-2784": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_variant"
+        },
+        "nl-034-3731": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf"
+        },
+        "nl-035-1803": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf"
+        },
+        "nl-036-3369": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf"
+        },
+        "nl-037-7383": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_variant"
+        },
+        "nl-038-3288": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_variant"
+        },
+        "nl-039-9451": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer"
+        },
+        "nl-040-7804": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer"
+        },
+        "nl-041-6311": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer"
+        },
+        "nl-042-2111": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_outbound_486"
+        },
+        "nl-043-3602": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_outbound_486"
+        }
+      }
+    },
+    "llm": {
+      "n": 43,
+      "accuracy": 0.8605,
+      "macro_f1": 0.8649,
+      "per_class": {
+        "CCXML_TRANSFER_FAILURE": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 5
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "precision": 0.7143,
+          "recall": 1.0,
+          "f1": 0.8333,
+          "support": 5
+        },
+        "HEALTHY": {
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5455,
+          "support": 8
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091,
+          "support": 5
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "precision": 0.7143,
+          "recall": 1.0,
+          "f1": 0.8333,
+          "support": 5
+        },
+        "SIP_USER_BUSY_486": {
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091,
+          "support": 5
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        }
+      },
+      "confusion_matrix": {
+        "CCXML_TRANSFER_FAILURE": {
+          "CCXML_TRANSFER_FAILURE": 4,
+          "SIP_USER_BUSY_486": 1
+        },
+        "DTMF_NOINPUT_LOOP": {
+          "DTMF_NOINPUT_LOOP": 5
+        },
+        "HEALTHY": {
+          "HEALTHY": 3,
+          "MEDIA_RTP_TIMEOUT": 1,
+          "SIP_TRUNK_CONGESTION_503": 2,
+          "DTMF_NOINPUT_LOOP": 2
+        },
+        "MEDIA_RTP_TIMEOUT": {
+          "MEDIA_RTP_TIMEOUT": 5
+        },
+        "SIP_REQUEST_TIMEOUT_408": {
+          "SIP_REQUEST_TIMEOUT_408": 5
+        },
+        "SIP_TRUNK_CONGESTION_503": {
+          "SIP_TRUNK_CONGESTION_503": 5
+        },
+        "SIP_USER_BUSY_486": {
+          "SIP_USER_BUSY_486": 5
+        },
+        "VXML_BACKEND_FETCH_ERROR": {
+          "VXML_BACKEND_FETCH_ERROR": 5
+        }
+      },
+      "by_group": {
+        "b486": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "b486_dup": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "c503": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "c503_reason_header_only": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "dtmf": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "dtmf_variant": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "fetch": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "fetch_variant": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "ok": {
+          "correct": 3,
+          "total": 4,
+          "accuracy": 0.75
+        },
+        "ok_retry_503_then_200": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "ok_two_noinput": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "rtp": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "rtp_raw": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "t408": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "t408_ooo": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "xfer": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0
+        },
+        "xfer_outbound_486": {
+          "correct": 1,
+          "total": 2,
+          "accuracy": 0.5
+        }
+      },
+      "e2e_latency_ms": null,
+      "tokens": {
+        "input": 41822,
+        "output": 3107
+      },
+      "llm_invoked": 43,
+      "llm_invalid_output": 0,
+      "cost_per_1000_calls_usd": 0.0817,
+      "records": 43,
+      "predictions": {
+        "nl-001-6914": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-002-9681": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-003-2805": {
+          "truth": "HEALTHY",
+          "pred": "HEALTHY",
+          "scenario": "ok"
+        },
+        "nl-004-6122": {
+          "truth": "HEALTHY",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "ok"
+        },
+        "nl-005-7811": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "ok_retry_503_then_200"
+        },
+        "nl-006-3937": {
+          "truth": "HEALTHY",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "ok_retry_503_then_200"
+        },
+        "nl-007-2290": {
+          "truth": "HEALTHY",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "ok_two_noinput"
+        },
+        "nl-008-8663": {
+          "truth": "HEALTHY",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "ok_two_noinput"
+        },
+        "nl-009-5345": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503"
+        },
+        "nl-010-4497": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503"
+        },
+        "nl-011-6454": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503"
+        },
+        "nl-012-9909": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_reason_header_only"
+        },
+        "nl-013-7272": {
+          "truth": "SIP_TRUNK_CONGESTION_503",
+          "pred": "SIP_TRUNK_CONGESTION_503",
+          "scenario": "c503_reason_header_only"
+        },
+        "nl-014-9092": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408"
+        },
+        "nl-015-4108": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408"
+        },
+        "nl-016-9967": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408"
+        },
+        "nl-017-5422": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_ooo"
+        },
+        "nl-018-2266": {
+          "truth": "SIP_REQUEST_TIMEOUT_408",
+          "pred": "SIP_REQUEST_TIMEOUT_408",
+          "scenario": "t408_ooo"
+        },
+        "nl-019-5386": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486"
+        },
+        "nl-020-4738": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486"
+        },
+        "nl-021-1602": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486"
+        },
+        "nl-022-7665": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_dup"
+        },
+        "nl-023-1846": {
+          "truth": "SIP_USER_BUSY_486",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "b486_dup"
+        },
+        "nl-024-1861": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp"
+        },
+        "nl-025-1221": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp"
+        },
+        "nl-026-1245": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp"
+        },
+        "nl-027-4095": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_raw"
+        },
+        "nl-028-8344": {
+          "truth": "MEDIA_RTP_TIMEOUT",
+          "pred": "MEDIA_RTP_TIMEOUT",
+          "scenario": "rtp_raw"
+        },
+        "nl-029-6523": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch"
+        },
+        "nl-030-6901": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch"
+        },
+        "nl-031-8713": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch"
+        },
+        "nl-032-4092": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_variant"
+        },
+        "nl-033-2784": {
+          "truth": "VXML_BACKEND_FETCH_ERROR",
+          "pred": "VXML_BACKEND_FETCH_ERROR",
+          "scenario": "fetch_variant"
+        },
+        "nl-034-3731": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf"
+        },
+        "nl-035-1803": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf"
+        },
+        "nl-036-3369": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf"
+        },
+        "nl-037-7383": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_variant"
+        },
+        "nl-038-3288": {
+          "truth": "DTMF_NOINPUT_LOOP",
+          "pred": "DTMF_NOINPUT_LOOP",
+          "scenario": "dtmf_variant"
+        },
+        "nl-039-9451": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer"
+        },
+        "nl-040-7804": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer"
+        },
+        "nl-041-6311": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer"
+        },
+        "nl-042-2111": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "SIP_USER_BUSY_486",
+          "scenario": "xfer_outbound_486"
+        },
+        "nl-043-3602": {
+          "truth": "CCXML_TRANSFER_FAILURE",
+          "pred": "CCXML_TRANSFER_FAILURE",
+          "scenario": "xfer_outbound_486"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "call_id": "ho-0143-30447",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T21:17:30Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0214",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T21:17:30Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T21:17:30.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T21:17:31Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T21:18:10Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Max Retries"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 985,
+    "packets_received": 1096,
+    "packet_loss_pct": 1.06,
+    "jitter_ms": 4.1,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T21:17:35Z WARN vxml ho-0143-30447 noinput attempt=1 node=pin_auth.vxml#pinEntry",
+    "2026-12-29T21:17:39Z WARN vxml ho-0143-30447 noinput attempt=2 node=pin_auth.vxml#pinEntry",
+    "2026-12-29T21:17:43Z WARN vxml ho-0143-30447 noinput attempt=3 node=pin_auth.vxml#pinEntry",
+    "2026-12-29T21:17:55Z INFO vxml ho-0143-30447 exit reason=max_noinput"
+  ]
+}

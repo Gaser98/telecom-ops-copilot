@@ -1,0 +1,28 @@
+{
+  "call_id": "ho-0031-20462",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T18:12:24Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0233",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T18:12:24Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T18:12:24.600000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 503,
+      "reason": "Gateway capacity exceeded"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

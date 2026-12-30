@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<vxml version="2.1">
+  <var name="lang" expr="'en'"/>
+  <menu id="rootMenu">
+    <prompt>Technical support. Press 1 to run a line diagnostic, 2 to enter a case number, 0 for an agent.</prompt>
+    <choice dtmf="1" next="diag_chain.vxml"/>
+    <choice dtmf="2" next="#caseEntry"/>
+    <choice dtmf="0" next="#toAgent"/>
+    <noinput><reprompt/></noinput>
+    <nomatch><reprompt/></nomatch>
+  </menu>
+  <form id="caseEntry">
+    <field name="caseId" type="digits?length=8">
+      <prompt>Enter your case number.</prompt>
+      <filled>
+        <goto expr="'case_status.vxml#status_' + caseId.substr(0, 1)"/>
+      </filled>
+    </field>
+  </form>
+  <form id="toAgent">
+    <block><prompt>Hold while we connect you.</prompt><exit/></block>
+  </form>
+</vxml>

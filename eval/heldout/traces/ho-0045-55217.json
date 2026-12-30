@@ -1,0 +1,16 @@
+{
+  "call_id": "ho-0045-55217",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T12:03:02Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0213",
+  "sip_events": [],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": [
+    "2026-12-29T12:03:02Z INFO edge-sbc-a.example.org INVITE ho-0045-55217 trunk=tg-peer-12",
+    "2026-12-29T12:03:02.600000Z ERR edge-sbc-a.example.org SIP/2.0 503 Gateway capacity exceeded call=ho-0045-55217 Retry-After: 10"
+  ]
+}

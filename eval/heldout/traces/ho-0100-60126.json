@@ -1,0 +1,53 @@
+{
+  "call_id": "ho-0100-60126",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T08:33:49Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0222",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T08:33:49Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T08:33:49.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T08:33:50Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T08:34:29Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Media Timeout"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T08:33:52Z",
+      "event": "prompt_playing",
+      "flow_node_id": "loyalty_top.vxml#topChoices",
+      "detail": "welcome"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 360,
+    "packets_received": 0,
+    "jitter_ms": 0.0
+  },
+  "raw_log_lines": []
+}

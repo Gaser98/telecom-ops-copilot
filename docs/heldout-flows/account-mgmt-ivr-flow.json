@@ -1,0 +1,280 @@
+{
+  "app_id": "account-mgmt-ivr",
+  "app_summary": "This IVR application allows users to manage their account by checking their balance, changing their PIN, and reviewing recent payments. It handles user inputs and interactions through voice prompts and DTMF tones.",
+  "documents": [
+    "account_menu.vxml",
+    "controller.ccxml",
+    "pin_auth.vxml"
+  ],
+  "entry_nodes": [
+    "controller.ccxml#idle"
+  ],
+  "node_count": 7,
+  "edge_count": 4,
+  "issue_count": 10,
+  "nodes": [
+    {
+      "node_id": "account_menu.vxml#acctMenu",
+      "doc_name": "account_menu.vxml",
+      "local_id": "acctMenu",
+      "node_type": "vxml_menu",
+      "label": "Menu: acctMenu",
+      "prompts": [
+        "Account management. Press 1 for balance, 2 to change your PIN, 3 for recent payments."
+      ],
+      "dtmf_choices": [
+        {
+          "dtmf": "1",
+          "label": "DTMF 1",
+          "next": "#balanceForm"
+        },
+        {
+          "dtmf": "2",
+          "label": "DTMF 2",
+          "next": ""
+        },
+        {
+          "dtmf": "3",
+          "label": "DTMF 3",
+          "next": "payments_history.vxml#listPayments"
+        }
+      ],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "description": "Presents the account management menu with options to check balance, change PIN, or review recent payments."
+    },
+    {
+      "node_id": "account_menu.vxml#balanceForm",
+      "doc_name": "account_menu.vxml",
+      "local_id": "balanceForm",
+      "node_type": "vxml_form",
+      "label": "Form: balanceForm",
+      "prompts": [
+        "Your balance has been read out.",
+        "Balance service unavailable."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "error.badfetch"
+      ],
+      "external_fetches": [
+        "https://svc.account.example.org/api/balance"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "Fetches and reads out the user's account balance or indicates if the balance service is unavailable."
+    },
+    {
+      "node_id": "controller.ccxml#idle",
+      "doc_name": "controller.ccxml",
+      "local_id": "idle",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: idle",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.alerting"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": true,
+      "is_terminal": false,
+      "description": "Waits for an incoming call to be connected."
+    },
+    {
+      "node_id": "controller.ccxml#serving",
+      "doc_name": "controller.ccxml",
+      "local_id": "serving",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: serving",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.connected",
+        "dialog.exit"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "Handles the state when the call is connected and manages dialog exit."
+    },
+    {
+      "node_id": "controller.ccxml#xfer_agent",
+      "doc_name": "controller.ccxml",
+      "local_id": "xfer_agent",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: xfer_agent",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "transfer.go",
+        "connection.connected",
+        "connection.disconnected"
+      ],
+      "external_fetches": [],
+      "transfers": [
+        "sip:acct-agents@contact.example.org"
+      ],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "Transfers the call to an account agent for further assistance."
+    },
+    {
+      "node_id": "pin_auth.vxml#pinEntry",
+      "doc_name": "pin_auth.vxml",
+      "local_id": "pinEntry",
+      "node_type": "vxml_form",
+      "label": "Form: pinEntry",
+      "prompts": [
+        "Please enter your four digit PIN."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "noinput",
+        "nomatch"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "Prompts the user to enter their four-digit PIN."
+    },
+    {
+      "node_id": "pin_auth.vxml#pinLocked",
+      "doc_name": "pin_auth.vxml",
+      "local_id": "pinLocked",
+      "node_type": "vxml_form",
+      "label": "Form: pinLocked",
+      "prompts": [
+        "Your PIN is locked. Goodbye."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "Informs the user that their PIN is locked and ends the call."
+    }
+  ],
+  "edges": [
+    {
+      "source": "account_menu.vxml#acctMenu",
+      "target": "account_menu.vxml#balanceForm",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 1: DTMF 1",
+      "resolved": true
+    },
+    {
+      "source": "account_menu.vxml#acctMenu",
+      "target": "payments_history.vxml#listPayments",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 3: DTMF 3",
+      "resolved": false
+    },
+    {
+      "source": "account_menu.vxml#balanceForm",
+      "target": "pin_auth.vxml#pinEntry",
+      "edge_type": "subdialog",
+      "label": "subdialog auth",
+      "resolved": true
+    },
+    {
+      "source": "account_menu.vxml#balanceForm",
+      "target": "account_menu.vxml#acctMenu",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    }
+  ],
+  "issues": [
+    {
+      "issue_type": "BROKEN_DOCUMENT_LINK",
+      "severity": "CRITICAL",
+      "node_id": "account_menu.vxml#acctMenu",
+      "doc_name": "account_menu.vxml",
+      "message": "Broken dtmf_choice link from account_menu.vxml#acctMenu to missing target 'payments_history.vxml#listPayments'."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "account_menu.vxml#acctMenu",
+      "doc_name": "account_menu.vxml",
+      "message": "Node 'account_menu.vxml#acctMenu' (vxml_menu) is unreachable from app entry points ['controller.ccxml#idle']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "account_menu.vxml#balanceForm",
+      "doc_name": "account_menu.vxml",
+      "message": "Node 'account_menu.vxml#balanceForm' (vxml_form) is unreachable from app entry points ['controller.ccxml#idle']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "controller.ccxml#serving",
+      "doc_name": "controller.ccxml",
+      "message": "Node 'controller.ccxml#serving' (ccxml_state) is unreachable from app entry points ['controller.ccxml#idle']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "controller.ccxml#xfer_agent",
+      "doc_name": "controller.ccxml",
+      "message": "Node 'controller.ccxml#xfer_agent' (ccxml_state) is unreachable from app entry points ['controller.ccxml#idle']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "pin_auth.vxml#pinEntry",
+      "doc_name": "pin_auth.vxml",
+      "message": "Node 'pin_auth.vxml#pinEntry' (vxml_form) is unreachable from app entry points ['controller.ccxml#idle']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "pin_auth.vxml#pinLocked",
+      "doc_name": "pin_auth.vxml",
+      "message": "Node 'pin_auth.vxml#pinLocked' (vxml_form) is unreachable from app entry points ['controller.ccxml#idle']."
+    },
+    {
+      "issue_type": "MISSING_NOINPUT_HANDLER",
+      "severity": "WARN",
+      "node_id": "account_menu.vxml#acctMenu",
+      "doc_name": "account_menu.vxml",
+      "message": "Interactive node 'account_menu.vxml#acctMenu' has no <noinput> handler locally or at document scope."
+    },
+    {
+      "issue_type": "MISSING_NOMATCH_HANDLER",
+      "severity": "WARN",
+      "node_id": "account_menu.vxml#acctMenu",
+      "doc_name": "account_menu.vxml",
+      "message": "Interactive node 'account_menu.vxml#acctMenu' has no <nomatch> handler locally or at document scope."
+    },
+    {
+      "issue_type": "DEAD_END_BRANCH",
+      "severity": "WARN",
+      "node_id": "controller.ccxml#idle",
+      "doc_name": "controller.ccxml",
+      "message": "Node 'controller.ccxml#idle' has no outgoing transitions and no <disconnect>/<exit>/<transfer>."
+    }
+  ],
+  "generated_at": "2026-12-30T21:30:52.078129+00:00",
+  "processing_ms": 1925.7,
+  "model_id": "us.amazon.nova-lite-v1:0",
+  "input_tokens": 839,
+  "output_tokens": 248,
+  "bedrock_latency_ms": 1838.7
+}

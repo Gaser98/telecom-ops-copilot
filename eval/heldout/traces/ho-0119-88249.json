@@ -1,0 +1,52 @@
+{
+  "call_id": "ho-0119-88249",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T11:49:19Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0211",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T11:49:19Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T11:49:19.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T11:49:20Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T11:49:59Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Dialog Error"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 1370,
+    "packets_received": 819,
+    "packet_loss_pct": 0.27,
+    "jitter_ms": 6.0,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T11:49:28Z ERROR voicebrowser ho-0119-88249 error.badfetch uri=https://svc.support.example.org/api/diagnostics HTTP 503",
+    "2026-12-29T11:49:31Z WARN voicebrowser ho-0119-88249 dialog aborted (badfetch)"
+  ]
+}

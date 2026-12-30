@@ -1,0 +1,28 @@
+{
+  "call_id": "ho-0051-18873",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T20:34:20Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0234",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T20:34:20Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T20:34:52Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 408,
+      "reason": "Request Timeout"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

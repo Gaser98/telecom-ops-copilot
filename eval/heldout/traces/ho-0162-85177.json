@@ -1,0 +1,72 @@
+{
+  "call_id": "ho-0162-85177",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T10:16:32Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0216",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T10:16:32Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T10:16:32.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T10:16:33Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T10:16:54Z",
+      "leg": "outbound",
+      "method": "INVITE",
+      "status_code": 500,
+      "reason": "Transfer Target Failed"
+    },
+    {
+      "ts": "2026-12-29T10:17:12Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Transfer Failed"
+    }
+  ],
+  "ccxml_events": [
+    {
+      "ts": "2026-12-29T10:16:52Z",
+      "event": "createcall",
+      "leg": "outbound",
+      "flow_node_id": "router.ccxml#to_tier2",
+      "reason": "sip:tier2@contact.example.org"
+    },
+    {
+      "ts": "2026-12-29T10:16:54Z",
+      "event": "dialog.transfer.failed",
+      "leg": "outbound",
+      "sip_code": 500,
+      "reason": "transfer to sip:tier2@contact.example.org failed",
+      "flow_node_id": "router.ccxml#to_tier2"
+    }
+  ],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 1199,
+    "packets_received": 820,
+    "packet_loss_pct": 1.2,
+    "jitter_ms": 5.4,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

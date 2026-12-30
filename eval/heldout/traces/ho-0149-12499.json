@@ -1,0 +1,70 @@
+{
+  "call_id": "ho-0149-12499",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T06:42:38Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0217",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T06:42:38Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T06:42:38.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T06:42:39Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T06:43:18Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Max Retries"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T06:42:43Z",
+      "event": "noinput",
+      "flow_node_id": "pin_auth.vxml#pinEntry",
+      "detail": "attempt=1"
+    },
+    {
+      "ts": "2026-12-29T06:42:47Z",
+      "event": "noinput",
+      "flow_node_id": "pin_auth.vxml#pinEntry",
+      "detail": "attempt=2"
+    },
+    {
+      "ts": "2026-12-29T06:43:03Z",
+      "event": "exit",
+      "reason": "max_noinput",
+      "flow_node_id": "pin_auth.vxml#pinEntry"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 715,
+    "packets_received": 1145,
+    "packet_loss_pct": 1.37,
+    "jitter_ms": 6.8,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T06:42:50Z WARN vxml ho-0149-12499 third input attempt missing from event log (log rotation)"
+  ]
+}

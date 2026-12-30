@@ -1,0 +1,16 @@
+{
+  "call_id": "ho-0046-93661",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T07:21:09Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0273",
+  "sip_events": [],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": [
+    "2026-12-29T07:21:09Z INFO edge-sbc-b.example.org INVITE ho-0046-93661 trunk=tg-peer-12",
+    "2026-12-29T07:21:09.600000Z ERR edge-sbc-b.example.org SIP/2.0 503 Service Unavailable call=ho-0046-93661 Retry-After: 10"
+  ]
+}

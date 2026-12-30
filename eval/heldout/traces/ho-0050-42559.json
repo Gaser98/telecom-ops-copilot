@@ -1,0 +1,35 @@
+{
+  "call_id": "ho-0050-42559",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T18:10:33Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0243",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T18:10:33Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T18:10:33.200000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 486,
+      "reason": "Busy Here (route 1)"
+    },
+    {
+      "ts": "2026-12-29T18:10:33.600000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 503,
+      "reason": "Service Unavailable (route 2, final)"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

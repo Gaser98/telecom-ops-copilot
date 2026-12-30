@@ -1,0 +1,28 @@
+{
+  "call_id": "ho-0036-82257",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T14:50:48Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0274",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T14:50:48Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T14:50:48.600000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 503,
+      "reason": "Gateway capacity exceeded"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

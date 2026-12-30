@@ -1,0 +1,470 @@
+{
+  "app_id": "northline-sim-services",
+  "app_summary": "The Northline SIM Services IVR application provides users with various SIM-related services, including identity verification, PUK code retrieval, SIM replacement, and roaming management. It guides users through a series of prompts and actions to complete their requests.",
+  "documents": [
+    "identity.vxml",
+    "puk.vxml",
+    "roaming.vxml",
+    "session.ccxml",
+    "sim_root.vxml",
+    "sim_swap.vxml"
+  ],
+  "entry_nodes": [
+    "session.ccxml#new_call"
+  ],
+  "node_count": 12,
+  "edge_count": 8,
+  "issue_count": 15,
+  "nodes": [
+    {
+      "node_id": "identity.vxml#verifyId",
+      "doc_name": "identity.vxml",
+      "local_id": "verifyId",
+      "node_type": "vxml_form",
+      "label": "Form: verifyId",
+      "prompts": [
+        "Enter the last four digits of your ID document."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "noinput",
+        "nomatch"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Prompts the user to enter the last four digits of their ID document."
+    },
+    {
+      "node_id": "identity.vxml#otpCheck",
+      "doc_name": "identity.vxml",
+      "local_id": "otpCheck",
+      "node_type": "vxml_form",
+      "label": "Form: otpCheck",
+      "prompts": [
+        "Enter the six digit code we sent by SMS."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "noinput",
+        "nomatch"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Asks the user to enter the six-digit code sent via SMS for identity verification."
+    },
+    {
+      "node_id": "puk.vxml#pukLookup",
+      "doc_name": "puk.vxml",
+      "local_id": "pukLookup",
+      "node_type": "vxml_form",
+      "label": "Form: pukLookup",
+      "prompts": [
+        "Your PUK code is being read out.",
+        "We cannot retrieve your PUK right now."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "error.badfetch"
+      ],
+      "external_fetches": [
+        "https://api.northline.example.invalid/v2/sim/puk"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Attempts to read out the user's PUK code and informs them if retrieval is not possible."
+    },
+    {
+      "node_id": "roaming.vxml#roamingMenu",
+      "doc_name": "roaming.vxml",
+      "local_id": "roamingMenu",
+      "node_type": "vxml_menu",
+      "label": "Menu: roamingMenu",
+      "prompts": [
+        "Roaming. Press 1 to activate roaming, 2 to hear roaming rates."
+      ],
+      "dtmf_choices": [
+        {
+          "dtmf": "1",
+          "label": "DTMF 1",
+          "next": "#activateRoaming"
+        },
+        {
+          "dtmf": "2",
+          "label": "DTMF 2",
+          "next": "#roamingRates"
+        }
+      ],
+      "grammars": [],
+      "events_handled": [
+        "noinput",
+        "nomatch"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Provides a menu for the user to activate roaming or hear roaming rates."
+    },
+    {
+      "node_id": "roaming.vxml#activateRoaming",
+      "doc_name": "roaming.vxml",
+      "local_id": "activateRoaming",
+      "node_type": "vxml_form",
+      "label": "Form: activateRoaming",
+      "prompts": [
+        "Roaming is now active.",
+        "Roaming activation failed."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "error.badfetch error.semantic"
+      ],
+      "external_fetches": [
+        "https://api.northline.example.invalid/v2/roaming/activate"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Attempts to activate roaming for the user and informs them if the activation fails."
+    },
+    {
+      "node_id": "roaming.vxml#roamingRates",
+      "doc_name": "roaming.vxml",
+      "local_id": "roamingRates",
+      "node_type": "vxml_form",
+      "label": "Form: roamingRates",
+      "prompts": [
+        "Roaming rates depend on the zone you are visiting."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Informs the user that roaming rates depend on the zone they are visiting."
+    },
+    {
+      "node_id": "session.ccxml#new_call",
+      "doc_name": "session.ccxml",
+      "local_id": "new_call",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: new_call",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.alerting"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": true,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Handles the alerting event when a new call is received."
+    },
+    {
+      "node_id": "session.ccxml#dialog",
+      "doc_name": "session.ccxml",
+      "local_id": "dialog",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: dialog",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.connected",
+        "dialog.exit"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Manages the connected state of the call and handles the dialog exit event."
+    },
+    {
+      "node_id": "session.ccxml#swap_desk",
+      "doc_name": "session.ccxml",
+      "local_id": "swap_desk",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: swap_desk",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.progressing",
+        "connection.connected",
+        "connection.disconnected"
+      ],
+      "external_fetches": [],
+      "transfers": [
+        "sip:sim-desk@cc.northline.example.invalid"
+      ],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Transfers the call to the SIM desk for further assistance."
+    },
+    {
+      "node_id": "sim_root.vxml#simMenu",
+      "doc_name": "sim_root.vxml",
+      "local_id": "simMenu",
+      "node_type": "vxml_menu",
+      "label": "Menu: simMenu",
+      "prompts": [
+        "SIM services. Press 1 to retrieve your PUK, 2 for SIM replacement, 3 for roaming."
+      ],
+      "dtmf_choices": [
+        {
+          "dtmf": "1",
+          "label": "DTMF 1",
+          "next": "puk.vxml#pukLookup"
+        },
+        {
+          "dtmf": "2",
+          "label": "DTMF 2",
+          "next": "sim_swap.vxml#swapStart"
+        },
+        {
+          "dtmf": "3",
+          "label": "DTMF 3",
+          "next": "roaming.vxml#roamingMenu"
+        }
+      ],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Provides a menu for the user to choose between retrieving their PUK, SIM replacement, or managing roaming."
+    },
+    {
+      "node_id": "sim_swap.vxml#swapStart",
+      "doc_name": "sim_swap.vxml",
+      "local_id": "swapStart",
+      "node_type": "vxml_form",
+      "label": "Form: swapStart",
+      "prompts": [
+        "SIM replacement requires a specialist. Please hold."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Informs the user that SIM replacement requires a specialist and asks them to hold."
+    },
+    {
+      "node_id": "sim_swap.vxml#swapLegacyFax",
+      "doc_name": "sim_swap.vxml",
+      "local_id": "swapLegacyFax",
+      "node_type": "vxml_form",
+      "label": "Form: swapLegacyFax",
+      "prompts": [
+        "Legacy fax confirmation."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Prompts the user for legacy fax confirmation."
+    }
+  ],
+  "edges": [
+    {
+      "source": "identity.vxml#verifyId",
+      "target": "identity.vxml#otpCheck",
+      "edge_type": "subdialog",
+      "label": "subdialog otp",
+      "resolved": true
+    },
+    {
+      "source": "puk.vxml#pukLookup",
+      "target": "identity.vxml#verifyId",
+      "edge_type": "subdialog",
+      "label": "subdialog verify",
+      "resolved": true
+    },
+    {
+      "source": "roaming.vxml#roamingMenu",
+      "target": "roaming.vxml#activateRoaming",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 1: DTMF 1",
+      "resolved": true
+    },
+    {
+      "source": "roaming.vxml#roamingMenu",
+      "target": "roaming.vxml#roamingRates",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 2: DTMF 2",
+      "resolved": true
+    },
+    {
+      "source": "session.ccxml#dialog",
+      "target": "sim_root.vxml#simMenu",
+      "edge_type": "dialogstart",
+      "label": "on connection.connected: dialogstart",
+      "resolved": true
+    },
+    {
+      "source": "sim_root.vxml#simMenu",
+      "target": "puk.vxml#pukLookup",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 1: DTMF 1",
+      "resolved": true
+    },
+    {
+      "source": "sim_root.vxml#simMenu",
+      "target": "sim_swap.vxml#swapStart",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 2: DTMF 2",
+      "resolved": true
+    },
+    {
+      "source": "sim_root.vxml#simMenu",
+      "target": "roaming.vxml#roamingMenu",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 3: DTMF 3",
+      "resolved": true
+    }
+  ],
+  "issues": [
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "identity.vxml#verifyId",
+      "doc_name": "identity.vxml",
+      "message": "Node 'identity.vxml#verifyId' (vxml_form) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "identity.vxml#otpCheck",
+      "doc_name": "identity.vxml",
+      "message": "Node 'identity.vxml#otpCheck' (vxml_form) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "puk.vxml#pukLookup",
+      "doc_name": "puk.vxml",
+      "message": "Node 'puk.vxml#pukLookup' (vxml_form) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "roaming.vxml#roamingMenu",
+      "doc_name": "roaming.vxml",
+      "message": "Node 'roaming.vxml#roamingMenu' (vxml_menu) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "roaming.vxml#activateRoaming",
+      "doc_name": "roaming.vxml",
+      "message": "Node 'roaming.vxml#activateRoaming' (vxml_form) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "roaming.vxml#roamingRates",
+      "doc_name": "roaming.vxml",
+      "message": "Node 'roaming.vxml#roamingRates' (vxml_form) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "session.ccxml#dialog",
+      "doc_name": "session.ccxml",
+      "message": "Node 'session.ccxml#dialog' (ccxml_state) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "session.ccxml#swap_desk",
+      "doc_name": "session.ccxml",
+      "message": "Node 'session.ccxml#swap_desk' (ccxml_state) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "sim_root.vxml#simMenu",
+      "doc_name": "sim_root.vxml",
+      "message": "Node 'sim_root.vxml#simMenu' (vxml_menu) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "sim_swap.vxml#swapStart",
+      "doc_name": "sim_swap.vxml",
+      "message": "Node 'sim_swap.vxml#swapStart' (vxml_form) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "sim_swap.vxml#swapLegacyFax",
+      "doc_name": "sim_swap.vxml",
+      "message": "Node 'sim_swap.vxml#swapLegacyFax' (vxml_form) is unreachable from app entry points ['session.ccxml#new_call']."
+    },
+    {
+      "issue_type": "DEAD_END_BRANCH",
+      "severity": "WARN",
+      "node_id": "roaming.vxml#roamingRates",
+      "doc_name": "roaming.vxml",
+      "message": "Node 'roaming.vxml#roamingRates' has no outgoing transitions and no <disconnect>/<exit>/<transfer>."
+    },
+    {
+      "issue_type": "DEAD_END_BRANCH",
+      "severity": "WARN",
+      "node_id": "session.ccxml#new_call",
+      "doc_name": "session.ccxml",
+      "message": "Node 'session.ccxml#new_call' has no outgoing transitions and no <disconnect>/<exit>/<transfer>."
+    },
+    {
+      "issue_type": "MISSING_NOINPUT_HANDLER",
+      "severity": "WARN",
+      "node_id": "sim_root.vxml#simMenu",
+      "doc_name": "sim_root.vxml",
+      "message": "Interactive node 'sim_root.vxml#simMenu' has no <noinput> handler locally or at document scope."
+    },
+    {
+      "issue_type": "MISSING_NOMATCH_HANDLER",
+      "severity": "WARN",
+      "node_id": "sim_root.vxml#simMenu",
+      "doc_name": "sim_root.vxml",
+      "message": "Interactive node 'sim_root.vxml#simMenu' has no <nomatch> handler locally or at document scope."
+    }
+  ],
+  "generated_at": "2026-12-30T21:37:21.898710+00:00",
+  "processing_ms": 2383.6,
+  "model_id": "us.amazon.nova-lite-v1:0",
+  "input_tokens": 1373,
+  "output_tokens": 407,
+  "bedrock_latency_ms": 2381.8
+}

@@ -1,0 +1,56 @@
+{
+  "call_id": "ho-0069-27207",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T19:58:48Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0266",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T19:59:20Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 408,
+      "reason": "Request Timeout - no response from upstream"
+    },
+    {
+      "ts": "2026-12-29T19:59:03Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying (retransmission)"
+    },
+    {
+      "ts": "2026-12-29T19:58:55Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying (retransmission)"
+    },
+    {
+      "ts": "2026-12-29T19:58:51Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying (retransmission)"
+    },
+    {
+      "ts": "2026-12-29T19:58:49Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying (retransmission)"
+    },
+    {
+      "ts": "2026-12-29T19:58:48Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

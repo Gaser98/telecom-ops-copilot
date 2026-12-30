@@ -1,0 +1,588 @@
+{
+  "app_id": "northline-selfservice",
+  "app_summary": "The Northline Mobile self-service IVR application allows users to manage their account by checking their balance, purchasing data bundles, recharging their account, and requesting assistance from an agent. The application uses a combination of voice prompts and DTMF inputs to navigate through the self-service options.",
+  "documents": [
+    "balance.vxml",
+    "bundles.vxml",
+    "pin_auth.vxml",
+    "recharge.vxml",
+    "selfservice_root.vxml",
+    "session.ccxml",
+    "shared_handlers.vxml"
+  ],
+  "entry_nodes": [
+    "session.ccxml#ringing"
+  ],
+  "node_count": 13,
+  "edge_count": 13,
+  "issue_count": 23,
+  "nodes": [
+    {
+      "node_id": "balance.vxml#balanceCheck",
+      "doc_name": "balance.vxml",
+      "local_id": "balanceCheck",
+      "node_type": "vxml_form",
+      "label": "Form: balanceCheck",
+      "prompts": [
+        "Your balance is being read to you now.",
+        "The balance service is not available."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "error.badfetch"
+      ],
+      "external_fetches": [
+        "https://api.northline.example.invalid/v2/balance"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Checks the user's account balance and provides the balance information."
+    },
+    {
+      "node_id": "balance.vxml#balanceSms",
+      "doc_name": "balance.vxml",
+      "local_id": "balanceSms",
+      "node_type": "vxml_form",
+      "label": "Form: balanceSms",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [
+        "https://api.northline.example.invalid/v2/balance/sms"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Sends the user's account balance information via SMS."
+    },
+    {
+      "node_id": "bundles.vxml#bundleMenu",
+      "doc_name": "bundles.vxml",
+      "local_id": "bundleMenu",
+      "node_type": "vxml_menu",
+      "label": "Menu: bundleMenu",
+      "prompts": [
+        "Press 1 for the daily data bundle, 2 for the weekly bundle, 9 to go back."
+      ],
+      "dtmf_choices": [
+        {
+          "dtmf": "1",
+          "label": "DTMF 1",
+          "next": "#confirmBundle"
+        },
+        {
+          "dtmf": "2",
+          "label": "DTMF 2",
+          "next": "#confirmBundle"
+        },
+        {
+          "dtmf": "9",
+          "label": "DTMF 9",
+          "next": "selfservice_root.vxml#mainMenu"
+        },
+        {
+          "dtmf": "8",
+          "label": "DTMF 8",
+          "next": "bundles_' + lang + '.vxml#bundleMenu"
+        }
+      ],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Presents a menu for the user to choose between daily and weekly data bundles or go back."
+    },
+    {
+      "node_id": "bundles.vxml#confirmBundle",
+      "doc_name": "bundles.vxml",
+      "local_id": "confirmBundle",
+      "node_type": "vxml_form",
+      "label": "Form: confirmBundle",
+      "prompts": [
+        "Press 1 to confirm the purchase."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [
+        "https://api.northline.example.invalid/v2/bundles/purchase"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Prompts the user to confirm the purchase of a data bundle."
+    },
+    {
+      "node_id": "bundles.vxml#purchaseDone",
+      "doc_name": "bundles.vxml",
+      "local_id": "purchaseDone",
+      "node_type": "vxml_form",
+      "label": "Form: purchaseDone",
+      "prompts": [
+        "Your bundle is active. Thank you."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Confirms to the user that their data bundle purchase has been completed."
+    },
+    {
+      "node_id": "pin_auth.vxml#askPin",
+      "doc_name": "pin_auth.vxml",
+      "local_id": "askPin",
+      "node_type": "vxml_form",
+      "label": "Form: askPin",
+      "prompts": [
+        "Please enter your four digit service PIN."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Requests the user to enter their four-digit service PIN."
+    },
+    {
+      "node_id": "recharge.vxml#rechargeStart",
+      "doc_name": "recharge.vxml",
+      "local_id": "rechargeStart",
+      "node_type": "vxml_form",
+      "label": "Form: rechargeStart",
+      "prompts": [
+        "Enter the fourteen digit voucher number."
+      ],
+      "dtmf_choices": [],
+      "grammars": [
+        "grammars/voucher_digits.grxml",
+        "grammars/voucher_en.grxml",
+        "grammars/voucher_ar.grxml"
+      ],
+      "events_handled": [],
+      "external_fetches": [
+        "https://api.northline.example.invalid/v2/recharge"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Prompts the user to enter the fourteen-digit voucher number to initiate a recharge."
+    },
+    {
+      "node_id": "recharge.vxml#rechargeResult",
+      "doc_name": "recharge.vxml",
+      "local_id": "rechargeResult",
+      "node_type": "vxml_form",
+      "label": "Form: rechargeResult",
+      "prompts": [
+        "Your recharge was successful."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Informs the user that their recharge was successful."
+    },
+    {
+      "node_id": "selfservice_root.vxml#mainMenu",
+      "doc_name": "selfservice_root.vxml",
+      "local_id": "mainMenu",
+      "node_type": "vxml_menu",
+      "label": "Menu: mainMenu",
+      "prompts": [
+        "Welcome to Northline Mobile self service. For your balance press 1. To buy a bundle press 2. To recharge press 3. For an agent press 0."
+      ],
+      "dtmf_choices": [
+        {
+          "dtmf": "1",
+          "label": "DTMF 1",
+          "next": "balance.vxml#balanceCheck"
+        },
+        {
+          "dtmf": "2",
+          "label": "DTMF 2",
+          "next": "bundles.vxml#bundleMenu"
+        },
+        {
+          "dtmf": "3",
+          "label": "DTMF 3",
+          "next": "recharge.vxml#rechargeStart"
+        },
+        {
+          "dtmf": "0",
+          "label": "DTMF 0",
+          "next": "#agentExit"
+        }
+      ],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Welcomes the user to the Northline Mobile self-service and provides options to check balance, buy a bundle, recharge, or speak to an agent."
+    },
+    {
+      "node_id": "selfservice_root.vxml#agentExit",
+      "doc_name": "selfservice_root.vxml",
+      "local_id": "agentExit",
+      "node_type": "vxml_form",
+      "label": "Form: agentExit",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Ends the call and transfers the user to an agent."
+    },
+    {
+      "node_id": "session.ccxml#ringing",
+      "doc_name": "session.ccxml",
+      "local_id": "ringing",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: ringing",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.alerting"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": true,
+      "is_terminal": false,
+      "dynamic_targets": [],
+      "description": "Handles the ringing state when the call is being connected."
+    },
+    {
+      "node_id": "session.ccxml#in_ivr",
+      "doc_name": "session.ccxml",
+      "local_id": "in_ivr",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: in_ivr",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.connected",
+        "dialog.exit"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Manages the state when the call is within the IVR system."
+    },
+    {
+      "node_id": "session.ccxml#queue_agent",
+      "doc_name": "session.ccxml",
+      "local_id": "queue_agent",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: queue_agent",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "route.agent",
+        "connection.connected",
+        "connection.failed"
+      ],
+      "external_fetches": [],
+      "transfers": [
+        "sip:care-queue@cc.northline.example.invalid"
+      ],
+      "is_entry": false,
+      "is_terminal": true,
+      "dynamic_targets": [],
+      "description": "Queues the call to an available agent for assistance."
+    }
+  ],
+  "edges": [
+    {
+      "source": "balance.vxml#balanceCheck",
+      "target": "pin_auth.vxml#askPin",
+      "edge_type": "subdialog",
+      "label": "subdialog auth",
+      "resolved": true
+    },
+    {
+      "source": "balance.vxml#balanceCheck",
+      "target": "selfservice_root.vxml#mainMenu",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    },
+    {
+      "source": "bundles.vxml#bundleMenu",
+      "target": "bundles.vxml#confirmBundle",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 1: DTMF 1",
+      "resolved": true
+    },
+    {
+      "source": "bundles.vxml#bundleMenu",
+      "target": "bundles.vxml#confirmBundle",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 2: DTMF 2",
+      "resolved": true
+    },
+    {
+      "source": "bundles.vxml#bundleMenu",
+      "target": "selfservice_root.vxml#mainMenu",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 9: DTMF 9",
+      "resolved": true
+    },
+    {
+      "source": "bundles.vxml#bundleMenu",
+      "target": "bundles_' + lang + '.vxml#bundleMenu",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 8: DTMF 8",
+      "resolved": false
+    },
+    {
+      "source": "bundles.vxml#confirmBundle",
+      "target": "bundles.vxml#purchaseDone",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    },
+    {
+      "source": "recharge.vxml#rechargeStart",
+      "target": "recharge.vxml#rechargeResult",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    },
+    {
+      "source": "selfservice_root.vxml#mainMenu",
+      "target": "balance.vxml#balanceCheck",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 1: DTMF 1",
+      "resolved": true
+    },
+    {
+      "source": "selfservice_root.vxml#mainMenu",
+      "target": "bundles.vxml#bundleMenu",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 2: DTMF 2",
+      "resolved": true
+    },
+    {
+      "source": "selfservice_root.vxml#mainMenu",
+      "target": "recharge.vxml#rechargeStart",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 3: DTMF 3",
+      "resolved": true
+    },
+    {
+      "source": "selfservice_root.vxml#mainMenu",
+      "target": "selfservice_root.vxml#agentExit",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 0: DTMF 0",
+      "resolved": true
+    },
+    {
+      "source": "session.ccxml#in_ivr",
+      "target": "selfservice_root.vxml#mainMenu",
+      "edge_type": "dialogstart",
+      "label": "on connection.connected: dialogstart",
+      "resolved": true
+    }
+  ],
+  "issues": [
+    {
+      "issue_type": "BROKEN_DOCUMENT_LINK",
+      "severity": "CRITICAL",
+      "node_id": "bundles.vxml#bundleMenu",
+      "doc_name": "bundles.vxml",
+      "message": "Broken dtmf_choice link from bundles.vxml#bundleMenu to missing target 'bundles_' + lang + '.vxml#bundleMenu'."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "balance.vxml#balanceCheck",
+      "doc_name": "balance.vxml",
+      "message": "Node 'balance.vxml#balanceCheck' (vxml_form) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "balance.vxml#balanceSms",
+      "doc_name": "balance.vxml",
+      "message": "Node 'balance.vxml#balanceSms' (vxml_form) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "bundles.vxml#bundleMenu",
+      "doc_name": "bundles.vxml",
+      "message": "Node 'bundles.vxml#bundleMenu' (vxml_menu) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "bundles.vxml#confirmBundle",
+      "doc_name": "bundles.vxml",
+      "message": "Node 'bundles.vxml#confirmBundle' (vxml_form) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "bundles.vxml#purchaseDone",
+      "doc_name": "bundles.vxml",
+      "message": "Node 'bundles.vxml#purchaseDone' (vxml_form) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "pin_auth.vxml#askPin",
+      "doc_name": "pin_auth.vxml",
+      "message": "Node 'pin_auth.vxml#askPin' (vxml_form) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "recharge.vxml#rechargeStart",
+      "doc_name": "recharge.vxml",
+      "message": "Node 'recharge.vxml#rechargeStart' (vxml_form) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "recharge.vxml#rechargeResult",
+      "doc_name": "recharge.vxml",
+      "message": "Node 'recharge.vxml#rechargeResult' (vxml_form) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "selfservice_root.vxml#mainMenu",
+      "doc_name": "selfservice_root.vxml",
+      "message": "Node 'selfservice_root.vxml#mainMenu' (vxml_menu) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "selfservice_root.vxml#agentExit",
+      "doc_name": "selfservice_root.vxml",
+      "message": "Node 'selfservice_root.vxml#agentExit' (vxml_form) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "session.ccxml#in_ivr",
+      "doc_name": "session.ccxml",
+      "message": "Node 'session.ccxml#in_ivr' (ccxml_state) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "session.ccxml#queue_agent",
+      "doc_name": "session.ccxml",
+      "message": "Node 'session.ccxml#queue_agent' (ccxml_state) is unreachable from app entry points ['session.ccxml#ringing']."
+    },
+    {
+      "issue_type": "MISSING_ERROR_HANDLER",
+      "severity": "CRITICAL",
+      "node_id": "balance.vxml#balanceSms",
+      "doc_name": "balance.vxml",
+      "message": "Node 'balance.vxml#balanceSms' performs external fetch/transfer without an error or failure handler."
+    },
+    {
+      "issue_type": "MISSING_NOINPUT_HANDLER",
+      "severity": "WARN",
+      "node_id": "bundles.vxml#bundleMenu",
+      "doc_name": "bundles.vxml",
+      "message": "Interactive node 'bundles.vxml#bundleMenu' has no <noinput> handler locally or at document scope."
+    },
+    {
+      "issue_type": "MISSING_NOMATCH_HANDLER",
+      "severity": "WARN",
+      "node_id": "bundles.vxml#bundleMenu",
+      "doc_name": "bundles.vxml",
+      "message": "Interactive node 'bundles.vxml#bundleMenu' has no <nomatch> handler locally or at document scope."
+    },
+    {
+      "issue_type": "MISSING_ERROR_HANDLER",
+      "severity": "CRITICAL",
+      "node_id": "bundles.vxml#confirmBundle",
+      "doc_name": "bundles.vxml",
+      "message": "Node 'bundles.vxml#confirmBundle' performs external fetch/transfer without an error or failure handler."
+    },
+    {
+      "issue_type": "MISSING_NOINPUT_HANDLER",
+      "severity": "WARN",
+      "node_id": "recharge.vxml#rechargeStart",
+      "doc_name": "recharge.vxml",
+      "message": "Interactive node 'recharge.vxml#rechargeStart' has no <noinput> handler locally or at document scope."
+    },
+    {
+      "issue_type": "MISSING_NOMATCH_HANDLER",
+      "severity": "WARN",
+      "node_id": "recharge.vxml#rechargeStart",
+      "doc_name": "recharge.vxml",
+      "message": "Interactive node 'recharge.vxml#rechargeStart' has no <nomatch> handler locally or at document scope."
+    },
+    {
+      "issue_type": "MISSING_ERROR_HANDLER",
+      "severity": "CRITICAL",
+      "node_id": "recharge.vxml#rechargeStart",
+      "doc_name": "recharge.vxml",
+      "message": "Node 'recharge.vxml#rechargeStart' performs external fetch/transfer without an error or failure handler."
+    },
+    {
+      "issue_type": "MISSING_NOINPUT_HANDLER",
+      "severity": "WARN",
+      "node_id": "selfservice_root.vxml#mainMenu",
+      "doc_name": "selfservice_root.vxml",
+      "message": "Interactive node 'selfservice_root.vxml#mainMenu' has no <noinput> handler locally or at document scope."
+    },
+    {
+      "issue_type": "MISSING_NOMATCH_HANDLER",
+      "severity": "WARN",
+      "node_id": "selfservice_root.vxml#mainMenu",
+      "doc_name": "selfservice_root.vxml",
+      "message": "Interactive node 'selfservice_root.vxml#mainMenu' has no <nomatch> handler locally or at document scope."
+    },
+    {
+      "issue_type": "DEAD_END_BRANCH",
+      "severity": "WARN",
+      "node_id": "session.ccxml#ringing",
+      "doc_name": "session.ccxml",
+      "message": "Node 'session.ccxml#ringing' has no outgoing transitions and no <disconnect>/<exit>/<transfer>."
+    }
+  ],
+  "generated_at": "2026-12-30T21:37:21.778815+00:00",
+  "processing_ms": 2377.0,
+  "model_id": "us.amazon.nova-lite-v1:0",
+  "input_tokens": 1466,
+  "output_tokens": 436,
+  "bedrock_latency_ms": 2374.8
+}
