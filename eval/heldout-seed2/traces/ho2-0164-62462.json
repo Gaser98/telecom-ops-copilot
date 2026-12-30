@@ -1,0 +1,52 @@
+{
+  "call_id": "ho2-0164-62462",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T09:49:28Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0289",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T09:49:28Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T09:49:28.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T09:49:29Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T09:50:08Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Transfer Failed"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 781,
+    "packets_received": 1492,
+    "packet_loss_pct": 1.16,
+    "jitter_ms": 14.8,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T09:49:48Z INFO ccxml ho2-0164-62462 createcall dest=sip:acct-agents@contact.example.org",
+    "2026-12-29T09:49:50Z ERROR ccxml ho2-0164-62462 connection.failed on outbound transfer leg sip=487"
+  ]
+}

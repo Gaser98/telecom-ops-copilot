@@ -1,0 +1,64 @@
+{
+  "call_id": "ho2-0029-89348",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T16:22:24Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0235",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T16:22:24Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T16:22:24.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T16:22:25Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T16:23:04Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Normal Clearing"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T16:22:27Z",
+      "event": "input_matched",
+      "flow_node_id": "account_menu.vxml#acctMenu",
+      "detail": "dtmf=1"
+    },
+    {
+      "ts": "2026-12-29T16:22:30Z",
+      "event": "prompt_playing",
+      "flow_node_id": "account_menu.vxml#acctMenu",
+      "detail": "prompt text: 'If you are calling about a service outage or timeout, press 3'"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 655,
+    "packets_received": 1040,
+    "packet_loss_pct": 0.46,
+    "jitter_ms": 8.3,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T16:22:30Z INFO vxml ho2-0029-89348 playing prompt mentioning outage and timeout options"
+  ]
+}

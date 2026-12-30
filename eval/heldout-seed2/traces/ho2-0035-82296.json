@@ -1,0 +1,28 @@
+{
+  "call_id": "ho2-0035-82296",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T15:13:00Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0220",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T15:13:00Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T15:13:00.600000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 503,
+      "reason": "No circuit available (trunk group full)"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

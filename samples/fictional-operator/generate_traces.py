@@ -6,7 +6,6 @@ and frozen (hashed) before evaluation. 100% fictional.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import random
 from datetime import UTC, datetime, timedelta

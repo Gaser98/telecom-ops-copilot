@@ -1,0 +1,16 @@
+{
+  "call_id": "ho2-0045-76147",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T13:43:35Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0281",
+  "sip_events": [],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": [
+    "2026-12-29T13:43:35Z INFO edge-sbc-b.example.org INVITE ho2-0045-76147 trunk=tg-peer-12",
+    "2026-12-29T13:43:35.600000Z ERR edge-sbc-b.example.org SIP/2.0 503 Service Unavailable call=ho2-0045-76147 Retry-After: 10"
+  ]
+}

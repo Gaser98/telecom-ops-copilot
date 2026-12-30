@@ -1,0 +1,63 @@
+{
+  "call_id": "nl2-038-6806",
+  "ivr_service": "northline-selfservice",
+  "timestamp": "2026-12-28T13:10:44Z",
+  "sbc_node": "sbc-nl-1.example.invalid",
+  "trunk_group": "tg-nl-a",
+  "sip_events": [
+    {
+      "ts": "2026-12-28T13:10:44Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-28T13:10:45Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-28T13:11:29Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Max Retries"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-28T13:10:49Z",
+      "event": "noinput timeout",
+      "flow_node_id": "recharge.vxml#rechargeStart"
+    },
+    {
+      "ts": "2026-12-28T13:10:53Z",
+      "event": "noinput timeout",
+      "flow_node_id": "recharge.vxml#rechargeStart"
+    },
+    {
+      "ts": "2026-12-28T13:10:57Z",
+      "event": "noinput timeout",
+      "flow_node_id": "recharge.vxml#rechargeStart"
+    },
+    {
+      "ts": "2026-12-28T13:11:04Z",
+      "event": "exit",
+      "reason": "max_noinput",
+      "flow_node_id": "recharge.vxml#rechargeStart"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 470,
+    "packets_received": 422,
+    "packet_loss_pct": 1.05,
+    "jitter_ms": 8.0,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

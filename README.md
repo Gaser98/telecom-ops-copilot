@@ -10,6 +10,55 @@ An FDE-style serverless AWS deployment for telecom IVR/SIP operations — inspir
 
 ---
 
+## Results (lead with held-out evaluation)
+
+The first evaluation used traces generated from the same templates the rules were written against, and scored 100%. That result is **in-distribution** and is kept below only as a baseline. The headline numbers are from a **held-out** set built by a separate generator and seed, with messier traces, plus a separate **realistic fictional operator** set (Northline Mobile). Ground truth for both was frozen (SHA-256 manifests) before the runs. Each set was then regenerated with a **second seed** (same scenarios, different call ids, timings, and wording) to check that the result is not an accident of one draw.
+
+| Set | Mode | Accuracy | Macro F1 | Cost / 1,000 calls |
+|---|---|---:|---:|---:|
+| Held-out (170 traces) | Rules only | 0.641 | 0.698 | $0.0002 |
+| Held-out (170 traces) | LLM only (raw trace, no rule hints) | 0.871 | 0.875 | $0.0884 |
+| Held-out (170 traces) | Hybrid (deployed default) | 0.647 | 0.694 | $0.0615 |
+| Held-out, second seed (170 traces) | Rules only | 0.641 | 0.698 | $0.0002 |
+| Held-out, second seed (170 traces) | LLM only | 0.859 | 0.864 | $0.0886 |
+| Held-out, second seed (170 traces) | Hybrid | 0.647 | 0.694 | $0.0616 |
+| Fictional operator (43 traces) | Rules only | 0.860 | 0.877 | $0.0002 |
+| Fictional operator (43 traces) | LLM only | 0.860 | 0.865 | $0.0817 |
+| Fictional operator (43 traces) | Hybrid | 0.860 | 0.877 | $0.0806 |
+| Fictional operator, second seed (43 traces) | Rules only | 0.860 | 0.877 | $0.0002 |
+| Fictional operator, second seed (43 traces) | LLM only | 0.907 | 0.915 | $0.0818 |
+| Fictional operator, second seed (43 traces) | Hybrid | 0.860 | 0.877 | $0.0805 |
+| In-distribution baseline (240 traces) | Hybrid | 1.000 | 1.000 | $0.1149 |
+
+**Repeated runs (same frozen traces, 3 repeats on the deployed stack).** Rules and hybrid were identical across repeats. LLM-only moved slightly: held-out accuracy mean 0.863, standard deviation 0.003 (range 0.859 to 0.865); fictional accuracy mean 0.876, standard deviation 0.013 (range 0.860 to 0.884). Raw runs are in `eval/repeat_runs.json`.
+
+On the held-out set the LLM-only path beat the hybrid path on both seeds, because the hybrid path skips the LLM whenever the rules see no anomaly, and the rules miss failures that appear only in raw log lines, string status codes, Reason headers, or unfamiliar event names. Hybrid is therefore not better than rules on this set. The rules were **not** changed after seeing these results. Details, per-class scores, and confusion matrices are in `eval/heldout_results.json`, `eval/heldout_seed2_results.json`, `eval/fictional_results.json`, and `eval/fictional_seed2_results.json`.
+
+Flow extraction on the held-out apps, after generic parser fixes: nodes F1 1.000, edges F1 0.979 (23/24, one `<choice expr>` computed by script is missed), issue detection precision 0.625 and recall 0.625. On the fictional operator apps: nodes F1 1.000, edges F1 0.985, issue detection precision 0.571 and recall 0.500. The first deployed runs, before those fixes, are kept in `eval/heldout_results.json` and `eval/fictional_results.json`.
+
+Burst latency for 240 files uploaded in about 1 second, measured repeatedly on this deployment:
+
+| Configuration | Run | p50 | p95 | p99 |
+|---|---|---:|---:|---:|
+| Before: direct S3 to Lambda | 1 | 43.7 s | 67.5 s | 71.4 s |
+| Before: direct S3 to Lambda | 2 | 35.3 s | 64.3 s | 68.0 s |
+| After: S3 to SQS to batched Lambda (batch 10, concurrent inside the batch) | 1 | 4.7 s | 9.7 s | 25.4 s |
+| After: S3 to SQS to batched Lambda | 2 | 5.0 s | 11.7 s | 13.1 s |
+| After: S3 to SQS to batched Lambda | 3 | 5.1 s | 8.7 s | 28.7 s |
+
+The account Lambda concurrency limit is 10, which is why the direct path queued. One direct-path retest recorded 0 of 240 files because it started about 20 seconds after the S3 notification was switched from SQS back to Lambda, before events were delivered. It was discarded and rerun after a 90 second wait; only the successful rerun is kept. Raw files: `eval/latency_before.json`, `eval/latency_before_retest.json`, `eval/latency_after.json`, `eval/latency_after_retest.json`, `eval/latency_after_retest2.json`.
+
+The parser was calibrated against real production IVR applications privately; none of that material is included.
+
+### Evaluation caveats
+
+- All published data is synthetic or fictional. No real operator traces or scripts are in this repository.
+- The held-out set has 170 traces and the fictional set has 43, so per-class rates move by several points per call. The second seed adds another draw of each, not new scenarios.
+- Held-out and fictional labels were written by the same author as the generators, so they reflect one person's judgment of the primary cause in compound or ambiguous calls.
+- Real traffic would add vendor dialects, truncated logs, multi-fault cascades, and runtime-generated VoiceXML. The private calibration showed platform dialects that these samples still do not fully cover, especially script-driven navigation and CCXML without explicit states.
+- Issue detection has low precision because unreachable-state and missing-handler checks do not model every navigation mechanism or inherited handler.
+- The hybrid design is weaker than LLM-only on the held-out set. Changing the routing so that a rules verdict of healthy is confirmed by the model is a next step. It has not been applied, so these numbers stay the pre-change measurement.
+
 ## Problem & Customer Framing
 
 Carrier and enterprise IVR operations teams face two recurring operational bottlenecks:
@@ -245,8 +294,8 @@ Calculated from actual measured token usage and AWS on-demand pricing in `us-eas
 
 ## Limitations & Next Steps
 
-1. **Synthetic benchmark ceiling:** 100% classification and flow-extraction accuracy reflects our cleanly-structured synthetic dataset. Real carrier traces introduce multi-fault cascades, truncated SBC logs, proprietary SIP Reason headers, and dynamic server-generated VXML (JSP/PHP) where static XML parsing cannot resolve runtime-computed URLs without runtime instrumentation.
-2. **Burst queueing latency:** Direct S3 -> Lambda event notifications experienced 35–65s queueing delays when 240 files were uploaded in 1.2s. Next step: place SQS between S3 and Lambda with batch size 5–10 and controlled concurrency + a Dead-Letter Queue (DLQ).
+1. **Synthetic benchmark ceiling:** The 100% in-distribution classification and flow-extraction accuracy reflects a cleanly structured synthetic dataset. The held-out numbers above are the ones to judge the system by. Real carrier traces introduce multi-fault cascades, truncated SBC logs, proprietary SIP Reason headers, and dynamic server-generated VXML (JSP/PHP) where static XML parsing cannot resolve runtime-computed URLs without runtime instrumentation.
+2. **Burst queueing latency:** Direct S3 -> Lambda event notifications experienced 35–65s queueing delays when 240 files were uploaded in about 1s. This is now buffered through SQS (batch size 10, DLQ, concurrent processing inside each batch), which brought p95 to about 9–12s across three runs. The p99 still reaches 25–29s, so a tail remains.
 3. **API authentication:** The HTTP API Gateway endpoint has no auth for quick portfolio demo testing; production deployments should enable IAM auth, Cognito JWT authorizer, or private API Gateway.
 4. **CI/CD validation status:** `.github/workflows/ci-cd.yml` was validated locally (`ruff check`, `pytest -v`, `terraform fmt -check`, `terraform validate`), and has **not** been executed on GitHub Actions yet.
 

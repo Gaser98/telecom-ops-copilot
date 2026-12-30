@@ -1,0 +1,1192 @@
+{
+  "ho2-0001-79554": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_clean",
+    "difficulty": "baseline",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0002-91335": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_clean",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0003-25109": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_clean",
+    "difficulty": "baseline",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0004-34397": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_clean",
+    "difficulty": "baseline",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0005-17087": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_clean",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0006-94631": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_clean",
+    "difficulty": "baseline",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0007-53163": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_recovered_503",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0008-34475": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_recovered_503",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0009-44623": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_recovered_503",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0010-91308": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_recovered_503",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0011-80940": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_two_noinput",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0012-18167": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_two_noinput",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0013-47174": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_two_noinput",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0014-40576": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_two_noinput",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0015-99879": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_bye_reason_timeout",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0016-20158": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_bye_reason_timeout",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0017-20775": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_bye_reason_timeout",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0018-33317": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_transfer_ok_after_486",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0019-16657": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_transfer_ok_after_486",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0020-74993": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_transfer_ok_after_486",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0021-89618": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_packet_loss_22",
+    "difficulty": "ambiguous",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0022-37053": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_packet_loss_22",
+    "difficulty": "ambiguous",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0023-89045": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_packet_loss_22",
+    "difficulty": "ambiguous",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0024-31059": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_fetch_404_handled",
+    "difficulty": "ambiguous",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0025-50507": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_fetch_404_handled",
+    "difficulty": "ambiguous",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0026-42500": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_fetch_404_handled",
+    "difficulty": "ambiguous",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0027-34622": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_alarm_text_in_prompt",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0028-47598": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_alarm_text_in_prompt",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0029-89348": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_alarm_text_in_prompt",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0030-64241": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "healthy_alarm_text_in_prompt",
+    "difficulty": "noisy_healthy",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0031-19179": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0032-66489": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0033-67806": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0034-16186": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0035-82296": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0036-92020": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0037-55787": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0038-53677": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0039-79721": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_string_code_reason_header",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0040-97848": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_string_code_reason_header",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0041-76581": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_string_code_reason_header",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0042-83655": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_string_code_reason_header",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0043-92425": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_string_code_reason_header",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0044-90963": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0045-76147": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0046-72352": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0047-21418": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0048-34721": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_with_earlier_486",
+    "difficulty": "compound",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0049-98555": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_with_earlier_486",
+    "difficulty": "compound",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0050-94576": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_with_earlier_486",
+    "difficulty": "compound",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0051-31858": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0052-86113": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0053-79212": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0054-51013": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0055-86441": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0056-96577": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0057-68079": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0058-91384": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_timer_text_only",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0059-45681": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_timer_text_only",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0060-54248": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_timer_text_only",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0061-89463": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_timer_text_only",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0062-19184": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_timer_text_only",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0063-94343": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_missing_leg",
+    "difficulty": "missing_fields",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0064-13049": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_missing_leg",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0065-52999": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_missing_leg",
+    "difficulty": "missing_fields",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0066-35534": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_missing_leg",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0067-65044": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_retransmissions_ooo",
+    "difficulty": "out_of_order",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0068-45302": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_retransmissions_ooo",
+    "difficulty": "out_of_order",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0069-35800": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_retransmissions_ooo",
+    "difficulty": "out_of_order",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0070-90994": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_retransmissions_ooo",
+    "difficulty": "out_of_order",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0071-76791": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0072-30782": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0073-89253": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0074-47978": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0075-52723": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0076-85060": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0077-24977": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0078-25229": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_vendor_phrase",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0079-94311": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_q850_cause17",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0080-65499": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_q850_cause17",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0081-52533": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_q850_cause17",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0082-73803": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_q850_cause17",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0083-82673": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_q850_cause17",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0084-51581": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b600_busy_everywhere",
+    "difficulty": "ambiguous",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0085-76106": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b600_busy_everywhere",
+    "difficulty": "ambiguous",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0086-83067": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b600_busy_everywhere",
+    "difficulty": "ambiguous",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0087-85615": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b600_busy_everywhere",
+    "difficulty": "ambiguous",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0088-56973": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_duplicate_events",
+    "difficulty": "retransmission",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#boot"
+  },
+  "ho2-0089-97957": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_duplicate_events",
+    "difficulty": "retransmission",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#idle"
+  },
+  "ho2-0090-99981": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_duplicate_events",
+    "difficulty": "retransmission",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#start"
+  },
+  "ho2-0091-42398": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_explicit_flag",
+    "difficulty": "baseline",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0092-60517": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_explicit_flag",
+    "difficulty": "baseline",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0093-51921": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_explicit_flag",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "support_root.vxml#rootMenu"
+  },
+  "ho2-0094-64150": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_explicit_flag",
+    "difficulty": "baseline",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0095-37497": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_explicit_flag",
+    "difficulty": "baseline",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0096-46414": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_explicit_flag",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "support_root.vxml#rootMenu"
+  },
+  "ho2-0097-41197": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_one_way_no_flag",
+    "difficulty": "missing_fields",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_top.vxml#topChoices"
+  },
+  "ho2-0098-36121": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_one_way_no_flag",
+    "difficulty": "missing_fields",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_top.vxml#topChoices"
+  },
+  "ho2-0099-69251": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_one_way_no_flag",
+    "difficulty": "missing_fields",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0100-23037": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_one_way_no_flag",
+    "difficulty": "missing_fields",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0101-68521": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_one_way_no_flag",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "support_root.vxml#rootMenu"
+  },
+  "ho2-0102-35252": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "support_root.vxml#rootMenu"
+  },
+  "ho2-0103-74368": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0104-78745": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0105-38893": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "support_root.vxml#rootMenu"
+  },
+  "ho2-0106-16823": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0107-15708": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_loss_38_jitter_high",
+    "difficulty": "ambiguous",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0108-72068": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_loss_38_jitter_high",
+    "difficulty": "ambiguous",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_top.vxml#topChoices"
+  },
+  "ho2-0109-32454": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_loss_38_jitter_high",
+    "difficulty": "ambiguous",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#acctMenu"
+  },
+  "ho2-0110-30930": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_loss_38_jitter_high",
+    "difficulty": "ambiguous",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_top.vxml#topChoices"
+  },
+  "ho2-0111-11065": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_500_variant_event",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#pointsLookup"
+  },
+  "ho2-0112-69372": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_500_variant_event",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#balanceForm"
+  },
+  "ho2-0113-83422": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_500_variant_event",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#balanceForm"
+  },
+  "ho2-0114-75415": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_500_variant_event",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#pointsLookup"
+  },
+  "ho2-0115-73380": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_500_variant_event",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#pointsLookup"
+  },
+  "ho2-0116-35815": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_500_variant_event",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "diag_chain.vxml#runDiag"
+  },
+  "ho2-0117-88041": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#balanceForm"
+  },
+  "ho2-0118-78220": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "diag_chain.vxml#runDiag"
+  },
+  "ho2-0119-31712": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "diag_chain.vxml#runDiag"
+  },
+  "ho2-0120-83375": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#pointsLookup"
+  },
+  "ho2-0121-12448": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#pointsLookup"
+  },
+  "ho2-0122-81073": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_timeout_no_status",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "diag_chain.vxml#runDiag"
+  },
+  "ho2-0123-59374": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_timeout_no_status",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "diag_chain.vxml#runDiag"
+  },
+  "ho2-0124-67586": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_timeout_no_status",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#pointsLookup"
+  },
+  "ho2-0125-29630": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_timeout_no_status",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "diag_chain.vxml#runDiag"
+  },
+  "ho2-0126-76384": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_then_dtmf_noise",
+    "difficulty": "compound",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "account_menu.vxml#balanceForm"
+  },
+  "ho2-0127-44046": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_then_dtmf_noise",
+    "difficulty": "compound",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#pointsLookup"
+  },
+  "ho2-0128-66476": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_then_dtmf_noise",
+    "difficulty": "compound",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "diag_chain.vxml#runDiag"
+  },
+  "ho2-0129-31486": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_404_fatal",
+    "difficulty": "ambiguous",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "diag_chain.vxml#runDiag"
+  },
+  "ho2-0130-72074": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_404_fatal",
+    "difficulty": "ambiguous",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "diag_chain.vxml#runDiag"
+  },
+  "ho2-0131-44956": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_three_noinput",
+    "difficulty": "baseline",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "pin_auth.vxml#pinEntry"
+  },
+  "ho2-0132-74631": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_three_noinput",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "support_root.vxml#caseEntry"
+  },
+  "ho2-0133-87469": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_three_noinput",
+    "difficulty": "baseline",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0134-66701": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_three_noinput",
+    "difficulty": "baseline",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0135-18317": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_three_noinput",
+    "difficulty": "baseline",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0136-67961": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_three_noinput",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "support_root.vxml#caseEntry"
+  },
+  "ho2-0137-80271": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_three_noinput",
+    "difficulty": "baseline",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "pin_auth.vxml#pinEntry"
+  },
+  "ho2-0138-83457": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_event_name_variants",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0139-70736": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_event_name_variants",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0140-88450": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_event_name_variants",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "pin_auth.vxml#pinEntry"
+  },
+  "ho2-0141-49531": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_event_name_variants",
+    "difficulty": "vendor_variation",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "support_root.vxml#caseEntry"
+  },
+  "ho2-0142-90750": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_event_name_variants",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "pin_auth.vxml#pinEntry"
+  },
+  "ho2-0143-92025": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0144-82412": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0145-67150": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0146-35198": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "pin_auth.vxml#pinEntry"
+  },
+  "ho2-0147-28413": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_two_noinput_then_max_exit",
+    "difficulty": "ambiguous",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0148-11521": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_two_noinput_then_max_exit",
+    "difficulty": "ambiguous",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0149-29192": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_two_noinput_then_max_exit",
+    "difficulty": "ambiguous",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "support_root.vxml#caseEntry"
+  },
+  "ho2-0150-78946": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_two_noinput_then_max_exit",
+    "difficulty": "ambiguous",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "rewards.vxml#memberId"
+  },
+  "ho2-0151-37389": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_connection_failed",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#to_tier2"
+  },
+  "ho2-0152-43082": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_connection_failed",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#to_tier2"
+  },
+  "ho2-0153-90196": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_connection_failed",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#to_tier2"
+  },
+  "ho2-0154-43132": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_connection_failed",
+    "difficulty": "baseline",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#bridge_desk"
+  },
+  "ho2-0155-69797": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_connection_failed",
+    "difficulty": "baseline",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#xfer_agent"
+  },
+  "ho2-0156-27951": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_connection_failed",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#to_tier2"
+  },
+  "ho2-0157-93037": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_connection_failed",
+    "difficulty": "baseline",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#to_tier2"
+  },
+  "ho2-0158-96496": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_event_name_variants",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#xfer_agent"
+  },
+  "ho2-0159-41776": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_event_name_variants",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#bridge_desk"
+  },
+  "ho2-0160-28927": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_event_name_variants",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#xfer_agent"
+  },
+  "ho2-0161-12483": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_event_name_variants",
+    "difficulty": "vendor_variation",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#xfer_agent"
+  },
+  "ho2-0162-97020": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_event_name_variants",
+    "difficulty": "vendor_variation",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#bridge_desk"
+  },
+  "ho2-0163-27528": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#to_tier2"
+  },
+  "ho2-0164-62462": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#xfer_agent"
+  },
+  "ho2-0165-17724": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "tech-support-ivr",
+    "expected_flow_node_id": "router.ccxml#to_tier2"
+  },
+  "ho2-0166-28996": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_raw_only",
+    "difficulty": "missing_fields",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#xfer_agent"
+  },
+  "ho2-0167-86832": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_486_on_outbound_leg",
+    "difficulty": "compound",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#xfer_agent"
+  },
+  "ho2-0168-70410": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_486_on_outbound_leg",
+    "difficulty": "compound",
+    "ivr_service": "loyalty-ivr",
+    "expected_flow_node_id": "loyalty_ctrl.ccxml#bridge_desk"
+  },
+  "ho2-0169-45886": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_486_on_outbound_leg",
+    "difficulty": "compound",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#xfer_agent"
+  },
+  "ho2-0170-61954": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_486_on_outbound_leg",
+    "difficulty": "compound",
+    "ivr_service": "account-mgmt-ivr",
+    "expected_flow_node_id": "controller.ccxml#xfer_agent"
+  }
+}

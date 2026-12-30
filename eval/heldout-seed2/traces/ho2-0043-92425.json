@@ -1,0 +1,32 @@
+{
+  "call_id": "ho2-0043-92425",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T09:15:09Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0254",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T09:15:09Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T09:15:09.600000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": "503",
+      "reason": "Service Unavailable",
+      "headers": {
+        "Reason": "Q.850;cause=42;text=\"Switching equipment congestion\"",
+        "Retry-After": "20"
+      }
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

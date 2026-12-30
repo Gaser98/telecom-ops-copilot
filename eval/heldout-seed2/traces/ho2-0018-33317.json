@@ -1,0 +1,86 @@
+{
+  "call_id": "ho2-0018-33317",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T08:26:46Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0287",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T08:26:46Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T08:26:46.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T08:26:47Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T08:27:06Z",
+      "leg": "outbound",
+      "method": "INVITE",
+      "status_code": 486,
+      "reason": "Busy Here"
+    },
+    {
+      "ts": "2026-12-29T08:27:10Z",
+      "leg": "outbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T08:27:26Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Normal Clearing"
+    }
+  ],
+  "ccxml_events": [
+    {
+      "ts": "2026-12-29T08:27:05Z",
+      "event": "createcall",
+      "leg": "outbound",
+      "flow_node_id": "loyalty_ctrl.ccxml#bridge_desk",
+      "reason": "sip:loyalty-desk@contact.example.org"
+    },
+    {
+      "ts": "2026-12-29T08:27:06Z",
+      "event": "connection.failed",
+      "leg": "outbound",
+      "sip_code": 486,
+      "reason": "agent 1 busy, trying next agent",
+      "flow_node_id": "loyalty_ctrl.ccxml#bridge_desk"
+    },
+    {
+      "ts": "2026-12-29T08:27:10Z",
+      "event": "connection.connected",
+      "leg": "outbound",
+      "flow_node_id": "loyalty_ctrl.ccxml#bridge_desk",
+      "reason": "agent 2 answered"
+    }
+  ],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 796,
+    "packets_received": 836,
+    "packet_loss_pct": 0.68,
+    "jitter_ms": 4.9,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

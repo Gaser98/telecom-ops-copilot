@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<ccxml version="1.0" xmlns="http://www.w3.org/2002/09/ccxml">
+  <var name="session_state" expr="'idle'"/>
+  <eventprocessor statevariable="session_state">
+    <transition state="idle" event="connection.alerting">
+      <accept/>
+      <assign name="session_state" expr="'serving'"/>
+    </transition>
+    <transition state="serving" event="connection.connected">
+      <dialogstart srcexpr="'account_menu.vxml'"/>
+    </transition>
+    <transition state="serving" event="dialog.exit">
+      <if cond="event$.values.action == 'agent'">
+        <assign name="session_state" expr="'xfer_agent'"/>
+        <send targettype="'ccxml'" target="session.id" data="'transfer.go'"/>
+      <else/>
+        <exit/>
+      </if>
+    </transition>
+    <transition state="xfer_agent" event="transfer.go">
+      <createcall dest="'sip:acct-agents@contact.example.org'"/>
+    </transition>
+    <transition state="xfer_agent" event="connection.connected">
+      <join id1="evt.connid" id2="session.connid"/>
+    </transition>
+    <transition state="xfer_agent" event="connection.disconnected">
+      <exit/>
+    </transition>
+    <transition state="*" event="error.*">
+      <exit/>
+    </transition>
+  </eventprocessor>
+</ccxml>

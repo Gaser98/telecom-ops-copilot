@@ -1,0 +1,74 @@
+{
+  "call_id": "ho2-0132-74631",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T20:53:38Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0249",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T20:53:38Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T20:53:38.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T20:53:39Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T20:54:18Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Max Retries"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T20:53:43Z",
+      "event": "noinput",
+      "flow_node_id": "support_root.vxml#caseEntry",
+      "detail": "attempt=1"
+    },
+    {
+      "ts": "2026-12-29T20:53:47Z",
+      "event": "noinput",
+      "flow_node_id": "support_root.vxml#caseEntry",
+      "detail": "attempt=2"
+    },
+    {
+      "ts": "2026-12-29T20:53:51Z",
+      "event": "noinput",
+      "flow_node_id": "support_root.vxml#caseEntry",
+      "detail": "attempt=3"
+    },
+    {
+      "ts": "2026-12-29T20:54:03Z",
+      "event": "exit",
+      "reason": "max_noinput",
+      "flow_node_id": "support_root.vxml#caseEntry"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 1164,
+    "packets_received": 464,
+    "packet_loss_pct": 0.81,
+    "jitter_ms": 2.6,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

@@ -1,0 +1,17 @@
+{
+  "label": "retest 2 after: S3 -> SQS -> batched Lambda (batch 10, threaded)",
+  "files": 240,
+  "processed": 240,
+  "upload_span_s": 0.99,
+  "e2e_ms": {
+    "p50": 5121.6,
+    "p95": 8674.0,
+    "p99": 28705.4,
+    "max": 28892.3
+  },
+  "lambda_processing_ms": {
+    "p50": 1258.3,
+    "p95": 1852.1
+  },
+  "measured_at_utc": "2026-12-30T22:07:40.240603+00:00"
+}

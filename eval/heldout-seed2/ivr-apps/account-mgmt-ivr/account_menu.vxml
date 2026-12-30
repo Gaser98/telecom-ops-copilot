@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<vxml version="2.1" xml:lang="en-US">
+  <property name="timeout" value="5s"/>
+  <catch event="noinput nomatch" count="1">
+    <reprompt/>
+  </catch>
+  <script><![CDATA[
+    var nextDoc = 'pin_auth.vxml';
+    function route(x) { return nextDoc + '#pinEntry'; }
+  ]]></script>
+  <menu id="acctMenu">
+    <prompt>Account management. Press 1 for balance, 2 to change your PIN, 3 for recent payments.</prompt>
+    <choice dtmf="1" next="#balanceForm"/>
+    <choice dtmf="2" expr="route(2)"/>
+    <choice dtmf="3" next="payments_history.vxml#listPayments"/>
+  </menu>
+  <form id="balanceForm">
+    <subdialog name="auth" src="pin_auth.vxml#pinEntry"/>
+    <block>
+      <data src="https://svc.account.example.org/api/balance"/>
+      <prompt>Your balance has been read out.</prompt>
+      <goto next="#acctMenu"/>
+    </block>
+    <catch event="error.badfetch">
+      <prompt>Balance service unavailable.</prompt>
+      <exit/>
+    </catch>
+  </form>
+</vxml>

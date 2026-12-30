@@ -210,8 +210,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True, choices=["heldout", "fictional"])
     ap.add_argument("--out", required=True)
+    ap.add_argument("--root", default=None, help="Override dataset root (e.g. eval/heldout-seed2)")
+    ap.add_argument("--docs-dir", default=None, help="Override where flow docs are written")
     args = ap.parse_args()
-    root = Path("eval/heldout") if args.set == "heldout" else Path("samples/fictional-operator")
+    root = Path(args.root) if args.root else (Path("eval/heldout") if args.set == "heldout" else Path("samples/fictional-operator"))
     traces_dir = root / "traces"
     apps_dir = root / "ivr-apps" if args.set == "heldout" else root
     gt_flows = apps_dir / "ground_truth_flows.json"
@@ -264,7 +266,7 @@ def main():
         "ablations": modes,
     }
     Path(args.out).write_text(json.dumps(result, indent=2))
-    outdir = Path("docs") / ("heldout-flows" if args.set == "heldout" else "fictional-flows")
+    outdir = Path(args.docs_dir) if args.docs_dir else Path("docs") / ("heldout-flows" if args.set == "heldout" else "fictional-flows")
     outdir.mkdir(parents=True, exist_ok=True)
     for app_id, fj in flows.items():
         (outdir / f"{app_id}-flow.json").write_text(json.dumps(fj, indent=2))

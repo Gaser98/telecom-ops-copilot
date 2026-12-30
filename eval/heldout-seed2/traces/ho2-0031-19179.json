@@ -1,0 +1,28 @@
+{
+  "call_id": "ho2-0031-19179",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T08:53:39Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0270",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T08:53:39Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T08:53:39.600000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 503,
+      "reason": "Network out of order"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

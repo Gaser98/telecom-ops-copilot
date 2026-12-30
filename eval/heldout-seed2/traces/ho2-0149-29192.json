@@ -1,0 +1,70 @@
+{
+  "call_id": "ho2-0149-29192",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T20:30:39Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0230",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T20:30:39Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T20:30:39.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T20:30:40Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T20:31:19Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Max Retries"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T20:30:44Z",
+      "event": "noinput",
+      "flow_node_id": "support_root.vxml#caseEntry",
+      "detail": "attempt=1"
+    },
+    {
+      "ts": "2026-12-29T20:30:48Z",
+      "event": "noinput",
+      "flow_node_id": "support_root.vxml#caseEntry",
+      "detail": "attempt=2"
+    },
+    {
+      "ts": "2026-12-29T20:31:04Z",
+      "event": "exit",
+      "reason": "max_noinput",
+      "flow_node_id": "support_root.vxml#caseEntry"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 749,
+    "packets_received": 970,
+    "packet_loss_pct": 0.21,
+    "jitter_ms": 6.4,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T20:30:51Z WARN vxml ho2-0149-29192 third input attempt missing from event log (log rotation)"
+  ]
+}

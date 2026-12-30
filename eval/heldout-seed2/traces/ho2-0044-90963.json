@@ -1,0 +1,16 @@
+{
+  "call_id": "ho2-0044-90963",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T13:15:49Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0241",
+  "sip_events": [],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": [
+    "2026-12-29T13:15:49Z INFO edge-sbc-a.example.org INVITE ho2-0044-90963 trunk=tg-access-3",
+    "2026-12-29T13:15:49.600000Z ERR edge-sbc-a.example.org SIP/2.0 503 No circuit available (trunk group full) call=ho2-0044-90963 Retry-After: 10"
+  ]
+}

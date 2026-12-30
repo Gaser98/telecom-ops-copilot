@@ -1,0 +1,52 @@
+{
+  "call_id": "ho2-0105-38893",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T13:43:38Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0220",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T13:43:38Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T13:43:38.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T13:43:39Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T13:44:18Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Media Timeout"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T13:43:41Z",
+      "event": "prompt_playing",
+      "flow_node_id": "support_root.vxml#rootMenu",
+      "detail": "welcome"
+    }
+  ],
+  "rtp_stats": {},
+  "raw_log_lines": [
+    "2026-12-29T13:43:40Z INFO media ho2-0105-38893 RTP started tx=0 rx=0",
+    "2026-12-29T13:43:52Z ERR media ho2-0105-38893 RTP inactivity timeout: no packets received for 10000 ms (one-way audio), tearing down"
+  ]
+}

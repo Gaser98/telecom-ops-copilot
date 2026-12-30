@@ -1,0 +1,56 @@
+{
+  "call_id": "ho2-0093-51921",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T20:56:51Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0281",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T20:56:51Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T20:56:51.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T20:56:52Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T20:57:31Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Media Timeout"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T20:56:54Z",
+      "event": "prompt_playing",
+      "flow_node_id": "support_root.vxml#rootMenu",
+      "detail": "welcome"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 989,
+    "packets_received": 0,
+    "packet_loss_pct": 100.0,
+    "jitter_ms": 5.7,
+    "inactivity_timeout_ms": 12000,
+    "media_timeout_teardown": true
+  },
+  "raw_log_lines": []
+}

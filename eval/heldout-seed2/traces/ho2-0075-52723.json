@@ -1,0 +1,35 @@
+{
+  "call_id": "ho2-0075-52723",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T08:54:46Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0253",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T08:54:46Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T08:54:47Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 180,
+      "reason": "Ringing"
+    },
+    {
+      "ts": "2026-12-29T08:54:49Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 486,
+      "reason": "User busy"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

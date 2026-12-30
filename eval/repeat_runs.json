@@ -1,0 +1,159 @@
+{
+  "repeats": 3,
+  "sets": {
+    "heldout": {
+      "hybrid": {
+        "runs": [
+          {
+            "accuracy": 0.6471,
+            "macro_f1": 0.6937,
+            "records": 170
+          },
+          {
+            "accuracy": 0.6471,
+            "macro_f1": 0.6942,
+            "records": 170
+          },
+          {
+            "accuracy": 0.6471,
+            "macro_f1": 0.6942,
+            "records": 170
+          }
+        ],
+        "accuracy_mean": 0.6471,
+        "accuracy_stdev": 0.0,
+        "accuracy_min": 0.6471,
+        "accuracy_max": 0.6471,
+        "macro_f1_mean": 0.694,
+        "macro_f1_stdev": 0.0003
+      },
+      "rules": {
+        "runs": [
+          {
+            "accuracy": 0.6412,
+            "macro_f1": 0.6976,
+            "records": 170
+          },
+          {
+            "accuracy": 0.6412,
+            "macro_f1": 0.6976,
+            "records": 170
+          },
+          {
+            "accuracy": 0.6412,
+            "macro_f1": 0.6976,
+            "records": 170
+          }
+        ],
+        "accuracy_mean": 0.6412,
+        "accuracy_stdev": 0.0,
+        "accuracy_min": 0.6412,
+        "accuracy_max": 0.6412,
+        "macro_f1_mean": 0.6976,
+        "macro_f1_stdev": 0.0
+      },
+      "llm": {
+        "runs": [
+          {
+            "accuracy": 0.8647,
+            "macro_f1": 0.8684,
+            "records": 170
+          },
+          {
+            "accuracy": 0.8588,
+            "macro_f1": 0.8616,
+            "records": 170
+          },
+          {
+            "accuracy": 0.8647,
+            "macro_f1": 0.8673,
+            "records": 170
+          }
+        ],
+        "accuracy_mean": 0.8627,
+        "accuracy_stdev": 0.0034,
+        "accuracy_min": 0.8588,
+        "accuracy_max": 0.8647,
+        "macro_f1_mean": 0.8658,
+        "macro_f1_stdev": 0.0037
+      }
+    },
+    "fictional": {
+      "hybrid": {
+        "runs": [
+          {
+            "accuracy": 0.8605,
+            "macro_f1": 0.8771,
+            "records": 43
+          },
+          {
+            "accuracy": 0.8605,
+            "macro_f1": 0.8771,
+            "records": 43
+          },
+          {
+            "accuracy": 0.8605,
+            "macro_f1": 0.8771,
+            "records": 43
+          }
+        ],
+        "accuracy_mean": 0.8605,
+        "accuracy_stdev": 0.0,
+        "accuracy_min": 0.8605,
+        "accuracy_max": 0.8605,
+        "macro_f1_mean": 0.8771,
+        "macro_f1_stdev": 0.0
+      },
+      "rules": {
+        "runs": [
+          {
+            "accuracy": 0.8605,
+            "macro_f1": 0.8771,
+            "records": 43
+          },
+          {
+            "accuracy": 0.8605,
+            "macro_f1": 0.8771,
+            "records": 43
+          },
+          {
+            "accuracy": 0.8605,
+            "macro_f1": 0.8771,
+            "records": 43
+          }
+        ],
+        "accuracy_mean": 0.8605,
+        "accuracy_stdev": 0.0,
+        "accuracy_min": 0.8605,
+        "accuracy_max": 0.8605,
+        "macro_f1_mean": 0.8771,
+        "macro_f1_stdev": 0.0
+      },
+      "llm": {
+        "runs": [
+          {
+            "accuracy": 0.8605,
+            "macro_f1": 0.8649,
+            "records": 43
+          },
+          {
+            "accuracy": 0.8837,
+            "macro_f1": 0.8902,
+            "records": 43
+          },
+          {
+            "accuracy": 0.8837,
+            "macro_f1": 0.8902,
+            "records": 43
+          }
+        ],
+        "accuracy_mean": 0.876,
+        "accuracy_stdev": 0.0134,
+        "accuracy_min": 0.8605,
+        "accuracy_max": 0.8837,
+        "macro_f1_mean": 0.8818,
+        "macro_f1_stdev": 0.0146
+      }
+    }
+  }
+}

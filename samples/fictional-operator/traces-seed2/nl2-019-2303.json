@@ -1,0 +1,27 @@
+{
+  "call_id": "nl2-019-2303",
+  "ivr_service": "northline-sim-services",
+  "timestamp": "2026-12-28T08:24:15Z",
+  "sbc_node": "sbc-nl-1.example.invalid",
+  "trunk_group": "tg-nl-b",
+  "sip_events": [
+    {
+      "ts": "2026-12-28T08:24:15Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-28T08:24:18Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 486,
+      "reason": "Busy Here"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

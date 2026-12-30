@@ -1,0 +1,65 @@
+{
+  "call_id": "ho2-0026-42500",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T15:29:07Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0266",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T15:29:07Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T15:29:07.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T15:29:08Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T15:29:47Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Normal Clearing"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T15:29:10Z",
+      "event": "input_matched",
+      "flow_node_id": "account_menu.vxml#acctMenu",
+      "detail": "dtmf=1"
+    },
+    {
+      "ts": "2026-12-29T15:29:15Z",
+      "event": "fetch_complete",
+      "http_status": 404,
+      "url": "https://svc.account.example.org/api/balance/promo-banner",
+      "latency_ms": 120,
+      "flow_node_id": "account_menu.vxml#acctMenu",
+      "detail": "optional promo audio missing, default prompt played"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 669,
+    "packets_received": 841,
+    "packet_loss_pct": 0.64,
+    "jitter_ms": 8.8,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

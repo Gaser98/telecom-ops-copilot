@@ -1,0 +1,52 @@
+{
+  "call_id": "ho2-0121-12448",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T06:19:26Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0291",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T06:19:26Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T06:19:26.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T06:19:27Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T06:20:06Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Dialog Error"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 441,
+    "packets_received": 304,
+    "packet_loss_pct": 1.08,
+    "jitter_ms": 10.3,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T06:19:35Z ERROR voicebrowser ho2-0121-12448 error.badfetch uri=https://svc.loyalty.example.org/api/points HTTP 500",
+    "2026-12-29T06:19:38Z WARN voicebrowser ho2-0121-12448 dialog aborted (badfetch)"
+  ]
+}

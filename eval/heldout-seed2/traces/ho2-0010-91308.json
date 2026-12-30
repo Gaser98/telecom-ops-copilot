@@ -1,0 +1,67 @@
+{
+  "call_id": "ho2-0010-91308",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T09:03:11Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0231",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T09:03:11Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T09:03:11.300000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 503,
+      "reason": "Service Unavailable",
+      "route_attempt": 1
+    },
+    {
+      "ts": "2026-12-29T09:03:11.900000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying (alternate route)"
+    },
+    {
+      "ts": "2026-12-29T09:03:12Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T09:03:51Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Normal Clearing"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T09:03:14Z",
+      "event": "input_matched",
+      "flow_node_id": "account_menu.vxml#acctMenu",
+      "detail": "dtmf=1"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 765,
+    "packets_received": 1220,
+    "packet_loss_pct": 0.86,
+    "jitter_ms": 13.2,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T09:03:11.300000Z WARN edge-sbc-b.example.org route 1 returned 503, rerouting ho2-0010-91308 to backup route",
+    "2026-12-29T09:03:12Z INFO edge-sbc-b.example.org 200 OK on backup route"
+  ]
+}

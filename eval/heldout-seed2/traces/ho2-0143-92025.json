@@ -1,0 +1,54 @@
+{
+  "call_id": "ho2-0143-92025",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T09:31:13Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0216",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T09:31:13Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T09:31:13.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T09:31:14Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T09:31:53Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Max Retries"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 398,
+    "packets_received": 723,
+    "packet_loss_pct": 0.74,
+    "jitter_ms": 4.0,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T09:31:18Z WARN vxml ho2-0143-92025 noinput attempt=1 node=rewards.vxml#memberId",
+    "2026-12-29T09:31:22Z WARN vxml ho2-0143-92025 noinput attempt=2 node=rewards.vxml#memberId",
+    "2026-12-29T09:31:26Z WARN vxml ho2-0143-92025 noinput attempt=3 node=rewards.vxml#memberId",
+    "2026-12-29T09:31:38Z INFO vxml ho2-0143-92025 exit reason=max_noinput"
+  ]
+}

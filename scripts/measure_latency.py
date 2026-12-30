@@ -9,7 +9,6 @@ import json
 import subprocess
 import time
 from datetime import UTC, datetime
-from decimal import Decimal
 from pathlib import Path
 from typing import Any
 

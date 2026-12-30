@@ -1,0 +1,57 @@
+{
+  "call_id": "nl2-008-7349",
+  "ivr_service": "northline-sim-services",
+  "timestamp": "2026-12-28T07:26:07Z",
+  "sbc_node": "sbc-nl-1.example.invalid",
+  "trunk_group": "tg-nl-b",
+  "sip_events": [
+    {
+      "ts": "2026-12-28T07:26:07Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-28T07:26:08Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-28T07:26:52Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Normal Clearing"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-28T07:26:12Z",
+      "event": "noinput",
+      "flow_node_id": "identity.vxml#otpCheck"
+    },
+    {
+      "ts": "2026-12-28T07:26:16Z",
+      "event": "noinput",
+      "flow_node_id": "identity.vxml#otpCheck"
+    },
+    {
+      "ts": "2026-12-28T07:26:19Z",
+      "event": "input_matched",
+      "flow_node_id": "identity.vxml#otpCheck"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 654,
+    "packets_received": 758,
+    "packet_loss_pct": 0.2,
+    "jitter_ms": 8.0,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

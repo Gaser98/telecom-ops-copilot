@@ -1,0 +1,34 @@
+{
+  "call_id": "nl2-017-4267",
+  "ivr_service": "northline-sim-services",
+  "timestamp": "2026-12-28T15:38:59Z",
+  "sbc_node": "sbc-nl-2.example.invalid",
+  "trunk_group": "tg-nl-a",
+  "sip_events": [
+    {
+      "ts": "2026-12-28T15:39:31Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 408,
+      "reason": "Request Timeout"
+    },
+    {
+      "ts": "2026-12-28T15:39:03Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying (retransmission)"
+    },
+    {
+      "ts": "2026-12-28T15:38:59Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

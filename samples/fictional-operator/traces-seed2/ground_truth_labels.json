@@ -1,0 +1,260 @@
+{
+  "nl2-001-5892": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "ok",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-002-3276": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "ok",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_session.ccxml#start"
+  },
+  "nl2-003-1723": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "ok",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-004-8558": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "ok",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-005-3291": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "ok_retry_503_then_200",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "session.ccxml#ringing"
+  },
+  "nl2-006-4622": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "ok_retry_503_then_200",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "session.ccxml#ringing"
+  },
+  "nl2-007-4756": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "ok_two_noinput",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-008-7349": {
+    "ground_truth_category": "HEALTHY",
+    "scenario": "ok_two_noinput",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-009-6558": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_session.ccxml#start"
+  },
+  "nl2-010-5333": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-011-7367": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_session.ccxml#start"
+  },
+  "nl2-012-6111": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_reason_header_only",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-013-2751": {
+    "ground_truth_category": "SIP_TRUNK_CONGESTION_503",
+    "scenario": "c503_reason_header_only",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "session.ccxml#ringing"
+  },
+  "nl2-014-4124": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-015-8874": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "session.ccxml#ringing"
+  },
+  "nl2-016-5118": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_session.ccxml#start"
+  },
+  "nl2-017-4267": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_ooo",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-018-6996": {
+    "ground_truth_category": "SIP_REQUEST_TIMEOUT_408",
+    "scenario": "t408_ooo",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_session.ccxml#start"
+  },
+  "nl2-019-2303": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-020-2593": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_session.ccxml#start"
+  },
+  "nl2-021-9926": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "session.ccxml#ringing"
+  },
+  "nl2-022-5386": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_dup",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#new_call"
+  },
+  "nl2-023-9236": {
+    "ground_truth_category": "SIP_USER_BUSY_486",
+    "scenario": "b486_dup",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_session.ccxml#start"
+  },
+  "nl2-024-6949": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "selfservice_root.vxml#mainMenu"
+  },
+  "nl2-025-9581": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_root.vxml#careMenu"
+  },
+  "nl2-026-7599": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "selfservice_root.vxml#mainMenu"
+  },
+  "nl2-027-5935": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_raw",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "selfservice_root.vxml#mainMenu"
+  },
+  "nl2-028-1005": {
+    "ground_truth_category": "MEDIA_RTP_TIMEOUT",
+    "scenario": "rtp_raw",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "selfservice_root.vxml#mainMenu"
+  },
+  "nl2-029-6413": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "puk.vxml#pukLookup"
+  },
+  "nl2-030-3634": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "balance.vxml#balanceCheck"
+  },
+  "nl2-031-4641": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "complaint.vxml#complaintStatus"
+  },
+  "nl2-032-8330": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_variant",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "balance.vxml#balanceCheck"
+  },
+  "nl2-033-5543": {
+    "ground_truth_category": "VXML_BACKEND_FETCH_ERROR",
+    "scenario": "fetch_variant",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "complaint.vxml#complaintStatus"
+  },
+  "nl2-034-9798": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "recharge.vxml#rechargeStart"
+  },
+  "nl2-035-1078": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "identity.vxml#otpCheck"
+  },
+  "nl2-036-2929": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "callback.vxml#callbackRequest"
+  },
+  "nl2-037-8549": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_variant",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "identity.vxml#otpCheck"
+  },
+  "nl2-038-6806": {
+    "ground_truth_category": "DTMF_NOINPUT_LOOP",
+    "scenario": "dtmf_variant",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "recharge.vxml#rechargeStart"
+  },
+  "nl2-039-3919": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_session.ccxml#complaint_queue"
+  },
+  "nl2-040-2239": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_session.ccxml#complaint_queue"
+  },
+  "nl2-041-4300": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer",
+    "ivr_service": "northline-selfservice",
+    "expected_flow_node_id": "session.ccxml#queue_agent"
+  },
+  "nl2-042-9099": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_outbound_486",
+    "ivr_service": "northline-care",
+    "expected_flow_node_id": "care_session.ccxml#complaint_queue"
+  },
+  "nl2-043-1014": {
+    "ground_truth_category": "CCXML_TRANSFER_FAILURE",
+    "scenario": "xfer_outbound_486",
+    "ivr_service": "northline-sim-services",
+    "expected_flow_node_id": "session.ccxml#swap_desk"
+  }
+}

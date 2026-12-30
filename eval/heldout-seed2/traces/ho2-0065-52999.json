@@ -1,0 +1,27 @@
+{
+  "call_id": "ho2-0065-52999",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T14:41:51Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0278",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T14:41:51Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T14:42:23Z",
+      "method": "INVITE",
+      "status_code": 408,
+      "reason": "Request Timeout - no response from upstream"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

@@ -1,0 +1,32 @@
+{
+  "call_id": "ho2-0041-76581",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T08:58:52Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0299",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T08:58:52Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T08:58:52.600000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": "503",
+      "reason": "Service Unavailable",
+      "headers": {
+        "Reason": "Q.850;cause=42;text=\"Switching equipment congestion\"",
+        "Retry-After": "20"
+      }
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

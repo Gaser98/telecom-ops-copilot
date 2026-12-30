@@ -1,0 +1,17 @@
+{
+  "label": "retest before: direct S3 -> Lambda",
+  "files": 240,
+  "processed": 240,
+  "upload_span_s": 0.94,
+  "e2e_ms": {
+    "p50": 35305.9,
+    "p95": 64293.8,
+    "p99": 67960.5,
+    "max": 69349.5
+  },
+  "lambda_processing_ms": {
+    "p50": 1301.5,
+    "p95": 1820.1
+  },
+  "measured_at_utc": "2026-12-30T22:04:13.574053+00:00"
+}

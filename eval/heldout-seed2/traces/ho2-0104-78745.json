@@ -1,0 +1,52 @@
+{
+  "call_id": "ho2-0104-78745",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T11:01:31Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0249",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T11:01:31Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T11:01:31.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T11:01:32Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T11:02:11Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Media Timeout"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T11:01:34Z",
+      "event": "prompt_playing",
+      "flow_node_id": "account_menu.vxml#acctMenu",
+      "detail": "welcome"
+    }
+  ],
+  "rtp_stats": {},
+  "raw_log_lines": [
+    "2026-12-29T11:01:33Z INFO media ho2-0104-78745 RTP started tx=0 rx=0",
+    "2026-12-29T11:01:45Z ERR media ho2-0104-78745 RTP inactivity timeout: no packets received for 10000 ms (one-way audio), tearing down"
+  ]
+}

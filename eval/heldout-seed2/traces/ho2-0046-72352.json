@@ -1,0 +1,16 @@
+{
+  "call_id": "ho2-0046-72352",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T13:05:43Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0250",
+  "sip_events": [],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": [
+    "2026-12-29T13:05:43Z INFO edge-sbc-b.example.org INVITE ho2-0046-72352 trunk=tg-peer-12",
+    "2026-12-29T13:05:43.600000Z ERR edge-sbc-b.example.org SIP/2.0 503 Network out of order call=ho2-0046-72352 Retry-After: 10"
+  ]
+}

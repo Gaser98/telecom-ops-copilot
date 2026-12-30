@@ -1,0 +1,61 @@
+{
+  "call_id": "nl2-031-4641",
+  "ivr_service": "northline-care",
+  "timestamp": "2026-12-28T10:20:40Z",
+  "sbc_node": "sbc-nl-2.example.invalid",
+  "trunk_group": "tg-nl-b",
+  "sip_events": [
+    {
+      "ts": "2026-12-28T10:20:40Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-28T10:20:41Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-28T10:21:25Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Dialog Error"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-28T10:20:43Z",
+      "event": "input_matched",
+      "flow_node_id": "care_root.vxml#careMenu"
+    },
+    {
+      "ts": "2026-12-28T10:20:48Z",
+      "event": "error.badfetch",
+      "http_status": 503,
+      "url": "https://api.northline.example.invalid/v2/complaints/status",
+      "latency_ms": 900,
+      "flow_node_id": "complaint.vxml#complaintStatus"
+    },
+    {
+      "ts": "2026-12-28T10:20:50Z",
+      "event": "exit",
+      "reason": "error.badfetch",
+      "flow_node_id": "complaint.vxml#complaintStatus"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 821,
+    "packets_received": 846,
+    "packet_loss_pct": 0.65,
+    "jitter_ms": 8.0,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<vxml version="2.1" xmlns="http://www.w3.org/2001/vxml">
+  <link dtmf="9" next="#topChoices"/>
+  <menu id="topChoices">
+    <prompt>Loyalty rewards. <enumerate/> To repeat this menu press 9.</prompt>
+    <choice dtmf="1" next="rewards.vxml#memberId">Check points</choice>
+    <choice dtmf="2" next="#redeemOffer">Redeem</choice>
+    <noinput><reprompt/></noinput>
+    <nomatch><reprompt/></nomatch>
+  </menu>
+  <form id="redeemOffer">
+    <block>
+      <prompt>Redeeming your offer.</prompt>
+      <submit next="rewards.vxml#redeemDone"/>
+    </block>
+  </form>
+  <form id="legacyTierInfo">
+    <block><prompt>Tier information.</prompt><goto next="#topChoices"/></block>
+  </form>
+</vxml>

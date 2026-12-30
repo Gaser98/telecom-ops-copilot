@@ -1,0 +1,72 @@
+{
+  "call_id": "ho2-0155-69797",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T19:52:33Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0276",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T19:52:33Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T19:52:33.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T19:52:34Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T19:52:55Z",
+      "leg": "outbound",
+      "method": "INVITE",
+      "status_code": 603,
+      "reason": "Transfer Target Failed"
+    },
+    {
+      "ts": "2026-12-29T19:53:13Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Transfer Failed"
+    }
+  ],
+  "ccxml_events": [
+    {
+      "ts": "2026-12-29T19:52:53Z",
+      "event": "createcall",
+      "leg": "outbound",
+      "flow_node_id": "controller.ccxml#xfer_agent",
+      "reason": "sip:acct-agents@contact.example.org"
+    },
+    {
+      "ts": "2026-12-29T19:52:55Z",
+      "event": "connection.failed",
+      "leg": "outbound",
+      "sip_code": 603,
+      "reason": "transfer to sip:acct-agents@contact.example.org failed",
+      "flow_node_id": "controller.ccxml#xfer_agent"
+    }
+  ],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 1172,
+    "packets_received": 448,
+    "packet_loss_pct": 0.8,
+    "jitter_ms": 11.6,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

@@ -1,0 +1,58 @@
+{
+  "call_id": "ho2-0016-20158",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T20:45:07Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0267",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T20:45:07Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T20:45:07.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T20:45:08Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T20:45:47Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Session Timeout - max call duration reached"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T20:45:10Z",
+      "event": "input_matched",
+      "flow_node_id": "account_menu.vxml#acctMenu",
+      "detail": "dtmf=1"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 732,
+    "packets_received": 1454,
+    "packet_loss_pct": 0.62,
+    "jitter_ms": 7.9,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T20:45:47Z INFO edge-sbc-b.example.org ho2-0016-20158 BYE reason=session-timer expiry after normal completion"
+  ]
+}

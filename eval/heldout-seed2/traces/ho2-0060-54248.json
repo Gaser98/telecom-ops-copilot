@@ -1,0 +1,27 @@
+{
+  "call_id": "ho2-0060-54248",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T11:44:51Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0284",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T11:44:51Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T11:45:23Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "reason": "Timer B expired, no final response from peer"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {},
+  "raw_log_lines": []
+}

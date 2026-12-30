@@ -1,0 +1,70 @@
+{
+  "call_id": "ho2-0115-73380",
+  "ivr_service": "loyalty-ivr",
+  "timestamp": "2026-12-29T15:28:29Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0243",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T15:28:29Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T15:28:29.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T15:28:30Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T15:29:09Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Dialog Error"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T15:28:32Z",
+      "event": "input_matched",
+      "flow_node_id": "loyalty_top.vxml#topChoices",
+      "detail": "dtmf=1"
+    },
+    {
+      "ts": "2026-12-29T15:28:38Z",
+      "event": "fetch.error",
+      "http_status": 500,
+      "url": "https://svc.loyalty.example.org/api/points",
+      "latency_ms": 2439,
+      "flow_node_id": "rewards.vxml#pointsLookup"
+    },
+    {
+      "ts": "2026-12-29T15:28:41Z",
+      "event": "exit",
+      "reason": "error.badfetch",
+      "flow_node_id": "rewards.vxml#pointsLookup"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 774,
+    "packets_received": 1031,
+    "packet_loss_pct": 0.71,
+    "jitter_ms": 3.6,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}

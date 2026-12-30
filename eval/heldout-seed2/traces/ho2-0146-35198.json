@@ -1,0 +1,54 @@
+{
+  "call_id": "ho2-0146-35198",
+  "ivr_service": "account-mgmt-ivr",
+  "timestamp": "2026-12-29T12:49:28Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-peer-12",
+  "caller_masked": "+1-555-0258",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T12:49:28Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T12:49:28.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T12:49:29Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T12:50:08Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Max Retries"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 494,
+    "packets_received": 1140,
+    "packet_loss_pct": 0.71,
+    "jitter_ms": 13.7,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T12:49:33Z WARN vxml ho2-0146-35198 noinput attempt=1 node=pin_auth.vxml#pinEntry",
+    "2026-12-29T12:49:37Z WARN vxml ho2-0146-35198 noinput attempt=2 node=pin_auth.vxml#pinEntry",
+    "2026-12-29T12:49:41Z WARN vxml ho2-0146-35198 noinput attempt=3 node=pin_auth.vxml#pinEntry",
+    "2026-12-29T12:49:53Z INFO vxml ho2-0146-35198 exit reason=max_noinput"
+  ]
+}

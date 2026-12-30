@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<vxml version="2.1">
+  <form id="runDiag">
+    <subdialog name="line" src="line_test.vxml#lineTest"/>
+    <block>
+      <data src="https://svc.support.example.org/api/diagnostics"/>
+      <goto next="#diagResult"/>
+    </block>
+  </form>
+  <form id="diagResult">
+    <block><prompt>Diagnostics complete.</prompt><disconnect/></block>
+  </form>
+</vxml>

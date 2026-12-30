@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<ccxml version="1.0">
+  <var name="currentstate" expr="'start'"/>
+  <eventprocessor statevariable="currentstate">
+    <transition state="start" event="connection.alerting"><accept/><assign name="currentstate" expr="'dialog'"/></transition>
+    <transition state="dialog" event="connection.connected"><dialogstart src="support_root.vxml"/></transition>
+    <transition state="dialog" event="dialog.exit"><assign name="currentstate" expr="'to_tier2'"/></transition>
+    <transition state="to_tier2" event="connection.progressing"><createcall dest="'sip:tier2@contact.example.org'"/></transition>
+    <transition state="to_tier2" event="connection.failed"><exit/></transition>
+    <transition state="to_tier2" event="connection.disconnected"><exit/></transition>
+  </eventprocessor>
+</ccxml>

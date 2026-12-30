@@ -1,0 +1,52 @@
+{
+  "call_id": "ho2-0118-78220",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T12:49:24Z",
+  "sbc_node": "edge-sbc-b.example.org",
+  "trunk_group": "tg-wholesale-7",
+  "caller_masked": "+1-555-0265",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T12:49:24Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T12:49:24.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T12:49:25Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T12:50:04Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Dialog Error"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [],
+  "rtp_stats": {
+    "packets_sent": 672,
+    "packets_received": 907,
+    "packet_loss_pct": 1.3,
+    "jitter_ms": 11.9,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-29T12:49:33Z ERROR voicebrowser ho2-0118-78220 error.badfetch uri=https://svc.support.example.org/api/diagnostics HTTP 502",
+    "2026-12-29T12:49:36Z WARN voicebrowser ho2-0118-78220 dialog aborted (badfetch)"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "call_id": "ho2-0116-35815",
+  "ivr_service": "tech-support-ivr",
+  "timestamp": "2026-12-29T09:23:39Z",
+  "sbc_node": "edge-sbc-a.example.org",
+  "trunk_group": "tg-access-3",
+  "caller_masked": "+1-555-0231",
+  "sip_events": [
+    {
+      "ts": "2026-12-29T09:23:39Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-29T09:23:39.400000Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 183,
+      "reason": "Session Progress"
+    },
+    {
+      "ts": "2026-12-29T09:23:40Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-29T09:24:19Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Dialog Error"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-29T09:23:42Z",
+      "event": "input_matched",
+      "flow_node_id": "support_root.vxml#rootMenu",
+      "detail": "dtmf=1"
+    },
+    {
+      "ts": "2026-12-29T09:23:48Z",
+      "event": "document.fetch_failed",
+      "http_status": 500,
+      "url": "https://svc.support.example.org/api/diagnostics",
+      "latency_ms": 2773,
+      "flow_node_id": "diag_chain.vxml#runDiag"
+    },
+    {
+      "ts": "2026-12-29T09:23:51Z",
+      "event": "exit",
+      "reason": "error.badfetch",
+      "flow_node_id": "diag_chain.vxml#runDiag"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 1194,
+    "packets_received": 1151,
+    "packet_loss_pct": 1.19,
+    "jitter_ms": 14.9,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": []
+}
