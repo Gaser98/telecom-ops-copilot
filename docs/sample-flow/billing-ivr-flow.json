@@ -1,0 +1,293 @@
+{
+  "app_id": "billing-ivr",
+  "app_summary": "The billing-ivr application allows users to interact with a voice interface for billing-related tasks. It provides options to check account balance, pay invoices, and speak with an agent.",
+  "documents": [
+    "entry.ccxml",
+    "main_menu.vxml",
+    "payment.vxml"
+  ],
+  "entry_nodes": [
+    "entry.ccxml#init"
+  ],
+  "node_count": 9,
+  "edge_count": 8,
+  "issue_count": 2,
+  "nodes": [
+    {
+      "node_id": "entry.ccxml#init",
+      "doc_name": "entry.ccxml",
+      "local_id": "init",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: init",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.alerting"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": true,
+      "is_terminal": false,
+      "description": "Initial state of the IVR system, handling connection alerting events."
+    },
+    {
+      "node_id": "entry.ccxml#ivr_active",
+      "doc_name": "entry.ccxml",
+      "local_id": "ivr_active",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: ivr_active",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "connection.connected",
+        "dialog.exit"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "description": "Active state of the IVR system, handling connection events and dialog exits."
+    },
+    {
+      "node_id": "entry.ccxml#transfer_agent",
+      "doc_name": "entry.ccxml",
+      "local_id": "transfer_agent",
+      "node_type": "ccxml_state",
+      "label": "CCXML State: transfer_agent",
+      "prompts": [],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [
+        "transfer.start",
+        "connection.failed",
+        "connection.disconnected"
+      ],
+      "external_fetches": [],
+      "transfers": [
+        "sip:billing-queue@acd.example.net"
+      ],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "State for transferring the call to a billing agent, handling transfer and connection events."
+    },
+    {
+      "node_id": "main_menu.vxml#main_menu",
+      "doc_name": "main_menu.vxml",
+      "local_id": "main_menu",
+      "node_type": "vxml_menu",
+      "label": "Menu: main_menu",
+      "prompts": [
+        "Welcome to Billing Support. Press 1 to check your balance, 2 to pay an invoice, or 0 for an agent.",
+        "Invalid selection."
+      ],
+      "dtmf_choices": [
+        {
+          "dtmf": "1",
+          "label": "Check Balance",
+          "next": "#balance_lookup"
+        },
+        {
+          "dtmf": "2",
+          "label": "Pay Invoice",
+          "next": "payment.vxml#pay_invoice"
+        },
+        {
+          "dtmf": "0",
+          "label": "Speak to Agent",
+          "next": "#agent_handoff"
+        }
+      ],
+      "grammars": [],
+      "events_handled": [
+        "noinput",
+        "nomatch"
+      ],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "description": "Main menu prompt, guiding users to check balance, pay an invoice, or speak to an agent."
+    },
+    {
+      "node_id": "main_menu.vxml#balance_lookup",
+      "doc_name": "main_menu.vxml",
+      "local_id": "balance_lookup",
+      "node_type": "vxml_form",
+      "label": "Form: balance_lookup",
+      "prompts": [
+        "Fetching your current account balance."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [
+        "https://api.billing.example.com/v1/balance"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "description": "State for fetching the user's account balance, making an external API call."
+    },
+    {
+      "node_id": "main_menu.vxml#agent_handoff",
+      "doc_name": "main_menu.vxml",
+      "local_id": "agent_handoff",
+      "node_type": "vxml_form",
+      "label": "Form: agent_handoff",
+      "prompts": [
+        "Transferring you to a billing specialist."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "State for transferring the call to a billing specialist."
+    },
+    {
+      "node_id": "payment.vxml#pay_invoice",
+      "doc_name": "payment.vxml",
+      "local_id": "pay_invoice",
+      "node_type": "vxml_form",
+      "label": "Form: pay_invoice",
+      "prompts": [
+        "Enter the last 4 digits of your saved payment card."
+      ],
+      "dtmf_choices": [],
+      "grammars": [
+        "application/srgs+xml"
+      ],
+      "events_handled": [
+        "noinput",
+        "nomatch"
+      ],
+      "external_fetches": [
+        "https://api.billing.example.com/v1/pay"
+      ],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": false,
+      "description": "State for processing invoice payment, prompting the user to enter the last 4 digits of their payment card."
+    },
+    {
+      "node_id": "payment.vxml#payment_confirm",
+      "doc_name": "payment.vxml",
+      "local_id": "payment_confirm",
+      "node_type": "vxml_form",
+      "label": "Form: payment_confirm",
+      "prompts": [
+        "Your billing request is complete. Goodbye."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "State confirming the completion of the billing request."
+    },
+    {
+      "node_id": "payment.vxml#legacy_check_promo",
+      "doc_name": "payment.vxml",
+      "local_id": "legacy_check_promo",
+      "node_type": "vxml_form",
+      "label": "Form: legacy_check_promo",
+      "prompts": [
+        "Legacy promotional discount check."
+      ],
+      "dtmf_choices": [],
+      "grammars": [],
+      "events_handled": [],
+      "external_fetches": [],
+      "transfers": [],
+      "is_entry": false,
+      "is_terminal": true,
+      "description": "State for checking legacy promotional discounts."
+    }
+  ],
+  "edges": [
+    {
+      "source": "entry.ccxml#init",
+      "target": "entry.ccxml#ivr_active",
+      "edge_type": "state_transition",
+      "label": "on connection.alerting",
+      "resolved": true
+    },
+    {
+      "source": "entry.ccxml#ivr_active",
+      "target": "main_menu.vxml#main_menu",
+      "edge_type": "dialogstart",
+      "label": "on connection.connected: dialogstart",
+      "resolved": true
+    },
+    {
+      "source": "entry.ccxml#ivr_active",
+      "target": "entry.ccxml#transfer_agent",
+      "edge_type": "state_transition",
+      "label": "on dialog.exit",
+      "resolved": true
+    },
+    {
+      "source": "main_menu.vxml#main_menu",
+      "target": "main_menu.vxml#balance_lookup",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 1: Check Balance",
+      "resolved": true
+    },
+    {
+      "source": "main_menu.vxml#main_menu",
+      "target": "payment.vxml#pay_invoice",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 2: Pay Invoice",
+      "resolved": true
+    },
+    {
+      "source": "main_menu.vxml#main_menu",
+      "target": "main_menu.vxml#agent_handoff",
+      "edge_type": "dtmf_choice",
+      "label": "DTMF 0: Speak to Agent",
+      "resolved": true
+    },
+    {
+      "source": "main_menu.vxml#balance_lookup",
+      "target": "payment.vxml#payment_confirm",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    },
+    {
+      "source": "payment.vxml#pay_invoice",
+      "target": "payment.vxml#payment_confirm",
+      "edge_type": "goto",
+      "label": "goto",
+      "resolved": true
+    }
+  ],
+  "issues": [
+    {
+      "issue_type": "UNREACHABLE_STATE",
+      "severity": "WARN",
+      "node_id": "payment.vxml#legacy_check_promo",
+      "doc_name": "payment.vxml",
+      "message": "Node 'payment.vxml#legacy_check_promo' (vxml_form) is unreachable from app entry points ['entry.ccxml#init']."
+    },
+    {
+      "issue_type": "MISSING_ERROR_HANDLER",
+      "severity": "CRITICAL",
+      "node_id": "payment.vxml#pay_invoice",
+      "doc_name": "payment.vxml",
+      "message": "Node 'payment.vxml#pay_invoice' performs external fetch/transfer without an error or failure handler."
+    }
+  ],
+  "generated_at": "2026-12-30T21:18:22.294329+00:00",
+  "processing_ms": 1599.7,
+  "model_id": "us.amazon.nova-lite-v1:0",
+  "input_tokens": 1026,
+  "output_tokens": 304,
+  "bedrock_latency_ms": 1544.1
+}

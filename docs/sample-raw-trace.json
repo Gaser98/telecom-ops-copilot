@@ -1,0 +1,68 @@
+{
+  "call_id": "call-0151-9589",
+  "ivr_service": "billing-ivr",
+  "timestamp": "2026-12-30T11:39:20Z",
+  "sbc_node": "sbc-east-01.example.net",
+  "trunk_group": "trunk-carrier-b",
+  "caller_masked": "+1-555-0158",
+  "invite_setup_ms": 195,
+  "sip_events": [
+    {
+      "ts": "2026-12-30T11:39:20Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 100,
+      "reason": "Trying"
+    },
+    {
+      "ts": "2026-12-30T11:39:21Z",
+      "leg": "inbound",
+      "method": "INVITE",
+      "status_code": 200,
+      "reason": "OK"
+    },
+    {
+      "ts": "2026-12-30T11:39:32Z",
+      "leg": "inbound",
+      "method": "BYE",
+      "status_code": 200,
+      "reason": "Dialog Error"
+    }
+  ],
+  "ccxml_events": [],
+  "vxml_events": [
+    {
+      "ts": "2026-12-30T11:39:21Z",
+      "event": "input_matched",
+      "flow_node_id": "main_menu.vxml#main_menu",
+      "detail": "dtmf=2"
+    },
+    {
+      "ts": "2026-12-30T11:39:24Z",
+      "event": "error.badfetch",
+      "http_status": 500,
+      "url": "https://api.billing.example.com/v1/pay",
+      "latency_ms": 1131,
+      "flow_node_id": "payment.vxml#pay_invoice",
+      "detail": "Upstream HTTP 500"
+    },
+    {
+      "ts": "2026-12-30T11:39:32Z",
+      "event": "exit",
+      "reason": "error.badfetch",
+      "flow_node_id": "payment.vxml#pay_invoice"
+    }
+  ],
+  "rtp_stats": {
+    "packets_sent": 1097,
+    "packets_received": 643,
+    "packet_loss_pct": 0.04,
+    "jitter_ms": 13.4,
+    "inactivity_timeout_ms": 0,
+    "media_timeout_teardown": false
+  },
+  "raw_log_lines": [
+    "2026-12-30T11:39:24Z ERROR vxml-browser call-0151-9589 error.badfetch GET/POST https://api.billing.example.com/v1/pay status=500 latency=1131ms",
+    "2026-12-30T11:39:32Z WARN vxml-browser call-0151-9589 terminating dialog after backend fetch failure"
+  ]
+}

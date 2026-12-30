@@ -1,0 +1,18 @@
+flowchart TD
+    entry_ccxml_init(["ENTRY: init (entry.ccxml)"])
+    entry_ccxml_ivr_active["ivr_active (entry.ccxml)"]
+    entry_ccxml_transfer_agent(["transfer_agent (entry.ccxml) [EXIT]"])
+    main_menu_vxml_main_menu{"main_menu (main_menu.vxml)"}
+    main_menu_vxml_balance_lookup["balance_lookup (main_menu.vxml)"]
+    main_menu_vxml_agent_handoff(["agent_handoff (main_menu.vxml) [EXIT]"])
+    payment_vxml_pay_invoice["pay_invoice (payment.vxml)"]
+    payment_vxml_payment_confirm(["payment_confirm (payment.vxml) [EXIT]"])
+    payment_vxml_legacy_check_promo(["legacy_check_promo (payment.vxml) [EXIT]"])
+    entry_ccxml_init -->|"on connection.alerting"| entry_ccxml_ivr_active
+    entry_ccxml_ivr_active -->|"on connection.connected: dialogstart"| main_menu_vxml_main_menu
+    entry_ccxml_ivr_active -->|"on dialog.exit"| entry_ccxml_transfer_agent
+    main_menu_vxml_main_menu -->|"DTMF 1: Check Balance"| main_menu_vxml_balance_lookup
+    main_menu_vxml_main_menu -->|"DTMF 2: Pay Invoice"| payment_vxml_pay_invoice
+    main_menu_vxml_main_menu -->|"DTMF 0: Speak to Agent"| main_menu_vxml_agent_handoff
+    main_menu_vxml_balance_lookup -->|"goto"| payment_vxml_payment_confirm
+    payment_vxml_pay_invoice -->|"goto"| payment_vxml_payment_confirm

@@ -1,0 +1,184 @@
+[
+  {
+    "question": "Why did calls to billing-ivr fail between 10:00 and 11:00?",
+    "filters": {
+      "ivr_service": "billing-ivr",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "only_failures": true
+    },
+    "stats": {
+      "total_calls_in_window": 45,
+      "failed_or_degraded_calls": 44,
+      "failure_rate_pct": 97.78,
+      "counts_by_root_cause": {
+        "VXML_BACKEND_FETCH_ERROR": 18,
+        "SIP_TRUNK_CONGESTION_503": 17,
+        "CCXML_TRANSFER_FAILURE": 4,
+        "MEDIA_RTP_TIMEOUT": 3,
+        "DTMF_NOINPUT_LOOP": 2,
+        "HEALTHY": 1
+      },
+      "failures_by_ivr_service": {
+        "billing-ivr": 44
+      },
+      "failures_by_trunk_group": {
+        "trunk-carrier-a": 27,
+        "trunk-carrier-b": 12,
+        "trunk-sip-core-01": 5
+      },
+      "failures_by_sbc_node": {
+        "sbc-west-01.example.net": 21,
+        "sbc-east-01.example.net": 13,
+        "sbc-east-02.example.net": 10
+      },
+      "failures_by_flow_node": {
+        "payment.vxml#pay_invoice": 18,
+        "entry.ccxml#init": 17,
+        "main_menu.vxml#main_menu": 5,
+        "entry.ccxml#transfer_agent": 4
+      }
+    },
+    "answer": "### Direct Answer\n\nBetween 10:00 and 11:00, 44 out of 45 calls to the billing-ivr service failed. The dominant root causes were:\n\n- **SIP_TRUNK_CONGESTION_503**: 17 incidents\n- **VXML_BACKEND_FETCH_ERROR**: 18 incidents\n\n### Key Affected Components\n\n- **Trunk Groups**:\n  - **trunk-carrier-a**: 27 incidents\n  - **trunk-carrier-b**: 12 incidents\n  - **trunk-sip-core-01**: 5 incidents\n\n- **SBC Nodes**:\n  - **sbc-west-01.example.net**: 21 incidents\n  - **sbc-east-01.example.net**: 13 incidents\n  - **sbc-east-02.example.net**: 10 incidents\n\n- **VXML Endpoints**:\n  - **payment.vxml#pay_invoice**: 18 incidents\n  - **entry.ccxml#init**: 17 incidents\n\n### Sample Call IDs\n\n- **CCXML_TRANSFER_FAILURE**:\n  - Call ID: `call-0235-1042`\n  - Timestamp: `2026-12-30T10:02:22Z`\n  \n- **VXML_BACKEND_FETCH_ERROR**:\n  - Call ID: `call-0173-3869`\n  - Timestamp: `2026-12-30T10:04:09Z`\n  - Call ID: `call-0162-8319`\n  - Timestamp: `2026-12-30T10:11:12Z`\n  \n- **SIP_TRUNK_CONGESTION_503**:\n  - Call ID: `call-0043-7883`\n  - Timestamp: `2026-12-30T10:04:15Z`\n  - Call ID: `call-0048-2874`\n  - Timestamp: `2026-12-30T10:08:",
+    "sample_call_ids": [
+      "call-0235-1042",
+      "call-0173-3869",
+      "call-0043-7883",
+      "call-0048-2874",
+      "call-0058-9042",
+      "call-0162-8319",
+      "call-0054-4954",
+      "call-0032-6378"
+    ],
+    "model_id": "us.amazon.nova-lite-v1:0",
+    "input_tokens": 2194,
+    "output_tokens": 512,
+    "bedrock_latency_ms": 2927.2,
+    "http_latency_ms": 4026.3
+  },
+  {
+    "question": "What are the top failure modes and IVR flow node hotspots across all services?",
+    "filters": {
+      "ivr_service": null,
+      "start_time": null,
+      "end_time": null,
+      "only_failures": true
+    },
+    "stats": {
+      "total_calls_in_window": 240,
+      "failed_or_degraded_calls": 210,
+      "failure_rate_pct": 87.5,
+      "counts_by_root_cause": {
+        "DTMF_NOINPUT_LOOP": 30,
+        "SIP_REQUEST_TIMEOUT_408": 30,
+        "VXML_BACKEND_FETCH_ERROR": 30,
+        "SIP_TRUNK_CONGESTION_503": 30,
+        "MEDIA_RTP_TIMEOUT": 30,
+        "CCXML_TRANSFER_FAILURE": 30,
+        "HEALTHY": 30,
+        "SIP_USER_BUSY_486": 30
+      },
+      "failures_by_ivr_service": {
+        "billing-ivr": 64,
+        "prepaid-recharge-ivr": 53,
+        "roaming-ivr": 50,
+        "enterprise-support-ivr": 43
+      },
+      "failures_by_trunk_group": {
+        "trunk-carrier-a": 88,
+        "trunk-carrier-b": 67,
+        "trunk-sip-core-01": 55
+      },
+      "failures_by_sbc_node": {
+        "sbc-west-01.example.net": 76,
+        "sbc-east-02.example.net": 71,
+        "sbc-east-01.example.net": 63
+      },
+      "failures_by_flow_node": {
+        "entry.ccxml#init": 90,
+        "payment.vxml#pay_invoice": 20,
+        "roaming_main.vxml#roaming_menu": 19,
+        "recharge_menu.vxml#recharge_menu": 17,
+        "support_menu.vxml#support_menu": 14,
+        "main_menu.vxml#main_menu": 10,
+        "entry.ccxml#menu_dialog": 9,
+        "entry.ccxml#transfer_roaming": 8
+      }
+    },
+    "answer": "### Direct Answer\n\n**Top Failure Modes:**\n- **DTMF_NOINPUT_LOOP:** 30 incidents\n- **SIP_REQUEST_TIMEOUT_408:** 30 incidents\n- **VXML_BACKEND_FETCH_ERROR:** 30 incidents\n- **SIP_TRUNK_CONGESTION_503:** 30 incidents\n- **MEDIA_RTP_TIMEOUT:** 30 incidents\n- **CCXML_TRANSFER_FAILURE:** 30 incidents\n- **SIP_USER_BUSY_486:** 30 incidents\n\n**IVR Flow Node Hotspots:**\n- **entry.ccxml#init:** 90 incidents\n- **payment.vxml#pay_invoice:** 20 incidents\n- **roaming_main.vxml#roaming_menu:** 19 incidents\n- **recharge_menu.vxml#recharge_menu:** 17 incidents\n- **support_menu.vxml#support_menu:** 14 incidents\n- **main_menu.vxml#main_menu:** 10 incidents\n- **entry.ccxml#menu_dialog:** 9 incidents\n- **entry.ccxml#transfer_roaming:** 8 incidents\n\n### Key Affected Components\n\n**Trunk Groups:**\n- **trunk-carrier-a:** 88 incidents\n- **trunk-carrier-b:** 67 incidents\n- **trunk-sip-core-01:** 55 incidents\n\n**SBC Nodes:**\n- **sbc-west-01.example.net:** 76 incidents\n- **sbc-east-02.example.net:** 71 incidents\n- **sbc-east-01.example.net:** 63 incidents\n\n**VXML Endpoints:**\n- **support_menu.vxml#support_menu:** 14 incidents\n- **ticket.vxml#ticket_lookup:** 19 incidents\n- **main_menu.vxml#main_menu:** 10 incidents\n\n**Sample Call IDs:**\n- **DTMF_NOINPUT_LOOP:** `call-0182-7739`\n- **SIP_REQUEST_TIMEOUT_408:** `call-0075-6439`, `call-0085-9",
+    "sample_call_ids": [
+      "call-0182-7739",
+      "call-0075-6439",
+      "call-0166-1911",
+      "call-0059-9056",
+      "call-0160-5470",
+      "call-0149-3290",
+      "call-0085-9837",
+      "call-0236-7819"
+    ],
+    "model_id": "us.amazon.nova-lite-v1:0",
+    "input_tokens": 2373,
+    "output_tokens": 512,
+    "bedrock_latency_ms": 2140.8,
+    "http_latency_ms": 2614.1
+  },
+  {
+    "question": "Summarize transfer and DTMF failures on enterprise-support-ivr.",
+    "filters": {
+      "ivr_service": "enterprise-support-ivr",
+      "start_time": null,
+      "end_time": null,
+      "only_failures": true
+    },
+    "stats": {
+      "total_calls_in_window": 47,
+      "failed_or_degraded_calls": 43,
+      "failure_rate_pct": 91.49,
+      "counts_by_root_cause": {
+        "DTMF_NOINPUT_LOOP": 11,
+        "SIP_REQUEST_TIMEOUT_408": 9,
+        "CCXML_TRANSFER_FAILURE": 7,
+        "SIP_USER_BUSY_486": 5,
+        "VXML_BACKEND_FETCH_ERROR": 4,
+        "SIP_TRUNK_CONGESTION_503": 4,
+        "HEALTHY": 4,
+        "MEDIA_RTP_TIMEOUT": 3
+      },
+      "failures_by_ivr_service": {
+        "enterprise-support-ivr": 43
+      },
+      "failures_by_trunk_group": {
+        "trunk-sip-core-01": 16,
+        "trunk-carrier-a": 15,
+        "trunk-carrier-b": 12
+      },
+      "failures_by_sbc_node": {
+        "sbc-east-02.example.net": 18,
+        "sbc-east-01.example.net": 13,
+        "sbc-west-01.example.net": 12
+      },
+      "failures_by_flow_node": {
+        "entry.ccxml#init": 18,
+        "support_menu.vxml#support_menu": 14,
+        "entry.ccxml#escalate_noc": 7,
+        "ticket.vxml#ticket_lookup": 4
+      }
+    },
+    "answer": "### Direct Answer with Exact Incident Counts and Dominant Root Causes\n\n**Transfer and DTMF Failures Summary:**\n\n- **Total Calls in Window:** 47\n- **Failed or Degraded Calls:** 43 (Failure Rate: 91.49%)\n- **DTMF Failures:** 11\n  - **Dominant Root Cause:** `DTMF_NOINPUT_LOOP`\n- **Transfer Failures:** 7\n  - **Dominant Root Cause:** `CCXML_TRANSFER_FAILURE`\n\n### Key Affected Components and Sample Call IDs\n\n**Trunk Groups:**\n- **trunk-sip-core-01:** 16 failures\n- **trunk-carrier-a:** 15 failures\n- **trunk-carrier-b:** 12 failures\n\n**SBC Nodes:**\n- **sbc-east-02.example.net:** 18 failures\n- **sbc-east-01.example.net:** 13 failures\n- **sbc-west-01.example.net:** 12 failures\n\n**VXML Endpoints:**\n- **support_menu.vxml#support_menu:** 14 failures\n- **ticket.vxml#ticket_lookup:** 4 failures\n\n**Sample Call IDs:**\n1. **DTMF Failure:**\n   - **Call ID:** `call-0182-7739`\n   - **Timestamp:** `2026-12-30T09:04:17Z`\n   - **Root Cause:** `DTMF_NOINPUT_LOOP`\n   - **Summary:** The call was disconnected due to 3 consecutive nomatch events on the VoiceXML menu, indicating a DTMF input issue.\n\n2. **Transfer Failure:**\n   - **Call ID:** `call-0236-7819`\n   - **Timestamp:** `2026-12-30T10:01:18Z`\n   - **Root Cause:** `CCXML_TRANSFER_FAILURE`\n   - **Summary:** The call experienced a critical failure during the CCXML outbound transfer attempt, resulting in a 480 Transfer Target Failed response.\n\n### Immediate Recommended Ops Actions\n\n1. **DTMF Failures:**\n   - **Action:** Review the VoiceXML prompt and grammar set for the `support_menu",
+    "sample_call_ids": [
+      "call-0182-7739",
+      "call-0075-6439",
+      "call-0166-1911",
+      "call-0059-9056",
+      "call-0160-5470",
+      "call-0149-3290",
+      "call-0085-9837",
+      "call-0236-7819"
+    ],
+    "model_id": "us.amazon.nova-lite-v1:0",
+    "input_tokens": 2262,
+    "output_tokens": 512,
+    "bedrock_latency_ms": 2291.1,
+    "http_latency_ms": 2430.9
+  }
+]

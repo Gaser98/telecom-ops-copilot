@@ -1,0 +1,32 @@
+{
+  "evidence": [
+    "VXML fetch failure: event=error.badfetch http=500 url=https://api.billing.example.com/v1/pay latency=1131ms",
+    "2026-12-30T11:39:24Z ERROR vxml-browser call-0151-9589 error.badfetch GET/POST https://api.billing.example.com/v1/pay status=500 latency=1131ms"
+  ],
+  "sbc_node": "sbc-east-01.example.net",
+  "sip_final_status": 200,
+  "llm_invoked": true,
+  "invite_setup_ms": 195,
+  "recommended_action": "Investigate the backend application server at https://api.billing.example.com/v1/pay for issues causing the HTTP 500 error and ensure it is operational and responsive to requests.",
+  "trunk_group": "trunk-carrier-b",
+  "bedrock_latency_ms": 1699.1,
+  "flow_node_label": "Form: pay_invoice",
+  "output_tokens": 257,
+  "llm_fallback_used": false,
+  "root_cause_category": "VXML_BACKEND_FETCH_ERROR",
+  "confidence": 0.95,
+  "ivr_service": "billing-ivr",
+  "severity": "CRITICAL",
+  "summary": "The call failed due to a backend fetch error when the VoiceXML interpreter could not retrieve dynamic content from the backend application server, resulting in an HTTP 500 error.",
+  "processed_at": "2026-12-30T21:18:47.204111+00:00",
+  "timestamp": "2026-12-30T11:39:20Z",
+  "processing_ms": 1699.3,
+  "llm_agreed_with_rules": true,
+  "model_id": "us.amazon.nova-lite-v1:0",
+  "flow_node_id": "payment.vxml#pay_invoice",
+  "call_id": "call-0151-9589",
+  "source_s3_key": "traces/call-0151-9589.json",
+  "input_tokens": 1095,
+  "deterministic_candidate": "VXML_BACKEND_FETCH_ERROR",
+  "call_timestamp_id": "2026-12-30T11:39:20Z#call-0151-9589"
+}

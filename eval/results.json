@@ -1,0 +1,341 @@
+{
+  "evaluated_at_utc": "2026-12-30T21:19:48.495274+00:00",
+  "aws_region": "us-east-1",
+  "bedrock_model_id": "us.amazon.nova-lite-v1:0",
+  "dataset_note": "100% synthetic labeled call traces and multi-document CCXML/VoiceXML IVR apps",
+  "ivr_flow_evaluation": {
+    "apps_evaluated": 4,
+    "node_extraction": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "edge_extraction": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "issue_detection_overall": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "issue_detection_by_type": {
+      "BROKEN_DOCUMENT_LINK": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DEAD_END_BRANCH": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_ERROR_HANDLER": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_NOINPUT_HANDLER": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_NOMATCH_HANDLER": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "UNREACHABLE_STATE": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "latency_ms": {
+      "p50": 3942.4,
+      "p95": 4138.8
+    },
+    "tokens": {
+      "input": 3245,
+      "output": 1033
+    },
+    "per_app": {
+      "billing-ivr": {
+        "documents": 3,
+        "nodes": 9,
+        "edges": 8,
+        "issues_detected": 2,
+        "nodes_with_llm_descriptions": 9,
+        "e2e_latency_ms": 3777.9,
+        "input_tokens": 1026,
+        "output_tokens": 304
+      },
+      "enterprise-support-ivr": {
+        "documents": 3,
+        "nodes": 7,
+        "edges": 6,
+        "issues_detected": 3,
+        "nodes_with_llm_descriptions": 7,
+        "e2e_latency_ms": 3954.4,
+        "input_tokens": 847,
+        "output_tokens": 274
+      },
+      "prepaid-recharge-ivr": {
+        "documents": 3,
+        "nodes": 5,
+        "edges": 5,
+        "issues_detected": 3,
+        "nodes_with_llm_descriptions": 5,
+        "e2e_latency_ms": 4171.4,
+        "input_tokens": 644,
+        "output_tokens": 214
+      },
+      "roaming-ivr": {
+        "documents": 3,
+        "nodes": 6,
+        "edges": 5,
+        "issues_detected": 2,
+        "nodes_with_llm_descriptions": 6,
+        "e2e_latency_ms": 3930.4,
+        "input_tokens": 728,
+        "output_tokens": 241
+      }
+    }
+  },
+  "call_trace_evaluation": {
+    "total_calls_uploaded": 240,
+    "total_calls_processed": 240,
+    "overall_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class_metrics": {
+      "CCXML_TRANSFER_FAILURE": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "DTMF_NOINPUT_LOOP": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "HEALTHY": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "MEDIA_RTP_TIMEOUT": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "SIP_REQUEST_TIMEOUT_408": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "SIP_TRUNK_CONGESTION_503": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "SIP_USER_BUSY_486": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "VXML_BACKEND_FETCH_ERROR": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      }
+    },
+    "confusion_matrix": {
+      "CCXML_TRANSFER_FAILURE": {
+        "CCXML_TRANSFER_FAILURE": 30,
+        "DTMF_NOINPUT_LOOP": 0,
+        "HEALTHY": 0,
+        "MEDIA_RTP_TIMEOUT": 0,
+        "SIP_REQUEST_TIMEOUT_408": 0,
+        "SIP_TRUNK_CONGESTION_503": 0,
+        "SIP_USER_BUSY_486": 0,
+        "VXML_BACKEND_FETCH_ERROR": 0
+      },
+      "DTMF_NOINPUT_LOOP": {
+        "DTMF_NOINPUT_LOOP": 30,
+        "CCXML_TRANSFER_FAILURE": 0,
+        "HEALTHY": 0,
+        "MEDIA_RTP_TIMEOUT": 0,
+        "SIP_REQUEST_TIMEOUT_408": 0,
+        "SIP_TRUNK_CONGESTION_503": 0,
+        "SIP_USER_BUSY_486": 0,
+        "VXML_BACKEND_FETCH_ERROR": 0
+      },
+      "HEALTHY": {
+        "HEALTHY": 30,
+        "CCXML_TRANSFER_FAILURE": 0,
+        "DTMF_NOINPUT_LOOP": 0,
+        "MEDIA_RTP_TIMEOUT": 0,
+        "SIP_REQUEST_TIMEOUT_408": 0,
+        "SIP_TRUNK_CONGESTION_503": 0,
+        "SIP_USER_BUSY_486": 0,
+        "VXML_BACKEND_FETCH_ERROR": 0
+      },
+      "MEDIA_RTP_TIMEOUT": {
+        "MEDIA_RTP_TIMEOUT": 30,
+        "CCXML_TRANSFER_FAILURE": 0,
+        "DTMF_NOINPUT_LOOP": 0,
+        "HEALTHY": 0,
+        "SIP_REQUEST_TIMEOUT_408": 0,
+        "SIP_TRUNK_CONGESTION_503": 0,
+        "SIP_USER_BUSY_486": 0,
+        "VXML_BACKEND_FETCH_ERROR": 0
+      },
+      "SIP_REQUEST_TIMEOUT_408": {
+        "SIP_REQUEST_TIMEOUT_408": 30,
+        "CCXML_TRANSFER_FAILURE": 0,
+        "DTMF_NOINPUT_LOOP": 0,
+        "HEALTHY": 0,
+        "MEDIA_RTP_TIMEOUT": 0,
+        "SIP_TRUNK_CONGESTION_503": 0,
+        "SIP_USER_BUSY_486": 0,
+        "VXML_BACKEND_FETCH_ERROR": 0
+      },
+      "SIP_TRUNK_CONGESTION_503": {
+        "SIP_TRUNK_CONGESTION_503": 30,
+        "CCXML_TRANSFER_FAILURE": 0,
+        "DTMF_NOINPUT_LOOP": 0,
+        "HEALTHY": 0,
+        "MEDIA_RTP_TIMEOUT": 0,
+        "SIP_REQUEST_TIMEOUT_408": 0,
+        "SIP_USER_BUSY_486": 0,
+        "VXML_BACKEND_FETCH_ERROR": 0
+      },
+      "SIP_USER_BUSY_486": {
+        "SIP_USER_BUSY_486": 30,
+        "CCXML_TRANSFER_FAILURE": 0,
+        "DTMF_NOINPUT_LOOP": 0,
+        "HEALTHY": 0,
+        "MEDIA_RTP_TIMEOUT": 0,
+        "SIP_REQUEST_TIMEOUT_408": 0,
+        "SIP_TRUNK_CONGESTION_503": 0,
+        "VXML_BACKEND_FETCH_ERROR": 0
+      },
+      "VXML_BACKEND_FETCH_ERROR": {
+        "VXML_BACKEND_FETCH_ERROR": 30,
+        "CCXML_TRANSFER_FAILURE": 0,
+        "DTMF_NOINPUT_LOOP": 0,
+        "HEALTHY": 0,
+        "MEDIA_RTP_TIMEOUT": 0,
+        "SIP_REQUEST_TIMEOUT_408": 0,
+        "SIP_TRUNK_CONGESTION_503": 0,
+        "SIP_USER_BUSY_486": 0
+      }
+    },
+    "hybrid_pipeline_stats": {
+      "llm_invoked_calls": 210,
+      "deterministic_fast_path_calls": 30,
+      "llm_fallback_count": 0,
+      "llm_rules_agreement_rate": 1.0,
+      "failed_calls_mapped_to_flow_node": 210,
+      "failed_calls_total": 210,
+      "flow_node_mapping_rate": 1.0
+    },
+    "latency_ms": {
+      "e2e_all_p50": 35643.6,
+      "e2e_all_p95": 64921.6,
+      "e2e_all_p99": 70218.4,
+      "e2e_llm_path_p50": 38823.6,
+      "e2e_llm_path_p95": 66227.2,
+      "e2e_fast_path_p50": 31132.4,
+      "e2e_fast_path_p95": 61632.2,
+      "lambda_processing_p50": 1231.5,
+      "lambda_processing_p95": 1851.5,
+      "bedrock_converse_p50": 1264.2,
+      "bedrock_converse_p95": 1872.8
+    },
+    "tokens_and_cost_usd": {
+      "input_tokens": 217901,
+      "output_tokens": 44769,
+      "avg_input_tokens_per_llm_call": 1037.6,
+      "avg_output_tokens_per_llm_call": 213.2,
+      "bedrock_cost_usd": 0.023819,
+      "lambda_cost_usd": 0.001205,
+      "dynamodb_cost_usd": 0.00015,
+      "s3_cost_usd": 0.0024,
+      "run_total_cost_usd": 0.027574,
+      "estimated_cost_per_1000_calls_usd": 0.1149
+    }
+  },
+  "query_api_evaluation": {
+    "queries_tested": 3,
+    "stats_endpoint_ok": true,
+    "flows_endpoint_ok": true,
+    "http_latency_p50_ms": 2614.1,
+    "http_latency_p95_ms": 3885.1,
+    "tokens": {
+      "input": 6829,
+      "output": 1536
+    }
+  },
+  "total_estimated_project_spend_usd": 0.028795
+}
