@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.6.0"
+  required_version = ">= 1.10.0" # S3 native state locking (use_lockfile)
 
   # Optional remote state. Left empty here so local runs use local state; CI passes
   # bucket/key/region with: terraform init -backend-config=backend.hcl
