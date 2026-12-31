@@ -68,6 +68,11 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
 
+      - name: Mask AWS account identifiers in logs
+        run: |
+          account_id="$(aws sts get-caller-identity --query Account --output text)"
+          echo "::add-mask::$account_id"
+
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.9.8"
@@ -93,3 +98,56 @@ jobs:
         if: inputs.action == 'destroy'
         working-directory: infra
         run: terraform destroy -auto-approve -input=false
+
+      - name: Smoke test deployed stack
+        if: inputs.action == 'apply'
+        working-directory: infra
+        run: |
+          bucket="$(terraform output -raw artifacts_bucket)"
+          api="$(terraform output -raw api_url)"
+          app=northline-care
+          # 1. Upload a fictional IVR app (CCXML + VoiceXML) and its trigger file.
+          aws s3 cp "../samples/fictional-operator/$app/" "s3://$bucket/ivr-apps/$app/" --recursive --exclude trigger.json >/dev/null
+          aws s3 cp "../samples/fictional-operator/$app/trigger.json" "s3://$bucket/ivr-apps/$app/trigger.json" >/dev/null
+          # 2. Upload one labeled call trace (buffered through SQS to the ingest Lambda).
+          trace="$(ls ../samples/fictional-operator/traces/*.json | grep -v ground_truth | head -1)"
+          aws s3 cp "$trace" "s3://$bucket/traces/$(basename "$trace")" >/dev/null
+          # 3. The flow Lambda should parse the XML app and publish the flow graph.
+          flow_ok=false
+          for i in $(seq 1 24); do
+            code="$(curl -s -o flow.json -w '%{http_code}' "$api/flows/$app")"
+            if [ "$code" = "200" ]; then flow_ok=true; break; fi
+            sleep 5
+          done
+          echo "GET /flows/$app -> HTTP $code"
+          if [ "$flow_ok" != "true" ]; then echo "Flow was not generated"; cat flow.json || true; exit 1; fi
+          python3 -c 'import json;d=json.load(open("flow.json"));print("flow keys:", sorted(d.keys())[:12])'
+          # 4. The ingest path should record the trace as an incident visible in /stats.
+          stats_ok=false
+          for i in $(seq 1 24); do
+            curl -s "$api/stats" -o stats.json || true
+            total="$(python3 -c 'import json;d=json.load(open("stats.json"));print((d.get("stats") or {}).get("total_calls_in_window", 0) if isinstance(d, dict) else 0)' 2>/dev/null || echo 0)"
+            if [ "${total:-0}" != "0" ]; then stats_ok=true; break; fi
+            sleep 5
+          done
+          echo "GET /stats ->"; cat stats.json; echo
+          if [ "$stats_ok" != "true" ]; then echo "Trace was not ingested"; exit 1; fi
+          {
+            echo "## Smoke test passed"
+            echo
+            echo "- Uploaded fictional IVR app \`$app\` (CCXML/VoiceXML) and trigger; \`GET /flows/$app\` returned 200"
+            echo "- Uploaded one labeled trace; \`GET /stats\` reports $total incident(s)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: List leftovers
+        if: inputs.action == 'destroy'
+        run: |
+          remaining="$(aws resourcegroupstaggingapi get-resources --region us-east-1 \
+            --tag-filters Key=Project,Values=telecom-ops-copilot \
+            --query 'ResourceTagMappingList[].ResourceARN' --output text)"
+          echo "Resources still tagged Project=telecom-ops-copilot: ${remaining:-none}"
+          {
+            echo "## Destroy finished"
+            echo
+            echo "Resources still tagged Project=telecom-ops-copilot: ${remaining:-none}"
+          } >> "$GITHUB_STEP_SUMMARY"
