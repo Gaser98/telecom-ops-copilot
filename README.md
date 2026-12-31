@@ -292,12 +292,24 @@ Calculated from actual measured token usage and AWS on-demand pricing in `us-eas
 
 ---
 
+## CI/CD (verified on GitHub)
+
+Verified on GitHub-hosted runners on 2026-12-31 (Cairo time, UTC+2). The deploy job assumes the shared IAM role `gaser-portfolio-github-actions` through GitHub OIDC (`secrets.AWS_ROLE_ARN`, masked in logs together with the account ID). Its telecom policy is limited to `telecom-ops-copilot-*` resources and the `telecom-ops-copilot/` state key in the shared S3 backend (`vars.TF_STATE_BUCKET`).
+
+| Run | Trigger | Conclusion | Duration | What it proved |
+|---|---|---|---|---|
+| [CI on push](https://github.com/Gaser98/telecom-ops-copilot/actions/runs/52870518428) | push | failure | 23s | Found a real bug: `pytest` (console script) did not put the repo root on `sys.path`, so tests importing `scripts.*` failed to collect. Fixed by adding `.` to `pythonpath`. |
+| [Deploy attempt](https://github.com/Gaser98/telecom-ops-copilot/actions/runs/52871303261) | `workflow_dispatch` apply | failure | 42s | Found a second bug: Terraform 1.9.8 rejects `use_lockfile` for the S3 backend. Workflow now uses Terraform 1.10.5. |
+| [CI on push](https://github.com/Gaser98/telecom-ops-copilot/actions/runs/52871608504) | push | success | 51s | ruff, 5 unit tests, `terraform fmt` and `validate` pass. |
+| [Deploy + smoke test](https://github.com/Gaser98/telecom-ops-copilot/actions/runs/52871610589) | `workflow_dispatch` apply | success | 3m 24s | Tests passed, Terraform created 29 resources. Smoke test uploaded the fictional `northline-care` CCXML/VoiceXML app plus its trigger and one labeled trace: `GET /flows/northline-care` returned 200 with the generated flow, and `GET /stats` reported 1 ingested call. |
+| [Destroy](https://github.com/Gaser98/telecom-ops-copilot/actions/runs/52872407098) | `workflow_dispatch` destroy | success | 1m 29s | Terraform destroyed all 29 resources. A later check found no remaining Lambda, DynamoDB, SQS, S3 or log resources for the project. |
+
 ## Limitations & Next Steps
 
 1. **Synthetic benchmark ceiling:** The 100% in-distribution classification and flow-extraction accuracy reflects a cleanly structured synthetic dataset. The held-out numbers above are the ones to judge the system by. Real carrier traces introduce multi-fault cascades, truncated SBC logs, proprietary SIP Reason headers, and dynamic server-generated VXML (JSP/PHP) where static XML parsing cannot resolve runtime-computed URLs without runtime instrumentation.
 2. **Burst queueing latency:** Direct S3 -> Lambda event notifications experienced 35–65s queueing delays when 240 files were uploaded in about 1s. This is now buffered through SQS (batch size 10, DLQ, concurrent processing inside each batch), which brought p95 to about 9–12s across three runs. The p99 still reaches 25–29s, so a tail remains.
 3. **API authentication:** The HTTP API Gateway endpoint has no auth for quick portfolio demo testing; production deployments should enable IAM auth, Cognito JWT authorizer, or private API Gateway.
-4. **CI/CD validation status:** `.github/workflows/ci-cd.yml` was validated locally (`ruff check`, `pytest -v`, `terraform fmt -check`, `terraform validate`), and has **not** been executed on GitHub Actions yet.
+4. **CI/CD validation status:** `.github/workflows/ci-cd.yml` has been executed on GitHub Actions, including deploy, smoke test and destroy (see **CI/CD (verified on GitHub)**).
 
 ---
 
